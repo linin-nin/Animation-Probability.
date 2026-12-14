@@ -84,7 +84,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
 
   const set = (sc.set ?? []).map((it, i) => (
     <SetProp key={i} name={it.name} x={stageX(L, it.x)} y={L.ground} s={L.scale} facing={it.facing} label={it.label} frame={lf} w={it.w}
-      active={!!it.on && lf >= it.on[0] * fps && lf < it.on[1] * fps} />
+      active={!!it.on && lf >= it.on[0] * fps && lf < it.on[1] * fps} hasOn={!!it.on} sec={lf / fps} times={it.times} />
   ));
   const order = [...cast].sort((a, b) => (sc.actors.find((q) => q.id === a.id)?.z ?? 0) - (sc.actors.find((q) => q.id === b.id)?.z ?? 0));
   const talkOpen = (who: string) => {
@@ -94,7 +94,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
   };
   const bgSpec: BackdropSpec = { place: sc.place, time: sc.time, weather: sc.weather, image: sc.background, soften: sc.soften };
   const opacity = fadeIn ? interpolate(lf, [0, XF], [0, 1], { extrapolateRight: "clamp" }) : 1;
-  const card = sc.card && (() => { const a = Math.round(sc.card.t * fps), d = Math.round((sc.card.dur ?? 2) * fps); return lf >= a && lf < a + d ? <OddsCard L={L} big={sc.card.big} small={sc.card.small} age={lf - a} left={a + d - lf} /> : null; })();
+  const card = sc.card && (() => { const a = Math.round(sc.card.t * fps), d = Math.round((sc.card.dur ?? 2) * fps); return lf >= a && lf < a + d ? <OddsCard L={L} big={sc.card.big} small={sc.card.small} age={lf - a} left={a + d - lf} corner={sc.card.corner} /> : null; })();
   return (
     <AbsoluteFill style={{ opacity }}>
       <svg width="100%" height="100%" viewBox={`0 0 ${L.W} ${L.H}`}>

@@ -50,6 +50,28 @@
   {
    "id": "fan5",
    "design": "extra"
+  },
+  {
+   "id": "alexFit",
+   "name": "Alex",
+   "style": {
+    "accent": "green",
+    "accessory": "headband",
+    "hair": "spikes",
+    "scale": 1.04,
+    "buff": true
+   }
+  },
+  {
+   "id": "sam",
+   "name": "Sam",
+   "style": {
+    "accent": "yellow",
+    "accessory": "scarf",
+    "hair": "none",
+    "scale": 1.04,
+    "glasses": true
+   }
   }
  ],
  "scenes": [
@@ -690,6 +712,3019 @@
      ]
     }
    ]
+  },
+  {
+   "id": "2a-day1-up",
+   "place": "room",
+   "dur": 3.6,
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 1",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "nightstand",
+     "x": -1.45,
+     "on": [
+      0.2,
+      1.0
+     ]
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "0"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBedUp",
+       "face": "determined",
+       "emote": "!",
+       "emote_for": 0.7,
+       "t": 0.8
+      },
+      {
+       "pose": "jump",
+       "face": "joy",
+       "t": 1.5
+      },
+      {
+       "to": 0.0,
+       "move": "hop",
+       "dur": 0.45,
+       "t": 1.75
+      },
+      {
+       "pose": "handsHips",
+       "face": "determined",
+       "t": 2.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2b-five-pushups",
+   "place": "room",
+   "dur": 6.0,
+   "zoom": 1.15,
+   "focus": [
+    0.3,
+    260
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "0"
+    }
+   ],
+   "punch_at": [
+    3.85
+   ],
+   "card": {
+    "t": 3.85,
+    "dur": 1.8,
+    "big": "5 PUSH-UPS!",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.25,
+     "pose": "plank",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "pushups",
+       "t": 0.4
+      },
+      {
+       "pose": "stand",
+       "face": "joy",
+       "t": 3.6
+      },
+      {
+       "pose": "cheer",
+       "face": "laugh",
+       "emote": "sparkle",
+       "t": 3.85
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 3.85,
+     "kind": "confetti",
+     "dur": 2.0
+    }
+   ]
+  },
+  {
+   "id": "2c-read",
+   "place": "room",
+   "dur": 3.0,
+   "zoom": 1.4,
+   "focus": [
+    -0.1,
+    330
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.1,
+     "pose": "holdBook",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "emote": "sparkle",
+       "t": 1.6
+      }
+     ],
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "id": "2d-study",
+   "place": "room",
+   "dur": 3.2,
+   "zoom": 1.45,
+   "focus": [
+    1.05,
+    280
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "emote": "idea",
+       "t": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2e-checklist",
+   "dur": 3.4,
+   "insert": {
+    "kind": "notebook",
+    "title": "MY PLAN",
+    "star": -5,
+    "items": [
+     {
+      "text": "Exercise.",
+      "t": -9,
+      "check": 0.4
+     },
+     {
+      "text": "Read books.",
+      "t": -9,
+      "check": 0.9
+     },
+     {
+      "text": "Learn programming.",
+      "t": -9,
+      "check": 1.4
+     },
+     {
+      "text": "Wake up early.",
+      "t": -9,
+      "check": 1.9
+     },
+     {
+      "text": "Become successful.",
+      "t": -9
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "2f-proud-night",
+   "place": "room",
+   "time": "night",
+   "dur": 2.8,
+   "zoom": 1.3,
+   "focus": [
+    -0.8,
+    250
+   ],
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.45
+    },
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "smug",
+     "facing": 1,
+     "beats": [
+      {
+       "emote": "sparkle",
+       "t": 0.3
+      },
+      {
+       "face": "sleepy",
+       "emote": "zzz",
+       "emote_for": 1.2,
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2g-day2-one-eye",
+   "place": "room",
+   "dur": 2.4,
+   "zoom": 1.6,
+   "focus": [
+    -1.05,
+    270
+   ],
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 2",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.45,
+     "on": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "deadpan",
+       "look": [
+        -7,
+        -2
+       ],
+       "emote": "anger",
+       "emote_for": 1.2,
+       "t": 0.9
+      }
+     ]
+    }
+   ],
+   "shake_at": [
+    0.3
+   ]
+  },
+  {
+   "id": "2h-day2-slap",
+   "dur": 2.6,
+   "insert": {
+    "kind": "alarm",
+    "time": "7:00",
+    "ring": [
+     0,
+     1.1
+    ],
+    "slap": 0.9
+   },
+   "actors": []
+  },
+  {
+   "id": "2i-day2-sofa",
+   "place": "room",
+   "dur": 6.0,
+   "card": {
+    "t": 0.1,
+    "dur": 1.4,
+    "big": "11:40 AM",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.45
+    },
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "sofa",
+     "x": 0.6,
+     "w": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBedUp",
+       "face": "sleepy",
+       "t": 1.2
+      },
+      {
+       "pose": "stand",
+       "t": 1.9
+      },
+      {
+       "to": 0.6,
+       "move": "walk",
+       "dur": 2.6,
+       "t": 2.1
+      },
+      {
+       "pose": "sitSofa",
+       "hold": "phone",
+       "face": "happy",
+       "t": 4.7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2j-day2-videos",
+   "place": "room",
+   "dur": 2.8,
+   "zoom": 1.5,
+   "focus": [
+    0.6,
+    280
+   ],
+   "set": [
+    {
+     "name": "sofa",
+     "x": 0.6,
+     "w": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.6,
+     "pose": "sitSofa",
+     "face": "laugh",
+     "facing": 1,
+     "beats": [
+      {
+       "emote": "music",
+       "t": 1.2
+      }
+     ],
+     "hold": "phone"
+    }
+   ]
+  },
+  {
+   "id": "2k-day3-choice",
+   "place": "room",
+   "dur": 6.2,
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 3",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.45
+    },
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.05,
+     "pose": "stand",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        6,
+        2
+       ],
+       "emote": "?",
+       "t": 0.6
+      },
+      {
+       "facing": -1,
+       "look": [
+        -6,
+        2
+       ],
+       "face": "love",
+       "t": 1.5
+      },
+      {
+       "facing": 1,
+       "face": "thinking",
+       "look": [
+        6,
+        2
+       ],
+       "t": 2.4
+      },
+      {
+       "facing": -1,
+       "face": "happy",
+       "emote": "hearts",
+       "t": 3.0
+      },
+      {
+       "to": -0.62,
+       "move": "run",
+       "dur": 0.6,
+       "t": 3.4
+      },
+      {
+       "pose": "lie",
+       "face": "happy",
+       "t": 4.0
+      },
+      {
+       "emote": "zzz",
+       "face": "sleepy",
+       "t": 4.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2l-day7-mess",
+   "place": "room",
+   "dur": 4.4,
+   "camera": "pull",
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 7",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.45
+    },
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3,
+     "label": "dusty"
+    },
+    {
+     "name": "mess",
+     "x": -0.1
+    },
+    {
+     "name": "mess",
+     "x": 1.25,
+     "facing": -1
+    },
+    {
+     "name": "sofa",
+     "x": 0.6,
+     "w": 0.8
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8,
+     "label": "dusty"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.6,
+     "pose": "sitSofaEat",
+     "face": "deadpan",
+     "facing": 1,
+     "beats": [],
+     "hold": "chips"
+    }
+   ]
+  },
+  {
+   "id": "2m-day7-hide",
+   "place": "room",
+   "dur": 4.6,
+   "zoom": 1.55,
+   "focus": [
+    0.6,
+    300
+   ],
+   "set": [
+    {
+     "name": "sofa",
+     "x": 0.6,
+     "w": 0.8
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.6,
+     "pose": "sitSofa",
+     "face": "worried",
+     "facing": 1,
+     "beats": [
+      {
+       "emote": "sweat",
+       "t": 0.2
+      },
+      {
+       "face": "embarrassed",
+       "look": [
+        -6,
+        0
+       ],
+       "t": 1.4
+      },
+      {
+       "pose": "reach",
+       "hold": null,
+       "face": "smug",
+       "t": 2.2
+      },
+      {
+       "pose": "sitSofa",
+       "face": "smug",
+       "emote": "music",
+       "emote_for": 1.6,
+       "t": 2.8
+      }
+     ],
+     "hold": "notebook"
+    }
+   ],
+   "fx": [
+    {
+     "t": 2.2,
+     "kind": "toss",
+     "prop": "notebook",
+     "at": "alex.hand",
+     "to": "alex.feet",
+     "dur": 0.5,
+     "height": 80
+    },
+    {
+     "t": 2.7,
+     "kind": "puff",
+     "at": "alex.feet",
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "id": "3a-park-walk",
+   "place": "park",
+   "dur": 4.6,
+   "transition": "fade",
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -1.7,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": 1,
+     "beats": [
+      {
+       "to": -0.7,
+       "dur": 2.6,
+       "t": 0
+      },
+      {
+       "face": "shocked",
+       "emote": "!",
+       "facing": "sam",
+       "t": 2.7
+      }
+     ],
+     "hold": "chips"
+    },
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "pushupsFast",
+     "face": "determined",
+     "facing": -1,
+     "beats": []
+    }
+   ]
+  },
+  {
+   "id": "3b-sam-trains",
+   "place": "park",
+   "dur": 5.4,
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.7,
+     "pose": "stand",
+     "face": "shocked",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "thinking",
+       "t": 2.6
+      },
+      {
+       "face": "worried",
+       "t": 4.0
+      }
+     ],
+     "hold": "chips"
+    },
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "stretch",
+     "face": "happy",
+     "facing": -1,
+     "beats": [
+      {
+       "pose": "touchToes",
+       "t": 1.6
+      },
+      {
+       "to": 1.8,
+       "move": "run",
+       "dur": 0.8,
+       "t": 2.6
+      },
+      {
+       "to": 0.45,
+       "move": "run",
+       "dur": 0.9,
+       "facing": -1,
+       "t": 3.6
+      },
+      {
+       "pose": "handsHips",
+       "face": "happy",
+       "t": 4.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3c-belly",
+   "place": "park",
+   "dur": 2.8,
+   "zoom": 1.55,
+   "focus": [
+    -0.7,
+    330
+   ],
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.7,
+     "pose": "stand",
+     "face": "neutral",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "lookBelly",
+       "face": "worried",
+       "look": [
+        0,
+        8
+       ],
+       "hold": null,
+       "t": 0.3
+      },
+      {
+       "pose": "stand",
+       "facing": 1,
+       "look": [
+        6,
+        0
+       ],
+       "face": "sad",
+       "emote": "sweat",
+       "t": 1.6
+      }
+     ],
+     "hold": "chips"
+    }
+   ]
+  },
+  {
+   "id": "3d-one-pushup",
+   "place": "park",
+   "dur": 3.6,
+   "zoom": 1.3,
+   "focus": [
+    -0.5,
+    200
+   ],
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "shake_at": [
+    1.5
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.65,
+     "pose": "stand",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "plank",
+       "t": 0.3
+      },
+      {
+       "pose": "pushDown",
+       "face": "worried",
+       "emote": "sweat",
+       "t": 0.8
+      },
+      {
+       "pose": "faceplant",
+       "face": "dizzy",
+       "t": 1.45
+      },
+      {
+       "emote": "dots",
+       "t": 2.2
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 1.45,
+     "kind": "puff",
+     "at": "alex.feet",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "3e-pretend",
+   "place": "park",
+   "dur": 4.4,
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.65,
+     "pose": "faceplant",
+     "face": "dizzy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "restGround",
+       "face": "smug",
+       "emote": "music",
+       "emote_for": 2.4,
+       "look": [
+        4,
+        -4
+       ],
+       "t": 1.2
+      }
+     ]
+    },
+    {
+     "id": "sam",
+     "x": 0.6,
+     "pose": "handsHips",
+     "face": "neutral",
+     "facing": -1,
+     "beats": [
+      {
+       "to": -0.05,
+       "dur": 1.3,
+       "t": 0.3
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "emote": "dots",
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3f-stones",
+   "place": "park",
+   "dur": 5.2,
+   "zoom": 1.3,
+   "focus": [
+    -0.2,
+    250
+   ],
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "cairn",
+     "x": -0.25,
+     "times": [
+      0.6,
+      1.4,
+      2.2,
+      3.0,
+      3.8
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.75,
+     "pose": "crouch",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        4,
+        4
+       ],
+       "t": 2.0
+      },
+      {
+       "face": "neutral",
+       "emote": "?",
+       "t": 4.0
+      }
+     ]
+    },
+    {
+     "id": "sam",
+     "x": 0.05,
+     "pose": "stack",
+     "face": "happy",
+     "facing": -1,
+     "beats": [
+      {
+       "hold": "stone",
+       "t": 0.3
+      },
+      {
+       "hold": null,
+       "t": 0.6
+      },
+      {
+       "hold": "stone",
+       "t": 1.1
+      },
+      {
+       "hold": null,
+       "t": 1.4
+      },
+      {
+       "hold": "stone",
+       "t": 1.9
+      },
+      {
+       "hold": null,
+       "t": 2.2
+      },
+      {
+       "hold": "stone",
+       "t": 2.7
+      },
+      {
+       "hold": null,
+       "t": 3.0
+      },
+      {
+       "hold": "stone",
+       "t": 3.5
+      },
+      {
+       "hold": null,
+       "t": 3.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3g-point-mountain",
+   "place": "park",
+   "dur": 4.4,
+   "camera": "pull",
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "cairn",
+     "x": -0.25,
+     "times": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.75,
+     "pose": "stand",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "facing": 1,
+       "look": [
+        8,
+        -6
+       ],
+       "face": "shocked",
+       "t": 2.0
+      },
+      {
+       "face": "worried",
+       "emote": "?",
+       "t": 3.2
+      }
+     ]
+    },
+    {
+     "id": "sam",
+     "x": 0.15,
+     "pose": "point",
+     "face": "happy",
+     "facing": -1,
+     "beats": [
+      {
+       "pose": "pointUp",
+       "facing": 1,
+       "look": [
+        6,
+        -6
+       ],
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3h-sam-thumbs",
+   "place": "park",
+   "dur": 3.4,
+   "zoom": 1.35,
+   "focus": [
+    -0.3,
+    330
+   ],
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "cairn",
+     "x": -0.25,
+     "times": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.75,
+     "pose": "stand",
+     "face": "worried",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "thinking",
+       "t": 1.6
+      },
+      {
+       "face": "happy",
+       "emote": "idea",
+       "t": 2.4
+      }
+     ]
+    },
+    {
+     "id": "sam",
+     "x": 0.15,
+     "pose": "thumbsUp",
+     "face": "happy",
+     "facing": -1,
+     "beats": [],
+     "hold": "thumb"
+    }
+   ]
+  },
+  {
+   "id": "4a-home",
+   "place": "room",
+   "time": "sunset",
+   "dur": 2.8,
+   "transition": "fade",
+   "zoom": 1.4,
+   "focus": [
+    0.0,
+    330
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.0,
+     "pose": "holdBook",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "determined",
+       "t": 1.4
+      }
+     ],
+     "hold": "notebook"
+    }
+   ]
+  },
+  {
+   "id": "4b-rewrite",
+   "dur": 7.0,
+   "insert": {
+    "kind": "notebook",
+    "title": "MY PLAN",
+    "size": 60,
+    "items": [
+     {
+      "text": "Exercise.",
+      "t": -9,
+      "strike": 0.4
+     },
+     {
+      "text": "Read books.",
+      "t": -9,
+      "strike": 0.75
+     },
+     {
+      "text": "Learn programming.",
+      "t": -9,
+      "strike": 1.1
+     },
+     {
+      "text": "Wake up early.",
+      "t": -9,
+      "strike": 1.4499999999999997
+     },
+     {
+      "text": "Become successful.",
+      "t": -9,
+      "strike": 1.7999999999999998
+     },
+     {
+      "text": "1 push-up.",
+      "t": 2.8
+     },
+     {
+      "text": "1 page of reading.",
+      "t": 3.7
+     },
+     {
+      "text": "5 minutes of learning.",
+      "t": 4.8
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "4c-first-pushup",
+   "place": "room",
+   "time": "sunset",
+   "dur": 5.4,
+   "zoom": 1.35,
+   "focus": [
+    0.3,
+    240
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "0"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.3,
+     "pose": "holdBook",
+     "face": "worried",
+     "facing": 1,
+     "beats": [
+      {
+       "emote": "dots",
+       "emote_for": 1.4,
+       "t": 0.2
+      },
+      {
+       "pose": "plank",
+       "hold": null,
+       "face": "determined",
+       "t": 1.8
+      },
+      {
+       "pose": "pushDown",
+       "t": 2.6
+      },
+      {
+       "pose": "plank",
+       "t": 3.3
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "emote": "sparkle",
+       "t": 3.9
+      }
+     ],
+     "hold": "notebook"
+    }
+   ]
+  },
+  {
+   "id": "4d-mark1",
+   "place": "room",
+   "time": "sunset",
+   "dur": 2.2,
+   "zoom": 1.7,
+   "focus": [
+    0.3,
+    520
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "0",
+     "times": [
+      0.6
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.05,
+     "pose": "markCal",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "t": 1.0
+      }
+     ],
+     "hold": "pen"
+    }
+   ]
+  },
+  {
+   "id": "4e-one-page",
+   "place": "room",
+   "time": "sunset",
+   "dur": 2.6,
+   "zoom": 1.4,
+   "focus": [
+    -0.1,
+    330
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.1,
+     "pose": "holdBook",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "t": 1.5
+      }
+     ],
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "id": "4f-mark2",
+   "place": "room",
+   "time": "sunset",
+   "dur": 1.8,
+   "zoom": 1.7,
+   "focus": [
+    0.3,
+    520
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "1",
+     "times": [
+      0.5
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.05,
+     "pose": "markCal",
+     "face": "happy",
+     "facing": 1,
+     "beats": [],
+     "hold": "pen"
+    }
+   ]
+  },
+  {
+   "id": "4g-five-min",
+   "place": "room",
+   "time": "night",
+   "dur": 3.0,
+   "zoom": 1.45,
+   "focus": [
+    1.05,
+    280
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "card": {
+    "t": 0.2,
+    "dur": 2.4,
+    "big": "5 MIN",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "t": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4h-mark3",
+   "place": "room",
+   "time": "night",
+   "dur": 2.8,
+   "zoom": 1.5,
+   "focus": [
+    0.3,
+    450
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "2",
+     "times": [
+      0.5
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.05,
+     "pose": "markCal",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "stand",
+       "hold": null,
+       "face": "joy",
+       "look": [
+        4,
+        -6
+       ],
+       "emote": "sparkle",
+       "t": 1.2
+      }
+     ],
+     "hold": "pen"
+    }
+   ]
+  },
+  {
+   "id": "4i-next-day-pushup",
+   "place": "room",
+   "dur": 2.2,
+   "zoom": 1.35,
+   "focus": [
+    0.3,
+    240
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "3"
+    }
+   ],
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "NEXT DAY",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.3,
+     "pose": "plank",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "pushDown",
+       "t": 0.7
+      },
+      {
+       "pose": "plank",
+       "t": 1.3
+      },
+      {
+       "face": "happy",
+       "t": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4j-next-day-read",
+   "place": "room",
+   "dur": 2.0,
+   "zoom": 1.4,
+   "focus": [
+    -0.1,
+    330
+   ],
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "NEXT DAY",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.1,
+     "pose": "holdBook",
+     "face": "happy",
+     "facing": 1,
+     "beats": [],
+     "hold": "book"
+    }
+   ]
+  },
+  {
+   "id": "4k-next-day-study",
+   "place": "room",
+   "dur": 2.0,
+   "zoom": 1.45,
+   "focus": [
+    1.05,
+    280
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "NEXT DAY",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "determined",
+     "facing": 1,
+     "beats": []
+    }
+   ]
+  },
+  {
+   "id": "4l-calendar-run",
+   "dur": 5.4,
+   "insert": {
+    "kind": "calendar",
+    "title": "MY HABITS",
+    "from": 6,
+    "to": 14,
+    "marks": [
+     0.4,
+     4.6
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "5a-day15-tired",
+   "place": "room",
+   "dur": 4.4,
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 15",
+    "corner": true
+   },
+   "zoom": 1.25,
+   "focus": [
+    -0.5,
+    280
+   ],
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "14"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBed",
+       "face": "sleepy",
+       "look": [
+        7,
+        2
+       ],
+       "t": 0.6
+      },
+      {
+       "look": [
+        -6,
+        0
+       ],
+       "face": "love",
+       "t": 1.5
+      },
+      {
+       "pose": "lie",
+       "face": "sleepy",
+       "emote": "zzz",
+       "t": 2.1
+      },
+      {
+       "face": "shocked",
+       "emote": "idea",
+       "emote_for": 1.0,
+       "t": 3.3
+      }
+     ]
+    }
+   ],
+   "punch_at": [
+    3.3
+   ]
+  },
+  {
+   "id": "5b-remember",
+   "dur": 1.4,
+   "insert": {
+    "kind": "calendar",
+    "title": "MY HABITS",
+    "from": 14,
+    "to": 14,
+    "marks": [
+     0,
+     0.1
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "5c-day15-pushup",
+   "place": "room",
+   "dur": 5.6,
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "14"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBed",
+       "face": "sleepy",
+       "t": 0.3
+      },
+      {
+       "pose": "stand",
+       "t": 0.9
+      },
+      {
+       "to": 0.3,
+       "dur": 1.6,
+       "move": "walk",
+       "t": 1.0
+      },
+      {
+       "pose": "plank",
+       "face": "determined",
+       "t": 2.7
+      },
+      {
+       "pose": "pushDown",
+       "face": "worried",
+       "t": 3.4
+      },
+      {
+       "pose": "plank",
+       "t": 4.1
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "emote": "sparkle",
+       "t": 4.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5d-mark15",
+   "place": "room",
+   "dur": 2.0,
+   "zoom": 1.7,
+   "focus": [
+    0.3,
+    520
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "14",
+     "times": [
+      0.5
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.05,
+     "pose": "markCal",
+     "face": "happy",
+     "facing": 1,
+     "beats": [],
+     "hold": "pen"
+    }
+   ]
+  },
+  {
+   "id": "5e-day20-rain",
+   "place": "street",
+   "time": "sunset",
+   "weather": "rain",
+   "dur": 2.2,
+   "card": {
+    "t": 0.15,
+    "dur": 1.6,
+    "big": "DAY 20",
+    "corner": true
+   },
+   "camera": "push",
+   "actors": []
+  },
+  {
+   "id": "5f-day20-laptop",
+   "place": "room",
+   "time": "night",
+   "dur": 8.0,
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8,
+     "on": [
+      0,
+      1.4
+     ]
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "sitDeskTired",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "typing",
+       "face": "deadpan",
+       "t": 1.3
+      },
+      {
+       "pose": "sitDeskTired",
+       "t": 1.4
+      },
+      {
+       "pose": "stand",
+       "face": "sleepy",
+       "facing": -1,
+       "t": 1.9
+      },
+      {
+       "to": -0.1,
+       "dur": 1.6,
+       "move": "walk",
+       "t": 2.1
+      },
+      {
+       "pose": "stand",
+       "face": "thinking",
+       "facing": -1,
+       "emote": "!",
+       "emote_for": 0.8,
+       "t": 3.8
+      },
+      {
+       "facing": 1,
+       "face": "determined",
+       "t": 4.6
+      },
+      {
+       "to": 0.92,
+       "dur": 1.2,
+       "move": "walk",
+       "t": 4.8
+      },
+      {
+       "pose": "typing",
+       "face": "determined",
+       "t": 6.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5f2-reopen",
+   "place": "room",
+   "time": "night",
+   "dur": 2.6,
+   "zoom": 1.5,
+   "focus": [
+    1.05,
+    280
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8,
+     "on": [
+      0.2,
+      9
+     ]
+    }
+   ],
+   "card": {
+    "t": 0.4,
+    "dur": 2.0,
+    "big": "5 MIN",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5g-day30-clock",
+   "dur": 2.0,
+   "insert": {
+    "kind": "alarm",
+    "time": "10:30",
+    "ring": [
+     0,
+     0
+    ]
+   },
+   "actors": [],
+   "punch_at": [
+    1.0
+   ]
+  },
+  {
+   "id": "5h-day30-panic",
+   "place": "room",
+   "dur": 4.6,
+   "card": {
+    "t": 2.0,
+    "dur": 1.8,
+    "big": "DAY 30",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "29"
+    }
+   ],
+   "punch_at": [
+    0.4
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBed",
+       "face": "shocked",
+       "emote": "!?",
+       "emote_for": 0.8,
+       "t": 0.4
+      },
+      {
+       "pose": "jump",
+       "face": "scared",
+       "t": 1.0
+      },
+      {
+       "to": 0.0,
+       "move": "hop",
+       "dur": 0.4,
+       "t": 1.25
+      },
+      {
+       "pose": "panic",
+       "face": "scared",
+       "emote": "sweat",
+       "t": 1.7
+      },
+      {
+       "pose": "tired",
+       "face": "sad",
+       "t": 3.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5i-day30-breathe",
+   "place": "room",
+   "dur": 4.8,
+   "zoom": 1.4,
+   "focus": [
+    0.2,
+    380
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "29"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.0,
+     "pose": "tired",
+     "face": "sad",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        6,
+        -8
+       ],
+       "face": "thinking",
+       "t": 0.8
+      },
+      {
+       "pose": "breathe",
+       "face": "neutral",
+       "emote": "dots",
+       "emote_for": 1.6,
+       "t": 1.8
+      },
+      {
+       "pose": "handsHips",
+       "face": "determined",
+       "t": 3.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5j-day30-do-it",
+   "place": "room",
+   "dur": 6.6,
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "29",
+     "times": [
+      5.6
+     ]
+    }
+   ],
+   "zoom": 1.25,
+   "focus": [
+    0.25,
+    300
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.3,
+     "pose": "plank",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "pushDown",
+       "t": 0.6
+      },
+      {
+       "pose": "plank",
+       "t": 1.2
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "t": 1.7
+      },
+      {
+       "pose": "holdBook",
+       "hold": "book",
+       "face": "thinking",
+       "t": 2.0
+      },
+      {
+       "face": "joy",
+       "t": 3.4
+      },
+      {
+       "pose": "stand",
+       "hold": null,
+       "t": 4.2
+      },
+      {
+       "to": 0.05,
+       "dur": 0.5,
+       "t": 4.6
+      },
+      {
+       "pose": "markCal",
+       "hold": "pen",
+       "face": "happy",
+       "facing": 1,
+       "t": 5.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6a-day45",
+   "place": "room",
+   "dur": 4.4,
+   "transition": "fade",
+   "zoom": 1.35,
+   "focus": [
+    0.3,
+    240
+   ],
+   "set": [
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "35"
+    }
+   ],
+   "card": {
+    "t": 0.1,
+    "dur": 4.2,
+    "big": "DAY 45",
+    "corner": true,
+    "small": "10 push-ups"
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.3,
+     "pose": "pushupsFast",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "fistPump",
+       "face": "joy",
+       "emote": "sparkle",
+       "t": 3.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6b-day60",
+   "place": "room",
+   "dur": 3.4,
+   "zoom": 1.1,
+   "focus": [
+    -0.1,
+    300
+   ],
+   "card": {
+    "t": 0.1,
+    "dur": 3.2,
+    "big": "DAY 60",
+    "corner": true,
+    "small": "1 book finished"
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.1,
+     "pose": "holdBook",
+     "face": "thinking",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "cheer",
+       "face": "joy",
+       "emote": "sparkle",
+       "t": 1.5
+      }
+     ],
+     "hold": "book"
+    }
+   ],
+   "fx": [
+    {
+     "t": 1.5,
+     "kind": "confetti",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "id": "6c-day90",
+   "place": "room",
+   "dur": 3.2,
+   "zoom": 1.45,
+   "focus": [
+    1.05,
+    280
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "card": {
+    "t": 0.1,
+    "dur": 3.0,
+    "big": "DAY 90",
+    "corner": true
+   },
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "smug",
+     "facing": 1,
+     "beats": [
+      {
+       "emote": "music",
+       "t": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6d-day120-run",
+   "place": "park",
+   "time": "day",
+   "dur": 4.0,
+   "camera": "follow:alexFit",
+   "card": {
+    "t": 0.1,
+    "dur": 3.0,
+    "big": "DAY 120",
+    "corner": true
+   },
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    }
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": -1.6,
+     "pose": "stand",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "to": 0.2,
+       "move": "run",
+       "dur": 2.0,
+       "t": 0
+      },
+      {
+       "pose": "handsHips",
+       "face": "smug",
+       "emote": "sparkle",
+       "t": 2.1
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 0.2,
+     "kind": "speedlines",
+     "dur": 1.8
+    }
+   ]
+  },
+  {
+   "id": "6e-day180",
+   "place": "room",
+   "dur": 4.0,
+   "zoom": 1.1,
+   "focus": [
+    0.9,
+    300
+   ],
+   "set": [
+    {
+     "name": "chair",
+     "x": 0.92,
+     "facing": -1
+    },
+    {
+     "name": "desk",
+     "x": 1.2,
+     "w": 0.8
+    }
+   ],
+   "card": {
+    "t": 0.1,
+    "dur": 3.8,
+    "big": "DAY 180",
+    "corner": true,
+    "small": "project complete!"
+   },
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": 0.92,
+     "pose": "typing",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "cheer",
+       "face": "joy",
+       "emote": "sparkle",
+       "t": 1.6
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 1.6,
+     "kind": "confetti",
+     "dur": 2.2
+    }
+   ],
+   "punch_at": [
+    1.6
+   ]
+  },
+  {
+   "id": "6f-day240-photos",
+   "dur": 4.4,
+   "card": {
+    "t": 0.1,
+    "dur": 1.6,
+    "big": "DAY 240",
+    "corner": true
+   },
+   "insert": {
+    "kind": "compare",
+    "reveal": 1.4,
+    "left": {
+     "id": "alex",
+     "label": "Day 1",
+     "pose": "tired",
+     "face": "sleepy"
+    },
+    "right": {
+     "id": "alexFit",
+     "label": "Day 240",
+     "pose": "proud",
+     "face": "smug"
+    }
+   },
+   "actors": []
+  },
+  {
+   "id": "6g-look-calendar",
+   "place": "room",
+   "dur": 2.2,
+   "zoom": 1.4,
+   "focus": [
+    0.25,
+    420
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "35"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": 0.0,
+     "pose": "stand",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        5,
+        -8
+       ],
+       "face": "shocked",
+       "t": 0.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6h-hundreds",
+   "dur": 4.6,
+   "insert": {
+    "kind": "calendar",
+    "from": 0,
+    "to": 240,
+    "marks": [
+     0.2,
+     3.4
+    ],
+    "months": 8
+   },
+   "actors": []
+  },
+  {
+   "id": "6i-smile",
+   "place": "room",
+   "dur": 2.2,
+   "zoom": 1.6,
+   "focus": [
+    0.0,
+    380
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": 0.0,
+     "pose": "proud",
+     "face": "love",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "happy",
+       "emote": "sparkle",
+       "t": 0.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7a-heavy-rain",
+   "place": "street",
+   "time": "day",
+   "weather": "storm",
+   "dur": 2.2,
+   "transition": "fade",
+   "camera": "push",
+   "actors": []
+  },
+  {
+   "id": "7b-tired",
+   "place": "room",
+   "dur": 4.8,
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "34"
+    }
+   ],
+   "zoom": 1.2,
+   "focus": [
+    -0.4,
+    280
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": -0.62,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "sitBed",
+       "face": "sleepy",
+       "look": [
+        -6,
+        -4
+       ],
+       "t": 0.5
+      },
+      {
+       "look": [
+        7,
+        2
+       ],
+       "face": "worried",
+       "emote": "sweat",
+       "t": 1.8
+      },
+      {
+       "face": "sad",
+       "look": [
+        0,
+        4
+       ],
+       "t": 3.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7c-calendar",
+   "dur": 1.8,
+   "insert": {
+    "kind": "calendar",
+    "from": 239,
+    "to": 239,
+    "marks": [
+     0,
+     0.1
+    ],
+    "months": 8
+   },
+   "actors": []
+  },
+  {
+   "id": "7d-old-notebook",
+   "dur": 2.6,
+   "insert": {
+    "kind": "notebook",
+    "title": "MY PLAN",
+    "star": -5,
+    "items": [
+     {
+      "text": "Exercise.",
+      "t": -9
+     },
+     {
+      "text": "Read books.",
+      "t": -9
+     },
+     {
+      "text": "Learn programming.",
+      "t": -9
+     },
+     {
+      "text": "Wake up early.",
+      "t": -9
+     },
+     {
+      "text": "Become successful.",
+      "t": -9
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "7e-breath-and-go",
+   "place": "room",
+   "dur": 8.4,
+   "set": [
+    {
+     "name": "bed",
+     "x": -0.62
+    },
+    {
+     "name": "blanket",
+     "x": -0.62
+    },
+    {
+     "name": "mat",
+     "x": 0.3
+    },
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "34",
+     "times": [
+      7.6
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": -0.62,
+     "pose": "sitBed",
+     "face": "sad",
+     "facing": 1,
+     "beats": [
+      {
+       "face": "neutral",
+       "emote": "dots",
+       "emote_for": 1.4,
+       "t": 0.3
+      },
+      {
+       "face": "determined",
+       "t": 1.6
+      },
+      {
+       "pose": "stand",
+       "t": 2.2
+      },
+      {
+       "to": 0.3,
+       "dur": 1.6,
+       "t": 2.4
+      },
+      {
+       "pose": "plank",
+       "t": 4.1
+      },
+      {
+       "pose": "pushDown",
+       "t": 4.7
+      },
+      {
+       "pose": "plank",
+       "t": 5.3
+      },
+      {
+       "pose": "stand",
+       "face": "happy",
+       "t": 5.9
+      },
+      {
+       "to": 0.05,
+       "dur": 0.5,
+       "t": 6.4
+      },
+      {
+       "pose": "markCal",
+       "hold": "pen",
+       "face": "joy",
+       "t": 7.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7f-satisfied",
+   "place": "room",
+   "dur": 2.4,
+   "zoom": 1.6,
+   "focus": [
+    0.05,
+    380
+   ],
+   "set": [
+    {
+     "name": "calendar",
+     "x": 0.3,
+     "label": "35"
+    }
+   ],
+   "actors": [
+    {
+     "id": "alexFit",
+     "x": 0.05,
+     "pose": "proud",
+     "face": "happy",
+     "facing": -1,
+     "beats": [
+      {
+       "emote": "sparkle",
+       "t": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8a-park-sunrise",
+   "place": "park at sunrise",
+   "dur": 3.8,
+   "transition": "fade",
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "bench",
+     "x": 0.45
+    }
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "sitBench",
+     "face": "neutral",
+     "facing": -1,
+     "beats": []
+    },
+    {
+     "id": "alexFit",
+     "x": -1.7,
+     "pose": "stand",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "to": -0.25,
+       "dur": 2.6,
+       "t": 0.2
+      },
+      {
+       "pose": "wave",
+       "face": "joy",
+       "t": 2.9
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8b-pushups",
+   "place": "park at sunrise",
+   "dur": 5.4,
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "bench",
+     "x": 0.45
+    }
+   ],
+   "punch_at": [
+    1.0
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "sitBench",
+     "face": "neutral",
+     "facing": -1,
+     "beats": [
+      {
+       "face": "shocked",
+       "emote": "!",
+       "emote_for": 1.0,
+       "t": 1.0
+      },
+      {
+       "face": "happy",
+       "t": 2.6
+      },
+      {
+       "pose": "thumbsUp",
+       "hold": "thumb",
+       "face": "joy",
+       "t": 4.2
+      }
+     ]
+    },
+    {
+     "id": "alexFit",
+     "x": -0.3,
+     "pose": "pushupsFast",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "thumbsUp",
+       "hold": "thumb",
+       "face": "smug",
+       "emote": "sparkle",
+       "t": 2.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8c-sunrise",
+   "place": "park at sunrise",
+   "dur": 3.0,
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "bench",
+     "x": 0.45
+    }
+   ],
+   "camera": "pull",
+   "actors": [
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "sitBench",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        6,
+        -4
+       ],
+       "t": 0.2
+      }
+     ]
+    },
+    {
+     "id": "alexFit",
+     "x": -0.3,
+     "pose": "stand",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "look": [
+        6,
+        -4
+       ],
+       "t": 0.2
+      },
+      {
+       "pose": "holdBook",
+       "hold": "notebook",
+       "face": "neutral",
+       "t": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8d-last-page",
+   "dur": 3.8,
+   "insert": {
+    "kind": "notebook",
+    "size": 104,
+    "center": true,
+    "items": [
+     {
+      "text": "JUST SHOW UP.",
+      "t": 0.3
+     },
+     {
+      "text": "EVERY DAY.",
+      "t": 1.5
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "8e-walk-together",
+   "place": "park at sunrise",
+   "dur": 4.6,
+   "set": [
+    {
+     "name": "farMountain",
+     "x": 1.25
+    },
+    {
+     "name": "bench",
+     "x": 0.45
+    }
+   ],
+   "actors": [
+    {
+     "id": "sam",
+     "x": 0.45,
+     "pose": "sitBench",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "stand",
+       "t": 0.4
+      },
+      {
+       "to": 1.85,
+       "dur": 3.6,
+       "t": 0.7
+      }
+     ]
+    },
+    {
+     "id": "alexFit",
+     "x": -0.3,
+     "pose": "holdBook",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "pose": "stand",
+       "hold": null,
+       "t": 0.3
+      },
+      {
+       "to": 1.6,
+       "dur": 3.8,
+       "t": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8f-titles",
+   "dur": 6.6,
+   "insert": {
+    "kind": "title",
+    "lines": [
+     {
+      "text": "SMALL STEPS.",
+      "t": 0.4
+     },
+     {
+      "text": "EVERY DAY.",
+      "t": 1.5
+     },
+     {
+      "text": "BIG CHANGES.",
+      "t": 2.6
+     }
+    ],
+    "fadeOut": 5.2
+   },
+   "actors": []
   }
  ]
 }

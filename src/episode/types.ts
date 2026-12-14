@@ -42,8 +42,9 @@ export interface Line { speaker: string; text: string; at?: number; dur?: number
 export interface SetItem {
   name: SetPropName; x: number; facing?: 1 | -1; label?: string; w?: number;
   on?: [number, number];     // seconds the prop is "active" (alarm rings, screen glows), from scene start
+  times?: number[];          // seconds at which the prop gains one step (cairn: a stone, calendar: an X)
 }
-export interface Card { t: number; dur?: number; big: string; small?: string }
+export interface Card { t: number; dur?: number; big: string; small?: string; corner?: boolean } // corner: small label top-left (day counters)
 export type FxKind = "bonk" | "puff" | "flash" | "speedlines" | "toss" | "confetti";
 export interface Fx {
   t: number; kind: FxKind; dur?: number;
@@ -56,8 +57,11 @@ export interface PhonePost { art: "house" | "trophy" | "travel" | "food" | "cat"
 export interface NoteItem { text: string; t: number; check?: number; strike?: number }
 export type Insert =
   | { kind: "phone"; posts: PhonePost[]; scroll?: number[]; place?: string; time?: "day" | "sunset" | "night" }
-  | { kind: "notebook"; title?: string; items: NoteItem[]; star?: number; place?: string }
-  | { kind: "alarm"; time?: string; ring: [number, number]; slap?: number; place?: string };
+  | { kind: "notebook"; title?: string; items: NoteItem[]; star?: number; place?: string; size?: number; center?: boolean }
+  | { kind: "alarm"; time?: string; ring: [number, number]; slap?: number; place?: string }
+  | { kind: "calendar"; title?: string; from: number; to: number; marks: [number, number]; months?: number; place?: string }
+  | { kind: "compare"; left: { id: string; label: string; pose?: string; face?: string }; right: { id: string; label: string; pose?: string; face?: string }; reveal?: number }
+  | { kind: "title"; lines: { text: string; t: number }[]; fadeOut?: number; bg?: string };
 export interface Scene {
   id: number | string;
   place?: string;            // free text or id → background ("rainy bus stop at night", "classroom"), see docs/BACKGROUNDS.md

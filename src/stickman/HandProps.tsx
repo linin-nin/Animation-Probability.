@@ -4,8 +4,8 @@ import { INK, LINE } from "./theme";
 // Hand-held props. Drawn in the SAME ink weight as the figure, flat fills from the set
 // palette or a single bright colour, so props feel like part of the character world.
 // Origin = the hand. Props stay upright (no rotation) so they always read clearly.
-export type HandProp = "coin" | "phone" | "dice" | "cup" | "sign" | "briefcase" | "balloon" | "book" | "flower" | "ticket" | "pizza" | "trophy" | "flag" | "thumb" | "notebook" | "barbell" | "suitcase";
-export const HAND_PROPS: HandProp[] = ["coin", "phone", "dice", "cup", "sign", "briefcase", "balloon", "book", "flower", "ticket", "pizza", "trophy", "flag", "thumb", "notebook", "barbell", "suitcase"];
+export type HandProp = "coin" | "phone" | "dice" | "cup" | "sign" | "briefcase" | "balloon" | "book" | "flower" | "ticket" | "pizza" | "trophy" | "flag" | "thumb" | "notebook" | "barbell" | "suitcase" | "chips" | "dumbbell" | "stone" | "pen";
+export const HAND_PROPS: HandProp[] = ["coin", "phone", "dice", "cup", "sign", "briefcase", "balloon", "book", "flower", "ticket", "pizza", "trophy", "flag", "thumb", "notebook", "barbell", "suitcase", "chips", "dumbbell", "stone", "pen"];
 const ink = { stroke: INK, strokeWidth: LINE * 0.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 export const PropShape: React.FC<{ name: HandProp; label?: string; frame?: number; accent?: string }> = ({ name, label, frame = 0, accent = "#ff6a3d" }) => {
@@ -34,6 +34,11 @@ export const PropShape: React.FC<{ name: HandProp; label?: string; frame?: numbe
       {[-52, -38, -24].map((y) => <path key={y} d={`M -36 ${y} L 36 ${y}`} stroke="#9fb7d6" strokeWidth={4} />)}<path d="M -50 -70 L -50 0" stroke={accent} strokeWidth={10} /></g>;
     case "suitcase": return <g><path d="M -16 -84 L -16 -100 L 16 -100 L 16 -84" fill="none" {...ink} /><rect x={-50} y={-84} width={100} height={84} rx={12} fill={accent} {...ink} />
       <path d="M -24 -84 L -24 0 M 24 -84 L 24 0" stroke={INK} strokeWidth={5} /></g>;
+    case "chips": return <g transform="rotate(-8)"><path d="M -34 -90 L 34 -90 L 30 4 L -30 4 Z" fill="#ffc23c" {...ink} /><path d="M -34 -90 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8 l 8 -8 l 8 8" fill="none" {...ink} strokeWidth={5} />
+      <circle cx={0} cy={-46} r={16} fill="#ff6a3d" /></g>;
+    case "dumbbell": return <g><path d="M -40 -10 L 40 -10" {...ink} /><rect x={-58} y={-38} width={24} height={56} rx={6} fill="#3a3846" {...ink} /><rect x={34} y={-38} width={24} height={56} rx={6} fill="#3a3846" {...ink} /></g>;
+    case "stone": return <ellipse cx={0} cy={-14} rx={34} ry={20} fill="#b8b2a8" {...ink} />;
+    case "pen": return <g transform="rotate(30)"><rect x={-6} y={-70} width={12} height={70} rx={4} fill="#e0434b" {...ink} strokeWidth={5} /></g>;
     case "barbell": return null; // drawn across both hands by <Stickman>
   }
 };

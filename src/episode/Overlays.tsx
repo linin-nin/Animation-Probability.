@@ -42,13 +42,13 @@ export const Caption: React.FC<{ L: Layout; text: string; progress: number; acce
 };
 
 /** "Odds card": the channel's signature overlay for a number, a fact or a punchline. */
-export const OddsCard: React.FC<{ L: Layout; big: string; small?: string; age: number; left: number }> = ({ L, big, small, age, left }) => {
+export const OddsCard: React.FC<{ L: Layout; big: string; small?: string; age: number; left: number; corner?: boolean }> = ({ L, big, small, age, left, corner }) => {
   const out = left < 6 ? left / 6 : 1;
-  const s = popScale(age) * out;
+  const s = popScale(age) * out * (corner ? 0.62 : 1);
   const fsBig = L.format === "portrait" ? 150 : 120, fsSmall = fsBig * 0.32;
   const w = Math.max(big.length * fsBig * 0.62, (small?.length ?? 0) * fsSmall * 0.55) + 120, h = fsBig * (small ? 1.75 : 1.3);
   return (
-    <g transform={`translate(${L.W / 2} ${L.cardY}) scale(${s}) rotate(${-3 + Math.sin(age * 0.05) * 0.8})`}>
+    <g transform={`translate(${corner ? L.safe.side + w * 0.31 : L.W / 2} ${corner ? L.safe.top + h * 0.62 / 2 + (L.format === "portrait" ? 40 : 10) : L.cardY}) scale(${s}) rotate(${-3 + Math.sin(age * 0.05) * 0.8})`}>
       <rect x={-w / 2 + 14} y={-h / 2 + 14} width={w} height={h} rx={34} fill={INK} />
       <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={34} fill="#fffdf7" stroke={INK} strokeWidth={9} />
       <text x={0} y={small ? -h / 2 + fsBig * 1.02 : fsBig * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fsBig} fill={POP}>{big}</text>

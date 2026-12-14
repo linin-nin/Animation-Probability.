@@ -132,8 +132,8 @@ const NotebookInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "notebo
   const land = L.format === "landscape";
   const pw = land ? L.W * 0.62 : L.W * 0.9, ph = land ? L.H * 1.05 : L.H * 0.62;
   const px = (L.W - pw) / 2, py = land ? L.H * 0.04 : (L.H - ph) / 2;
-  const fs = land ? 76 : 60, lh = fs * 1.45, cw = fs * 0.48;
-  const x0 = px + pw * 0.16, y0 = py + (ins.title ? lh * 2.3 : lh * 1.6);
+  const fs = ins.size ?? (land ? 76 : 60), lh = fs * 1.45, cw = fs * 0.48;
+  const x0 = ins.center ? px + pw * 0.2 : px + pw * 0.16, y0 = ins.center ? py + ph * 0.42 : py + (ins.title ? lh * 2.3 : lh * 1.6);
   const perChar = 0.05;
   let pen: [number, number] | null = null;
   const reveal = (text: string, t: number, x: number, y: number) => {
@@ -143,7 +143,7 @@ const NotebookInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "notebo
     return Math.min(1, k);
   };
   const titleK = ins.title ? reveal(ins.title, (ins.items[0]?.t ?? 0.4) - ins.title.length * perChar - 0.25, x0, py + lh * 1.25) : 0;
-  const starT = ins.star ?? -99, sk = (frame / fps - starT) / 0.7;
+  const sk = ins.star === undefined ? -1 : (frame / fps - ins.star) / 0.7;
   const starR = land ? 105 : 85, scx = px + pw * 0.9, scy = y0 + lh * 2.4;
   const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? starR * 0.45 : starR; return `${i ? "L" : "M"} ${scx + Math.cos(a) * r} ${scy + Math.sin(a) * r}`; }).join(" ") + " Z";
   if (sk > 0 && sk < 1) { const i = Math.min(9, Math.floor(sk * 10)); const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? starR * 0.45 : starR; pen = [scx + Math.cos(a) * r, scy + Math.sin(a) * r]; }
@@ -166,7 +166,7 @@ const NotebookInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "notebo
           return <g key={i}>
             <defs><clipPath id={`nb${i}`}><rect x={x0 - 30} y={y - fs} width={k >= 1 ? pw : 30 + (it.text.length + 1.5) * cw * 1.05 * k} height={fs * 1.4} /></clipPath></defs>
             <g clipPath={`url(#nb${i})`}>
-              <text x={x0} y={y} fontFamily={HAND_FONT} fontWeight={700} fontSize={fs} fill={INK}>•</text>
+              {!ins.center && <text x={x0} y={y} fontFamily={HAND_FONT} fontWeight={700} fontSize={fs} fill={INK}>•</text>}
               <text x={x0 + cw * 1.2} y={y} fontFamily={HAND_FONT} fontWeight={700} fontSize={fs} fill={INK}>{it.text}</text>
             </g>
             {ck > 0 && <path d={`M ${x0 - 70} ${y - fs * 0.35} l 22 24 l 44 -54`} fill="none" stroke="#5bbf4a" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={140} strokeDashoffset={140 * (1 - ck)} />}
@@ -192,6 +192,7 @@ const AlarmInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "alarm" }>
   const t = frame / fps, ringing = t >= ins.ring[0] && t < ins.ring[1];
   const slapK = ins.slap !== undefined ? (t - ins.slap) / 0.18 : -1;
   const cx = L.W / 2, cy = L.H * 0.52, R = Math.min(L.W, L.H) * 0.27;
+  const [hh, mm] = ((ins.time ?? "7:00").match(/(\d+):(\d+)/)?.slice(1).map(Number) ?? [7, 0]) as [number, number];
   const rot = ringing ? Math.sin(frame * 2.3) * 8 : 0, hop = ringing ? Math.abs(Math.sin(frame * 1.15)) * 18 : 0;
   const squash = slapK > 0.8 && slapK < 2.5 ? 0.86 + 0.14 * smooth((slapK - 0.8) / 1.7) : 1;
   // the arm swings down from the top-left and lands on the bell button
@@ -207,8 +208,8 @@ const AlarmInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "alarm" }>
         <path d={`M ${cx - R * 0.6} ${cy + R * 0.8} L ${cx - R * 0.78} ${cy + R * 1.05} M ${cx + R * 0.6} ${cy + R * 0.8} L ${cx + R * 0.78} ${cy + R * 1.05}`} {...ink(LINE * 1.2)} />
         <circle cx={cx} cy={cy} r={R} fill="#fffdf7" {...ink(LINE * 1.2)} />
         {Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return <path key={i} d={`M ${cx + Math.sin(a) * R * 0.8} ${cy - Math.cos(a) * R * 0.8} L ${cx + Math.sin(a) * R * 0.88} ${cy - Math.cos(a) * R * 0.88}`} {...ink(LINE * 0.6)} />; })}
-        <path d={`M ${cx} ${cy} L ${cx + Math.sin((7 / 12) * Math.PI * 2) * R * 0.45} ${cy - Math.cos((7 / 12) * Math.PI * 2) * R * 0.45}`} {...ink(LINE)} />
-        <path d={`M ${cx} ${cy} L ${cx} ${cy - R * 0.68}`} {...ink(LINE * 0.7)} />
+        <path d={`M ${cx} ${cy} L ${cx + Math.sin(((hh % 12) + mm / 60) / 12 * Math.PI * 2) * R * 0.45} ${cy - Math.cos(((hh % 12) + mm / 60) / 12 * Math.PI * 2) * R * 0.45}`} {...ink(LINE)} />
+        <path d={`M ${cx} ${cy} L ${cx + Math.sin(mm / 60 * Math.PI * 2) * R * 0.68} ${cy - Math.cos(mm / 60 * Math.PI * 2) * R * 0.68}`} {...ink(LINE * 0.7)} />
         <circle cx={cx} cy={cy} r={12} fill="#ff6a3d" />
         <text x={cx} y={cy + R * 0.64} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={R * 0.14} fill="#9a96a3">{ins.time ?? "7:00"}</text>
       </g>
@@ -225,12 +226,99 @@ const AlarmInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "alarm" }>
   );
 };
 
+// ── Wall calendar: X marks fill from `from` to `to` between marks[0] and marks[1] seconds ──
+const CalendarInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "calendar" }>; frame: number; fps: number }> = ({ L, ins, frame, fps }) => {
+  const t = frame / fps, months = ins.months ?? 1;
+  const k = Math.min(1, Math.max(0, (t - ins.marks[0]) / Math.max(0.01, ins.marks[1] - ins.marks[0])));
+  const exact = ins.from + (ins.to - ins.from) * k, n = Math.floor(exact + 1e-6), part = exact - n;
+  const cols = months === 1 ? 1 : Math.min(4, months), rows = Math.ceil(months / cols);
+  const big = months === 1;
+  const pw = big ? Math.min(L.W * 0.56, L.H * 0.95) : (L.W * 0.9) / cols - 24, ph = big ? pw * 0.92 : pw * 0.92;
+  const gx = (L.W - cols * (pw + 24) + 24) / 2, gy = big ? (L.H - ph) / 2 + 20 : (L.H - rows * (ph + 24) + 24) / 2 + (L.format === "landscape" ? 40 : 0);
+  let tip: [number, number] | null = null;
+  const pages = Array.from({ length: months }, (_, m) => {
+    const x = gx + (m % cols) * (pw + 24), y = gy + Math.floor(m / cols) * (ph + 24), head = ph * 0.17, cell = (pw - 40) / 7;
+    return <g key={m}>
+      <rect x={x + 10} y={y + 14} width={pw} height={ph} rx={14} fill={INK} opacity={0.2} />
+      <rect x={x} y={y} width={pw} height={ph} rx={14} fill="#fffdf7" {...ink(big ? LINE * 0.7 : 6)} />
+      <rect x={x} y={y} width={pw} height={head} rx={14} fill="#e0434b" {...ink(big ? LINE * 0.7 : 6)} />
+      <text x={x + pw / 2} y={y + head * 0.72} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={head * 0.62} fill="#fffdf7">{big ? (ins.title ?? "MY HABITS") : `MONTH ${m + 1}`}</text>
+      {Array.from({ length: 35 }, (_, i) => {
+        const day = m * 35 + i + 1, cx = x + 20 + cell * ((i % 7) + 0.5), cy = y + head + 14 + cell * (Math.floor(i / 7) + 0.5);
+        const kk = day <= n ? 1 : day === n + 1 ? part : 0;
+        if (kk > 0 && kk < 1) tip = [cx + cell * 0.32 * (kk * 2 - 1), cy + cell * 0.32];
+        const r = cell * 0.32, sw = big ? 10 : 5;
+        return <g key={i}>
+          <rect x={cx - cell * 0.45} y={cy - cell * 0.45} width={cell * 0.9} height={cell * 0.9} rx={6} fill="none" stroke="#e3dccd" strokeWidth={big ? 4 : 2} />
+          {big && <text x={cx - cell * 0.36} y={cy - cell * 0.18} fontFamily={FONT} fontWeight={800} fontSize={cell * 0.2} fill="#b8ad98">{day}</text>}
+          {kk > 0 && <path d={`M ${cx - r} ${cy - r} L ${cx - r + 2 * r * Math.min(1, kk * 2)} ${cy - r + 2 * r * Math.min(1, kk * 2)}`} stroke="#e0434b" strokeWidth={sw} strokeLinecap="round" />}
+          {kk > 0.5 && <path d={`M ${cx + r} ${cy - r} L ${cx + r - 2 * r * Math.min(1, (kk - 0.5) * 2)} ${cy - r + 2 * r * Math.min(1, (kk - 0.5) * 2)}`} stroke="#e0434b" strokeWidth={sw} strokeLinecap="round" />}
+        </g>;
+      })}
+    </g>;
+  });
+  return (
+    <g>
+      <BlurredSet L={L} place={ins.place ?? "room"} frame={frame} dim={0.1} />
+      {pages}
+      {!big && <text x={L.W / 2} y={gy - 30} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={70} fill="#fffdf7" stroke={INK} strokeWidth={14} paintOrder="stroke">{`${n} DAYS`}</text>}
+      {big && tip && (() => { const [x, y] = tip as [number, number]; return <g transform={`translate(${x} ${y}) rotate(-35)`}>
+        <path d={`M 40 -10 L ${L.W * 0.5} 40`} {...ink(LINE * 2.2)} fill="none" />
+        <rect x={-6} y={-14} width={150} height={28} rx={8} fill="#e0434b" {...ink(6)} /><path d="M -6 -14 L -30 0 L -6 14 Z" fill="#f3d9b1" {...ink(5)} />
+        <circle cx={60} cy={20} r={22} fill="#fffdf7" {...ink(LINE * 0.7)} /></g>; })()}
+    </g>
+  );
+};
+
+// ── Before / after photos ──
+const CompareInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "compare" }>; frame: number; fps: number; designs: Record<string, Design> }> = ({ L, ins, frame, fps, designs }) => {
+  const pw = L.format === "landscape" ? L.W * 0.3 : L.W * 0.7, ph = pw * 1.18;
+  const photo = (side: { id: string; label: string; pose?: string; face?: string }, cx: number, cy: number, rot: number, k: number) => {
+    const d = designs[side.id] ?? designOf({ id: side.id }), iw = pw - 50, ih = ph - 150, sc = ih / 760;
+    return <g transform={`translate(${cx} ${cy + (1 - k) * L.H}) rotate(${rot})`} opacity={k > 0 ? 1 : 0}>
+      <rect x={-pw / 2 + 12} y={-ph / 2 + 16} width={pw} height={ph} rx={8} fill={INK} opacity={0.25} />
+      <rect x={-pw / 2} y={-ph / 2} width={pw} height={ph} rx={8} fill="#fffdf7" {...ink(LINE * 0.6)} />
+      <rect x={-iw / 2} y={-ph / 2 + 25} width={iw} height={ih} fill="#e4dccd" {...ink(6)} />
+      <rect x={-iw / 2} y={-ph / 2 + 25 + ih * 0.8} width={iw} height={ih * 0.2} fill="#d7ccb8" />
+      <Stickman design={d} pose={poseAt(side.pose ?? "stand", frame)} facing={1} x={0} y={-ph / 2 + 25 + ih * 0.86} scale={sc} expr={(side.face ?? "neutral") as any} frame={frame} />
+      <text x={0} y={ph / 2 - 40} textAnchor="middle" fontFamily={HAND_FONT} fontWeight={700} fontSize={pw * 0.13} fill={INK}>{side.label}</text>
+    </g>;
+  };
+  const kl = ease(frame / 10), kr = ease((frame / fps - (ins.reveal ?? 1)) * 3);
+  const land = L.format === "landscape";
+  return <g>
+    <BlurredSet L={L} place="room" frame={frame} dim={0.15} />
+    {photo(ins.left, land ? L.W * 0.33 : L.W / 2, land ? L.H / 2 : L.H * 0.3, -5, kl)}
+    {photo(ins.right, land ? L.W * 0.67 : L.W / 2, land ? L.H / 2 : L.H * 0.7, 4, kr)}
+  </g>;
+};
+
+// ── End titles ──
+const TitleInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "title" }>; frame: number; fps: number }> = ({ L, ins, frame, fps }) => {
+  const t = frame / fps, fs = L.format === "landscape" ? 150 : 120, n = ins.lines.length;
+  const fade = ins.fadeOut !== undefined ? Math.min(1, Math.max(0, (t - ins.fadeOut) / 1.2)) : 0;
+  return <g>
+    <rect width={L.W} height={L.H} fill={ins.bg ?? INK} />
+    {ins.lines.map((ln, i) => {
+      const age = (t - ln.t) * fps; if (age < 0) return null;
+      const s = age < 5 ? (age / 5) * 1.15 : age < 9 ? 1.15 - ((age - 5) / 4) * 0.15 : 1;
+      const y = L.H / 2 + (i - (n - 1) / 2) * fs * 1.25 + fs * 0.35;
+      return <text key={i} x={L.W / 2} y={y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fs} fill={i === n - 1 ? "#ff6a3d" : "#fffdf7"}
+        transform={`translate(${L.W / 2} ${y - fs * 0.35}) scale(${s}) translate(${-L.W / 2} ${-(y - fs * 0.35)})`}>{ln.text}</text>;
+    })}
+    <rect width={L.W} height={L.H} fill="#000" opacity={fade} />
+  </g>;
+};
+
 export const InsertView: React.FC<{ L: Layout; insert: Insert; frame: number; fps: number; story: Story; designs: Record<string, Design> }> = ({ L, insert, frame, fps, story, designs }) => {
   const hero = designs[story.characters[0]?.id] ?? designOf({ id: "pip" });
   switch (insert.kind) {
     case "phone": return <PhoneInsert L={L} ins={insert} frame={frame} fps={fps} />;
     case "notebook": return <NotebookInsert L={L} ins={insert} frame={frame} fps={fps} accent={accentHex(hero.accent)} />;
     case "alarm": return <AlarmInsert L={L} ins={insert} frame={frame} fps={fps} />;
+    case "calendar": return <CalendarInsert L={L} ins={insert} frame={frame} fps={fps} />;
+    case "compare": return <CompareInsert L={L} ins={insert} frame={frame} fps={fps} designs={designs} />;
+    case "title": return <TitleInsert L={L} ins={insert} frame={frame} fps={fps} />;
   }
 };
 
