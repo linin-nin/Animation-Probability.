@@ -111,3 +111,26 @@ docs/STYLE_GUIDE.md
 between the two. The plugin's audio and render-QA tools have **not** been tested against this template:
 it does not write the plugin's `timing.json` or read `voice/words.json` yet. Videos render silent
 until a voice/music mix is muxed in.
+
+## Sound (music + SFX, no dialogue)
+
+`scripts/audio/` drives the cartoon-2d-short plugin's procedural audio engine for *The Power of Consistency*:
+
+```bash
+pip install numpy scipy
+```
+
+```bash
+python3 scripts/audio/design.py && python3 scripts/audio/mix_novoice.py sound/consistency
+```
+
+```bash
+ffmpeg -i out/the-power-of-consistency.mp4 -i sound/consistency/audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k out/the-power-of-consistency-final.mp4
+```
+
+* `design.py` holds the sound design (events per scene in seconds, ambience, 18 music sections) and writes
+  `sound/consistency/{story,timing}.json` from the video's own scene lengths, so sound stays in sync after edits.
+* `sfx_extra.py` adds sounds the plugin lacks (alarm, slap, swipe, pop, boing, scribble, tick, page, crunch, sparkle,
+  ding, typing, huff, push-ups, stone, thunder, heartbeat; rain/storm/room beds).
+* `mix_novoice.py` mixes without a voice track: music sections at their `level_lu`, SFX on top, master -15 LUFS, ≤ -2 dBTP.
+  Set `CARTOON_2D_SHORT=<plugin root>` if the plugin is not found automatically.

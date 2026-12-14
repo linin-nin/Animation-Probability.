@@ -1,0 +1,2629 @@
+{
+ "meta": {
+  "title": "The Power of Consistency",
+  "fps": 30,
+  "format": "landscape"
+ },
+ "facts": [
+  {
+   "text": "Original script supplied by the author (no factual claims).",
+   "source": "author's script"
+  }
+ ],
+ "characters": [
+  {
+   "id": "alex"
+  },
+  {
+   "id": "alexBuff"
+  },
+  {
+   "id": "fan0"
+  },
+  {
+   "id": "fan1"
+  },
+  {
+   "id": "fan2"
+  },
+  {
+   "id": "fan3"
+  },
+  {
+   "id": "fan4"
+  },
+  {
+   "id": "fan5"
+  },
+  {
+   "id": "alexFit"
+  },
+  {
+   "id": "sam"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "1a-sleep",
+   "a": 0,
+   "b": 84,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 33,
+     "sfx": "alarm",
+     "dur": 1.7,
+     "p": -0.5
+    },
+    {
+     "f": 42,
+     "sfx": "pop",
+     "hz": 500
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1b-alarm",
+   "a": 84,
+   "b": 156,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 84,
+     "sfx": "alarm",
+     "dur": 1.25
+    },
+    {
+     "f": 116,
+     "sfx": "slap"
+    },
+    {
+     "f": 117,
+     "sfx": "thump",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1c-grab-phone",
+   "a": 156,
+   "b": 240,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 171,
+     "sfx": "swipe",
+     "gain": -4
+    },
+    {
+     "f": 194,
+     "sfx": "pop",
+     "hz": 1200
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1d-feed",
+   "a": 240,
+   "b": 420,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 240,
+     "sfx": "swoosh_long",
+     "gain": -4
+    },
+    {
+     "f": 297,
+     "sfx": "swipe"
+    },
+    {
+     "f": 354,
+     "sfx": "swipe"
+    },
+    {
+     "f": 252,
+     "sfx": "pop",
+     "hz": 1500,
+     "gain": -3
+    },
+    {
+     "f": 309,
+     "sfx": "pop",
+     "hz": 1600,
+     "gain": -3
+    },
+    {
+     "f": 366,
+     "sfx": "pop",
+     "hz": 1700,
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1e-reaction",
+   "a": 420,
+   "b": 534,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 429,
+     "sfx": "pop",
+     "hz": 700
+    },
+    {
+     "f": 498,
+     "sfx": "sparkle"
+    },
+    {
+     "f": 498,
+     "sfx": "whoa",
+     "gain": -6
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1f-jump",
+   "a": 534,
+   "b": 606,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 538,
+     "sfx": "boing"
+    },
+    {
+     "f": 564,
+     "sfx": "thump"
+    },
+    {
+     "f": 576,
+     "sfx": "pop",
+     "hz": 900
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1g-mirror",
+   "a": 606,
+   "b": 702,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 618,
+     "sfx": "boing",
+     "up": false,
+     "gain": -6
+    },
+    {
+     "f": 651,
+     "sfx": "pop",
+     "hz": 600
+    },
+    {
+     "f": 675,
+     "sfx": "sparkle",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1h-dream-gym",
+   "a": 702,
+   "b": 771,
+   "light": "day",
+   "ambience": "none",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 702,
+     "sfx": "swoosh_long"
+    },
+    {
+     "f": 706,
+     "sfx": "hammer",
+     "big": 1.4
+    },
+    {
+     "f": 732,
+     "sfx": "sparkle"
+    },
+    {
+     "f": 702,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1i-dream-mountain",
+   "a": 771,
+   "b": 840,
+   "light": "golden",
+   "ambience": "none",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 780,
+     "sfx": "whoosh",
+     "dur": 1.2,
+     "gain": -4
+    },
+    {
+     "f": 771,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1j-dream-trophy",
+   "a": 840,
+   "b": 909,
+   "light": "day",
+   "ambience": "none",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 846,
+     "sfx": "applause",
+     "dur": 2.2,
+     "gain": -3
+    },
+    {
+     "f": 846,
+     "sfx": "ding"
+    },
+    {
+     "f": 840,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1k-dream-crowd",
+   "a": 909,
+   "b": 990,
+   "light": "day",
+   "ambience": "none",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 912,
+     "sfx": "cheer",
+     "dur": 2.6
+    },
+    {
+     "f": 909,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1l-reality",
+   "a": 990,
+   "b": 1086,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 990,
+     "sfx": "flash"
+    },
+    {
+     "f": 1000,
+     "sfx": "boing",
+     "up": false
+    },
+    {
+     "f": 1059,
+     "sfx": "pop",
+     "hz": 400
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1m-the-list",
+   "a": 1086,
+   "b": 1278,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1101,
+     "sfx": "scribble",
+     "dur": 0.5
+    },
+    {
+     "f": 1120,
+     "sfx": "scribble",
+     "dur": 0.6
+    },
+    {
+     "f": 1143,
+     "sfx": "scribble",
+     "dur": 0.95
+    },
+    {
+     "f": 1174,
+     "sfx": "scribble",
+     "dur": 0.75
+    },
+    {
+     "f": 1200,
+     "sfx": "scribble",
+     "dur": 0.95
+    },
+    {
+     "f": 1088,
+     "sfx": "scribble",
+     "dur": 0.4
+    },
+    {
+     "f": 1233,
+     "sfx": "scribble",
+     "dur": 0.7
+    },
+    {
+     "f": 1254,
+     "sfx": "sparkle"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "1n-thumbs-up",
+   "a": 1278,
+   "b": 1356,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1293,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2a-day1-up",
+   "a": 1356,
+   "b": 1464,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1362,
+     "sfx": "alarm",
+     "dur": 0.8,
+     "p": -0.6
+    },
+    {
+     "f": 1380,
+     "sfx": "pop",
+     "hz": 800
+    },
+    {
+     "f": 1401,
+     "sfx": "boing"
+    },
+    {
+     "f": 1422,
+     "sfx": "thump"
+    },
+    {
+     "f": 1360,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2b-five-pushups",
+   "a": 1464,
+   "b": 1644,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1476,
+     "sfx": "pushups",
+     "n": 5,
+     "every": 0.65
+    },
+    {
+     "f": 1580,
+     "sfx": "cheer",
+     "dur": 2.0,
+     "voices": 10,
+     "gain": -6
+    },
+    {
+     "f": 1580,
+     "sfx": "ding"
+    },
+    {
+     "f": 1580,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2c-read",
+   "a": 1644,
+   "b": 1734,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1650,
+     "sfx": "page"
+    },
+    {
+     "f": 1692,
+     "sfx": "sparkle",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2d-study",
+   "a": 1734,
+   "b": 1830,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1737,
+     "sfx": "type",
+     "dur": 3.0
+    },
+    {
+     "f": 1788,
+     "sfx": "ding",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2e-checklist",
+   "a": 1830,
+   "b": 1932,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1842,
+     "sfx": "tick"
+    },
+    {
+     "f": 1857,
+     "sfx": "tick"
+    },
+    {
+     "f": 1872,
+     "sfx": "tick"
+    },
+    {
+     "f": 1887,
+     "sfx": "tick"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2f-proud-night",
+   "a": 1932,
+   "b": 2016,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 1941,
+     "sfx": "sparkle",
+     "gain": -5
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2g-day2-one-eye",
+   "a": 2016,
+   "b": 2088,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2016,
+     "sfx": "alarm",
+     "dur": 2.4,
+     "p": -0.6
+    },
+    {
+     "f": 2020,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2h-day2-slap",
+   "a": 2088,
+   "b": 2166,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2088,
+     "sfx": "alarm",
+     "dur": 1.1
+    },
+    {
+     "f": 2115,
+     "sfx": "slap"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2i-day2-sofa",
+   "a": 2166,
+   "b": 2346,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2235,
+     "sfx": "footstep",
+     "scufhz": 0.9
+    },
+    {
+     "f": 2250,
+     "sfx": "footstep",
+     "scufhz": 0.9
+    },
+    {
+     "f": 2265,
+     "sfx": "footstep",
+     "scufhz": 0.9
+    },
+    {
+     "f": 2280,
+     "sfx": "footstep",
+     "scufhz": 0.9
+    },
+    {
+     "f": 2295,
+     "sfx": "footstep",
+     "scufhz": 0.9
+    },
+    {
+     "f": 2307,
+     "sfx": "thump",
+     "gain": -4
+    },
+    {
+     "f": 2169,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2j-day2-videos",
+   "a": 2346,
+   "b": 2430,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2346,
+     "sfx": "murmur",
+     "dur": 2.8,
+     "voices": 4,
+     "gain": -10,
+     "p": 0.3
+    },
+    {
+     "f": 2382,
+     "sfx": "pop",
+     "hz": 1200
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2k-day3-choice",
+   "a": 2430,
+   "b": 2616,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2448,
+     "sfx": "pop",
+     "hz": 800
+    },
+    {
+     "f": 2520,
+     "sfx": "pop",
+     "hz": 1300
+    },
+    {
+     "f": 2532,
+     "sfx": "whoosh"
+    },
+    {
+     "f": 2550,
+     "sfx": "thump"
+    },
+    {
+     "f": 2434,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2l-day7-mess",
+   "a": 2616,
+   "b": 2748,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2616,
+     "sfx": "crunch",
+     "dur": 0.6
+    },
+    {
+     "f": 2664,
+     "sfx": "crunch",
+     "dur": 0.6
+    },
+    {
+     "f": 2712,
+     "sfx": "crunch",
+     "dur": 0.6
+    },
+    {
+     "f": 2620,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "2m-day7-hide",
+   "a": 2748,
+   "b": 2886,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 2754,
+     "sfx": "pop",
+     "hz": 500
+    },
+    {
+     "f": 2814,
+     "sfx": "whoosh",
+     "dur": 0.4,
+     "gain": -4
+    },
+    {
+     "f": 2829,
+     "sfx": "thump",
+     "gain": -6
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3a-park-walk",
+   "a": 2886,
+   "b": 3024,
+   "light": "day",
+   "ambience": "day",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 2889,
+     "sfx": "footstep",
+     "scufhz": 0.4,
+     "p": -0.5
+    },
+    {
+     "f": 2904,
+     "sfx": "footstep",
+     "scufhz": 0.4,
+     "p": -0.5
+    },
+    {
+     "f": 2919,
+     "sfx": "footstep",
+     "scufhz": 0.4,
+     "p": -0.5
+    },
+    {
+     "f": 2934,
+     "sfx": "footstep",
+     "scufhz": 0.4,
+     "p": -0.5
+    },
+    {
+     "f": 2949,
+     "sfx": "footstep",
+     "scufhz": 0.4,
+     "p": -0.5
+    },
+    {
+     "f": 2886,
+     "sfx": "pushups",
+     "n": 7,
+     "every": 0.35,
+     "gain": -4,
+     "p": 0.3
+    },
+    {
+     "f": 2967,
+     "sfx": "pop",
+     "hz": 1000
+    },
+    {
+     "f": 2886,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3b-sam-trains",
+   "a": 3024,
+   "b": 3186,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3024,
+     "sfx": "huff",
+     "gain": -4,
+     "p": 0.3
+    },
+    {
+     "f": 3102,
+     "sfx": "whoosh"
+    },
+    {
+     "f": 3132,
+     "sfx": "whoosh"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3c-belly",
+   "a": 3186,
+   "b": 3270,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3195,
+     "sfx": "boing",
+     "up": false,
+     "gain": -6
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3d-one-pushup",
+   "a": 3270,
+   "b": 3378,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3294,
+     "sfx": "huff"
+    },
+    {
+     "f": 3314,
+     "sfx": "thump"
+    },
+    {
+     "f": 3315,
+     "sfx": "oof",
+     "kind": "ugh"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3e-pretend",
+   "a": 3378,
+   "b": 3510,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3414,
+     "sfx": "whoosh",
+     "dur": 0.4
+    },
+    {
+     "f": 3387,
+     "sfx": "footstep",
+     "p": 0.3
+    },
+    {
+     "f": 3400,
+     "sfx": "footstep",
+     "p": 0.3
+    },
+    {
+     "f": 3414,
+     "sfx": "footstep",
+     "p": 0.3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3f-stones",
+   "a": 3510,
+   "b": 3666,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3528,
+     "sfx": "stone"
+    },
+    {
+     "f": 3552,
+     "sfx": "stone"
+    },
+    {
+     "f": 3576,
+     "sfx": "stone"
+    },
+    {
+     "f": 3600,
+     "sfx": "stone"
+    },
+    {
+     "f": 3624,
+     "sfx": "stone"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3g-point-mountain",
+   "a": 3666,
+   "b": 3798,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3714,
+     "sfx": "sparkle",
+     "gain": -5
+    },
+    {
+     "f": 3762,
+     "sfx": "pop",
+     "hz": 600
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "3h-sam-thumbs",
+   "a": 3798,
+   "b": 3900,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3870,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4a-home",
+   "a": 3900,
+   "b": 3984,
+   "light": "golden",
+   "ambience": "room",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 3909,
+     "sfx": "page"
+    },
+    {
+     "f": 3900,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4b-rewrite",
+   "a": 3984,
+   "b": 4194,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 3996,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4006,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4017,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4027,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4038,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4068,
+     "sfx": "scribble",
+     "dur": 0.5
+    },
+    {
+     "f": 4095,
+     "sfx": "scribble",
+     "dur": 0.9
+    },
+    {
+     "f": 4128,
+     "sfx": "scribble",
+     "dur": 1.1
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4c-first-pushup",
+   "a": 4194,
+   "b": 4356,
+   "light": "golden",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4272,
+     "sfx": "huff"
+    },
+    {
+     "f": 4311,
+     "sfx": "sparkle",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4d-mark1",
+   "a": 4356,
+   "b": 4422,
+   "light": "golden",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4374,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4382,
+     "sfx": "ding",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4e-one-page",
+   "a": 4422,
+   "b": 4500,
+   "light": "golden",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4431,
+     "sfx": "page"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4f-mark2",
+   "a": 4500,
+   "b": 4554,
+   "light": "golden",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4515,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4522,
+     "sfx": "ding",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4g-five-min",
+   "a": 4554,
+   "b": 4644,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4557,
+     "sfx": "type",
+     "dur": 2.8
+    },
+    {
+     "f": 4560,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4h-mark3",
+   "a": 4644,
+   "b": 4728,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4659,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 4680,
+     "sfx": "sparkle"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4i-next-day-pushup",
+   "a": 4728,
+   "b": 4794,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4749,
+     "sfx": "huff"
+    },
+    {
+     "f": 4732,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4j-next-day-read",
+   "a": 4794,
+   "b": 4854,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4800,
+     "sfx": "page"
+    },
+    {
+     "f": 4798,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4k-next-day-study",
+   "a": 4854,
+   "b": 4914,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4857,
+     "sfx": "type",
+     "dur": 1.8
+    },
+    {
+     "f": 4858,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "4l-calendar-run",
+   "a": 4914,
+   "b": 5076,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 4926,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 4940,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 4954,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 4968,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 4982,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 4996,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 5011,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 5025,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 5039,
+     "sfx": "scribble",
+     "dur": 0.25,
+     "gain": -2
+    },
+    {
+     "f": 5058,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5a-day15-tired",
+   "a": 5076,
+   "b": 5208,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5175,
+     "sfx": "pop",
+     "hz": 1400
+    },
+    {
+     "f": 5175,
+     "sfx": "heartbeat"
+    },
+    {
+     "f": 5080,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5b-remember",
+   "a": 5208,
+   "b": 5250,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5208,
+     "sfx": "whoosh",
+     "dur": 0.4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5c-day15-pushup",
+   "a": 5250,
+   "b": 5418,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5283,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5295,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5307,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5319,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5352,
+     "sfx": "huff"
+    },
+    {
+     "f": 5354,
+     "sfx": "oof",
+     "kind": "oh",
+     "gain": -6
+    },
+    {
+     "f": 5388,
+     "sfx": "sparkle",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5d-mark15",
+   "a": 5418,
+   "b": 5478,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5433,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 5440,
+     "sfx": "ding",
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5e-day20-rain",
+   "a": 5478,
+   "b": 5544,
+   "light": "golden",
+   "ambience": "rain",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5502,
+     "sfx": "thunder",
+     "dur": 2.0,
+     "gain": -6
+    },
+    {
+     "f": 5482,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5f-day20-laptop",
+   "a": 5544,
+   "b": 5784,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5544,
+     "sfx": "type",
+     "dur": 1.2,
+     "gain": -4
+    },
+    {
+     "f": 5584,
+     "sfx": "clink"
+    },
+    {
+     "f": 5610,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5624,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5637,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5651,
+     "sfx": "footstep",
+     "scufhz": 0.8
+    },
+    {
+     "f": 5658,
+     "sfx": "pop",
+     "hz": 900
+    },
+    {
+     "f": 5691,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 5703,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 5715,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 5727,
+     "sfx": "type",
+     "dur": 1.8
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5f2-reopen",
+   "a": 5784,
+   "b": 5862,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5787,
+     "sfx": "type",
+     "dur": 2.4
+    },
+    {
+     "f": 5796,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5g-day30-clock",
+   "a": 5862,
+   "b": 5922,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5862,
+     "sfx": "heartbeat"
+    },
+    {
+     "f": 5892,
+     "sfx": "heartbeat"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5h-day30-panic",
+   "a": 5922,
+   "b": 6060,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 5934,
+     "sfx": "pop",
+     "hz": 1800
+    },
+    {
+     "f": 5952,
+     "sfx": "boing"
+    },
+    {
+     "f": 5970,
+     "sfx": "thump"
+    },
+    {
+     "f": 5973,
+     "sfx": "whoa",
+     "gain": -6
+    },
+    {
+     "f": 5982,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5i-day30-breathe",
+   "a": 6060,
+   "b": 6204,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6114,
+     "sfx": "huff",
+     "gain": 4
+    },
+    {
+     "f": 6147,
+     "sfx": "huff",
+     "gain": 2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "5j-day30-do-it",
+   "a": 6204,
+   "b": 6402,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6222,
+     "sfx": "huff"
+    },
+    {
+     "f": 6264,
+     "sfx": "page"
+    },
+    {
+     "f": 6372,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 6381,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6a-day45",
+   "a": 6402,
+   "b": 6534,
+   "light": "day",
+   "ambience": "room",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 6402,
+     "sfx": "pushups",
+     "n": 10,
+     "every": 0.35
+    },
+    {
+     "f": 6507,
+     "sfx": "ding"
+    },
+    {
+     "f": 6402,
+     "sfx": "swoosh_long",
+     "gain": -3
+    },
+    {
+     "f": 6405,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6b-day60",
+   "a": 6534,
+   "b": 6636,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6540,
+     "sfx": "page"
+    },
+    {
+     "f": 6579,
+     "sfx": "cheer",
+     "dur": 1.8,
+     "voices": 8,
+     "gain": -8
+    },
+    {
+     "f": 6579,
+     "sfx": "sparkle"
+    },
+    {
+     "f": 6537,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6c-day90",
+   "a": 6636,
+   "b": 6732,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6639,
+     "sfx": "type",
+     "dur": 3.0
+    },
+    {
+     "f": 6639,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6d-day120-run",
+   "a": 6732,
+   "b": 6852,
+   "light": "day",
+   "ambience": "day",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6738,
+     "sfx": "swoosh_long"
+    },
+    {
+     "f": 6795,
+     "sfx": "sparkle"
+    },
+    {
+     "f": 6738,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6745,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6752,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6760,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6767,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6774,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6781,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6788,
+     "sfx": "footstep",
+     "scufhz": 0.2
+    },
+    {
+     "f": 6735,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6e-day180",
+   "a": 6852,
+   "b": 6972,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6855,
+     "sfx": "type",
+     "dur": 1.4
+    },
+    {
+     "f": 6900,
+     "sfx": "applause",
+     "dur": 2.2,
+     "gain": -4
+    },
+    {
+     "f": 6900,
+     "sfx": "ding"
+    },
+    {
+     "f": 6855,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6f-day240-photos",
+   "a": 6972,
+   "b": 7104,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 6972,
+     "sfx": "page"
+    },
+    {
+     "f": 7014,
+     "sfx": "whoosh"
+    },
+    {
+     "f": 6975,
+     "sfx": "pop",
+     "hz": 1100,
+     "gain": -2
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6g-look-calendar",
+   "a": 7104,
+   "b": 7170,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7116,
+     "sfx": "whoa",
+     "gain": -6
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6h-hundreds",
+   "a": 7170,
+   "b": 7308,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7176,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7184,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7192,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7200,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7208,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7216,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7225,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7233,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7241,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7249,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7257,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7265,
+     "sfx": "scribble",
+     "dur": 0.2,
+     "gain": -3
+    },
+    {
+     "f": 7272,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "6i-smile",
+   "a": 7308,
+   "b": 7374,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7332,
+     "sfx": "sparkle"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7a-heavy-rain",
+   "a": 7374,
+   "b": 7440,
+   "light": "day",
+   "ambience": "storm",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 7392,
+     "sfx": "thunder",
+     "dur": 2.5
+    },
+    {
+     "f": 7374,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7b-tired",
+   "a": 7440,
+   "b": 7584,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7494,
+     "sfx": "pop",
+     "hz": 500
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7c-calendar",
+   "a": 7584,
+   "b": 7638,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7584,
+     "sfx": "whoosh",
+     "dur": 0.4,
+     "gain": -4
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7d-old-notebook",
+   "a": 7638,
+   "b": 7716,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7638,
+     "sfx": "page"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7e-breath-and-go",
+   "a": 7716,
+   "b": 7968,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7725,
+     "sfx": "huff",
+     "gain": 4
+    },
+    {
+     "f": 7764,
+     "sfx": "pop",
+     "hz": 900
+    },
+    {
+     "f": 7791,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 7803,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 7815,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 7827,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 7857,
+     "sfx": "huff"
+    },
+    {
+     "f": 7944,
+     "sfx": "scribble",
+     "dur": 0.3
+    },
+    {
+     "f": 7953,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "7f-satisfied",
+   "a": 7968,
+   "b": 8040,
+   "light": "day",
+   "ambience": "rain_inside",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 7986,
+     "sfx": "sparkle"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8a-park-sunrise",
+   "a": 8040,
+   "b": 8154,
+   "light": "golden",
+   "ambience": "golden",
+   "xfade": true,
+   "cast": [],
+   "events": [
+    {
+     "f": 8049,
+     "sfx": "footstep",
+     "scufhz": 0.3,
+     "p": -0.4
+    },
+    {
+     "f": 8064,
+     "sfx": "footstep",
+     "scufhz": 0.3,
+     "p": -0.4
+    },
+    {
+     "f": 8079,
+     "sfx": "footstep",
+     "scufhz": 0.3,
+     "p": -0.4
+    },
+    {
+     "f": 8094,
+     "sfx": "footstep",
+     "scufhz": 0.3,
+     "p": -0.4
+    },
+    {
+     "f": 8109,
+     "sfx": "footstep",
+     "scufhz": 0.3,
+     "p": -0.4
+    },
+    {
+     "f": 8040,
+     "sfx": "swoosh_long",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8b-pushups",
+   "a": 8154,
+   "b": 8316,
+   "light": "golden",
+   "ambience": "golden",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 8154,
+     "sfx": "pushups",
+     "n": 8,
+     "every": 0.35
+    },
+    {
+     "f": 8184,
+     "sfx": "pop",
+     "hz": 1200
+    },
+    {
+     "f": 8184,
+     "sfx": "whoa",
+     "gain": -6
+    },
+    {
+     "f": 8238,
+     "sfx": "ding"
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8c-sunrise",
+   "a": 8316,
+   "b": 8406,
+   "light": "golden",
+   "ambience": "golden",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 8358,
+     "sfx": "page",
+     "gain": -3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8d-last-page",
+   "a": 8406,
+   "b": 8520,
+   "light": "day",
+   "ambience": "room",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 8415,
+     "sfx": "scribble",
+     "dur": 0.9
+    },
+    {
+     "f": 8451,
+     "sfx": "scribble",
+     "dur": 0.7
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8e-walk-together",
+   "a": 8520,
+   "b": 8658,
+   "light": "golden",
+   "ambience": "golden",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 8538,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8552,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8567,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8581,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8596,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8610,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8624,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    },
+    {
+     "f": 8639,
+     "sfx": "footstep",
+     "scufhz": 0.3
+    }
+   ],
+   "lines": []
+  },
+  {
+   "id": "8f-titles",
+   "a": 8658,
+   "b": 8856,
+   "light": "day",
+   "ambience": "none",
+   "xfade": false,
+   "cast": [],
+   "events": [
+    {
+     "f": 8670,
+     "sfx": "hammer",
+     "big": 0.6,
+     "gain": -8
+    },
+    {
+     "f": 8703,
+     "sfx": "hammer",
+     "big": 0.6,
+     "gain": -8
+    },
+    {
+     "f": 8736,
+     "sfx": "hammer",
+     "big": 0.6,
+     "gain": -8
+    },
+    {
+     "f": 8736,
+     "sfx": "sparkle"
+    }
+   ],
+   "lines": []
+  }
+ ],
+ "audio": {
+  "music": [
+   {
+    "scenes": [
+     "1a-sleep",
+     "1c-grab-phone"
+    ],
+    "preset": "light",
+    "bpm": 88,
+    "key": "F",
+    "mode": "major",
+    "seed": 2,
+    "level_lu": -4,
+    "section": "lazy morning"
+   },
+   {
+    "scenes": [
+     "1d-feed",
+     "1g-mirror"
+    ],
+    "preset": "light",
+    "bpm": 112,
+    "key": "C",
+    "mode": "major",
+    "seed": 4,
+    "level_lu": -4,
+    "section": "scroll + inspired"
+   },
+   {
+    "scenes": [
+     "1h-dream-gym",
+     "1k-dream-crowd"
+    ],
+    "preset": "march",
+    "bpm": 128,
+    "key": "Bb",
+    "mode": "major",
+    "seed": 1,
+    "level_lu": -2,
+    "section": "fantasy"
+   },
+   {
+    "scenes": [
+     "1l-reality",
+     "1l-reality"
+    ],
+    "preset": "silence",
+    "section": "reality"
+   },
+   {
+    "scenes": [
+     "1m-the-list",
+     "1n-thumbs-up"
+    ],
+    "preset": "light",
+    "bpm": 104,
+    "key": "G",
+    "mode": "major",
+    "seed": 6,
+    "level_lu": -6,
+    "section": "the list"
+   },
+   {
+    "scenes": [
+     "2a-day1-up",
+     "2f-proud-night"
+    ],
+    "preset": "march",
+    "bpm": 116,
+    "key": "C",
+    "mode": "major",
+    "seed": 3,
+    "level_lu": -5,
+    "section": "day 1"
+   },
+   {
+    "scenes": [
+     "2g-day2-one-eye",
+     "2m-day7-hide"
+    ],
+    "preset": "light",
+    "bpm": 76,
+    "key": "D",
+    "mode": "minor",
+    "seed": 5,
+    "level_lu": -5,
+    "section": "motivation fades"
+   },
+   {
+    "scenes": [
+     "3a-park-walk",
+     "3e-pretend"
+    ],
+    "preset": "light",
+    "bpm": 98,
+    "key": "F",
+    "mode": "major",
+    "seed": 7,
+    "level_lu": -6,
+    "section": "park"
+   },
+   {
+    "scenes": [
+     "3f-stones",
+     "4b-rewrite"
+    ],
+    "preset": "waltz",
+    "bpm": 84,
+    "key": "F",
+    "mode": "major",
+    "seed": 2,
+    "level_lu": -5,
+    "section": "small stones"
+   },
+   {
+    "scenes": [
+     "4c-first-pushup",
+     "4l-calendar-run"
+    ],
+    "preset": "light",
+    "bpm": 104,
+    "key": "G",
+    "mode": "major",
+    "seed": 8,
+    "level_lu": -6,
+    "section": "start small"
+   },
+   {
+    "scenes": [
+     "5a-day15-tired",
+     "5d-mark15"
+    ],
+    "preset": "light",
+    "bpm": 80,
+    "key": "A",
+    "mode": "minor",
+    "seed": 3,
+    "level_lu": -6,
+    "section": "day 15"
+   },
+   {
+    "scenes": [
+     "5e-day20-rain",
+     "5f2-reopen"
+    ],
+    "preset": "tense",
+    "bpm": 66,
+    "key": "A",
+    "mode": "minor",
+    "seed": 1,
+    "level_lu": -7,
+    "section": "day 20 rain"
+   },
+   {
+    "scenes": [
+     "5g-day30-clock",
+     "5i-day30-breathe"
+    ],
+    "preset": "tense",
+    "bpm": 92,
+    "key": "D",
+    "mode": "minor",
+    "seed": 4,
+    "level_lu": -6,
+    "section": "day 30 panic"
+   },
+   {
+    "scenes": [
+     "5j-day30-do-it",
+     "5j-day30-do-it"
+    ],
+    "preset": "light",
+    "bpm": 100,
+    "key": "D",
+    "mode": "major",
+    "seed": 9,
+    "level_lu": -6,
+    "section": "do it anyway"
+   },
+   {
+    "scenes": [
+     "6a-day45",
+     "6i-smile"
+    ],
+    "preset": "march",
+    "bpm": 132,
+    "key": "Eb",
+    "mode": "major",
+    "seed": 2,
+    "level_lu": -3,
+    "section": "transformation"
+   },
+   {
+    "scenes": [
+     "7a-heavy-rain",
+     "7d-old-notebook"
+    ],
+    "preset": "tense",
+    "bpm": 60,
+    "key": "C",
+    "mode": "minor",
+    "seed": 5,
+    "level_lu": -8,
+    "section": "final test"
+   },
+   {
+    "scenes": [
+     "7e-breath-and-go",
+     "7f-satisfied"
+    ],
+    "preset": "waltz",
+    "bpm": 90,
+    "key": "C",
+    "mode": "major",
+    "seed": 6,
+    "level_lu": -5,
+    "section": "shows up"
+   },
+   {
+    "scenes": [
+     "8a-park-sunrise",
+     "8f-titles"
+    ],
+    "preset": "waltz",
+    "bpm": 88,
+    "key": "Eb",
+    "mode": "major",
+    "seed": 3,
+    "level_lu": -3,
+    "section": "ending"
+   }
+  ],
+  "seed": 11,
+  "auto_whoosh": false,
+  "voice": null
+ }
+}
