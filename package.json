@@ -1,0 +1,27 @@
+{
+  "name": "animation-probability",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stickman video template: one reusable ink stickman rig, pose/expression library, story.json-driven episodes in 9:16 and 16:9.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "tsc": "tsc --noEmit",
+    "sheet": "remotion still src/index.ts CharacterSheet out/character-sheet.png",
+    "poses": "remotion still src/index.ts PoseSheet out/pose-sheet.png",
+    "render:short": "remotion render src/index.ts DemoShort out/demo-short.mp4",
+    "render:long": "remotion render src/index.ts DemoLong out/demo-long.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.6.0"
+  },
+  "license": "MIT"
+}

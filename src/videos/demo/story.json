@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "title": "Five Heads in a Row",
+    "fps": 30,
+    "format": "both",
+    "captions": true
+  },
+  "characters": [
+    {
+      "id": "pip",
+      "design": "pip"
+    },
+    {
+      "id": "dot",
+      "design": "dot"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "place": "park",
+      "camera": "static",
+      "actors": [
+        {
+          "id": "pip",
+          "x": -1.7,
+          "face": "happy",
+          "beats": [
+            {
+              "t": 0,
+              "to": -0.42,
+              "move": "walk"
+            },
+            {
+              "t": 1.9,
+              "pose": "wave",
+              "face": "joy",
+              "emote": "!"
+            },
+            {
+              "t": 3.0,
+              "pose": "stand",
+              "face": "happy"
+            },
+            {
+              "t": 5.2,
+              "face": "smug",
+              "pose": "handsHips"
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "x": 0.45,
+          "pose": "phone",
+          "hold": "phone",
+          "face": "deadpan",
+          "facing": "pip",
+          "beats": [
+            {
+              "t": 1.5,
+              "pose": "stand",
+              "hold": null,
+              "face": "neutral",
+              "look": [
+                -3,
+                0
+              ]
+            },
+            {
+              "t": 2.4,
+              "pose": "explain",
+              "face": "smug"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dot",
+          "text": "Bet you can't flip heads five times in a row.",
+          "at": 2.4
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "place": "park",
+      "camera": "push",
+      "punch_at": [
+        2.3
+      ],
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.42,
+          "pose": "proud",
+          "face": "smug",
+          "beats": [
+            {
+              "t": 2.3,
+              "face": "shocked",
+              "pose": "shocked",
+              "emote": "!?"
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "x": 0.45,
+          "pose": "armsCrossed",
+          "face": "deadpan",
+          "beats": [
+            {
+              "t": 2.0,
+              "pose": "pointUp",
+              "face": "smug"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "Easy. It's fifty-fifty!",
+          "at": 0.2
+        }
+      ],
+      "card": {
+        "t": 2.1,
+        "dur": 2.6,
+        "big": "1 in 32",
+        "small": "five heads in a row ≈ 3%"
+      },
+      "dur": 5.0
+    },
+    {
+      "id": 3,
+      "place": "park",
+      "camera": "static",
+      "punch_at": [
+        1.75
+      ],
+      "shake_at": [
+        1.75
+      ],
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.45,
+          "pose": "flip",
+          "hold": "coin",
+          "face": "determined",
+          "beats": [
+            {
+              "t": 0.6,
+              "pose": "pointUp",
+              "hold": null,
+              "face": "happy",
+              "look": [
+                0,
+                -6
+              ]
+            },
+            {
+              "t": 1.2,
+              "pose": "stand",
+              "face": "worried",
+              "look": [
+                0,
+                -8
+              ]
+            },
+            {
+              "t": 1.75,
+              "pose": "tired",
+              "face": "dizzy"
+            },
+            {
+              "t": 3.4,
+              "pose": "facepalm",
+              "face": "embarrassed",
+              "emote": "sweat"
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "x": 0.68,
+          "pose": "armsCrossed",
+          "face": "neutral",
+          "beats": [
+            {
+              "t": 1.9,
+              "pose": "laugh",
+              "face": "laugh"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 0.6,
+          "kind": "toss",
+          "prop": "coin",
+          "at": "pip.hand",
+          "to": "pip.top",
+          "dur": 1.15,
+          "height": 620
+        },
+        {
+          "t": 1.75,
+          "kind": "bonk",
+          "at": "pip.top",
+          "dur": 1.6
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dot",
+          "text": "Heads... technically.",
+          "at": 2.4
+        }
+      ],
+      "dur": 5.2
+    },
+    {
+      "id": 4,
+      "place": "park",
+      "camera": "pull",
+      "transition": "fade",
+      "set": [
+        {
+          "name": "bench",
+          "x": 0.05
+        }
+      ],
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.25,
+          "pose": "sitSad",
+          "face": "sad",
+          "facing": 1,
+          "beats": [
+            {
+              "t": 4.7,
+              "pose": "cheer",
+              "face": "joy",
+              "emote": "sparkle",
+              "facing": "dot"
+            },
+            {
+              "t": 6.6,
+              "pose": "fistPump",
+              "face": "determined"
+            }
+          ]
+        },
+        {
+          "id": "dot",
+          "x": 1.7,
+          "face": "neutral",
+          "beats": [
+            {
+              "t": 0.4,
+              "to": "pip",
+              "move": "walk",
+              "gap": 250,
+              "dur": 1.5
+            },
+            {
+              "t": 1.9,
+              "pose": "pat",
+              "face": "happy",
+              "facing": "pip"
+            },
+            {
+              "t": 4.7,
+              "pose": "shrug",
+              "face": "smug"
+            },
+            {
+              "t": 6.9,
+              "pose": "facepalm",
+              "face": "deadpan"
+            }
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "t": 4.7,
+          "kind": "confetti",
+          "dur": 2.0
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dot",
+          "text": "Hey. One in thirty-two. Wanna go again?",
+          "at": 1.9
+        },
+        {
+          "speaker": "pip",
+          "text": "Best of a hundred!",
+          "at": 5.0
+        }
+      ],
+      "dur": 8.2
+    }
+  ]
+}
