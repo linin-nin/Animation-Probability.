@@ -5,7 +5,7 @@ import { Format, LAYOUTS, Layout, stageX, INK } from "../stickman/theme";
 import { designOf, accentHex, Design } from "../stickman/cast";
 import { Stickman } from "../stickman/Stickman";
 import { solve, smooth } from "../stickman/rig";
-import { SetBackdrop, placeOf } from "../world/Sets";
+import { Backdrop, BackdropFront, BackdropSpec } from "../world/backgrounds";
 import { SetProp, FRONT_PROPS } from "../world/SetProps";
 import { evalActor, resolveFacing, timeLines, timeStory, XF } from "./timeline";
 import { Caption, OddsCard } from "./Overlays";
@@ -90,13 +90,14 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
     const t = lf - line.a, syl = Math.abs(Math.sin(t * 0.85 + Math.sin(t * 0.21) * 1.7));
     return t % 11 > 8 ? 0.1 : 0.25 + 0.75 * syl;
   };
+  const bgSpec: BackdropSpec = { place: sc.place, time: sc.time, weather: sc.weather, image: sc.background, soften: sc.soften };
   const opacity = fadeIn ? interpolate(lf, [0, XF], [0, 1], { extrapolateRight: "clamp" }) : 1;
   const card = sc.card && (() => { const a = Math.round(sc.card.t * fps), d = Math.round((sc.card.dur ?? 2) * fps); return lf >= a && lf < a + d ? <OddsCard L={L} big={sc.card.big} small={sc.card.small} age={lf - a} left={a + d - lf} /> : null; })();
   return (
     <AbsoluteFill style={{ opacity }}>
       <svg width="100%" height="100%" viewBox={`0 0 ${L.W} ${L.H}`}>
         <g transform={camT}>
-          <SetBackdrop place={placeOf(sc.place)} L={L} frame={lf} />
+          <Backdrop L={L} frame={lf} spec={bgSpec} />
           {set.filter((_, i) => !FRONT_PROPS.has(sc.set![i].name))}
           {order.map((c) => {
             const w = world(c), d = D(c.id);
@@ -105,6 +106,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
           })}
           {set.filter((_, i) => FRONT_PROPS.has(sc.set![i].name))}
           {worldFx}
+          <BackdropFront L={L} frame={lf} spec={bgSpec} />
         </g>
         {screenFx}
         {card}

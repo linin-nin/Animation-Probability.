@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "title": "Background Tour",
+    "fps": 30,
+    "format": "both",
+    "captions": true
+  },
+  "characters": [
+    {
+      "id": "pip",
+      "design": "pip"
+    },
+    {
+      "id": "dot",
+      "design": "dot"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "place": "a rainy bus stop at night",
+      "dur": 3.2,
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.2,
+          "pose": "sad",
+          "face": "sad",
+          "beats": [
+            {
+              "t": 1.6,
+              "emote": "sweat"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "Missed the last bus. Again.",
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "place": "flashback to a sunny beach years ago",
+      "dur": 3.2,
+      "transition": "fade",
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.35,
+          "pose": "cheer",
+          "face": "joy"
+        },
+        {
+          "id": "dot",
+          "x": 0.4,
+          "pose": "laugh",
+          "face": "laugh"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "Back then I never missed anything.",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "place": "office meeting",
+      "dur": 3.0,
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.4,
+          "pose": "explain",
+          "face": "determined"
+        },
+        {
+          "id": "dot",
+          "x": 0.45,
+          "pose": "armsCrossed",
+          "face": "deadpan"
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "So I built a bus-predicting app.",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "place": "dramatic reveal",
+      "dur": 2.6,
+      "punch_at": [
+        0.5
+      ],
+      "actors": [
+        {
+          "id": "pip",
+          "x": 0,
+          "pose": "shocked",
+          "face": "shocked",
+          "beats": [
+            {
+              "t": 0.5,
+              "emote": "!"
+            }
+          ]
+        }
+      ],
+      "card": {
+        "t": 0.6,
+        "dur": 1.8,
+        "big": "97%",
+        "small": "chance of being late"
+      }
+    },
+    {
+      "id": 5,
+      "place": "campfire in the forest",
+      "time": "night",
+      "dur": 3.4,
+      "actors": [
+        {
+          "id": "pip",
+          "x": -0.3,
+          "pose": "sitSad",
+          "face": "smug",
+          "facing": 1
+        },
+        {
+          "id": "dot",
+          "x": 0.6,
+          "pose": "shrug",
+          "face": "happy"
+        }
+      ],
+      "set": [
+        {
+          "name": "box",
+          "x": -0.32
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "dot",
+          "text": "So now you just camp at the stop?",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "place": "snowy city street",
+      "weather": "snow",
+      "time": "sunset",
+      "dur": 3.0,
+      "actors": [
+        {
+          "id": "pip",
+          "x": -1.7,
+          "face": "happy",
+          "beats": [
+            {
+              "t": 0,
+              "to": 0.0,
+              "move": "run"
+            },
+            {
+              "t": 1.6,
+              "pose": "fistPump",
+              "face": "joy",
+              "emote": "sparkle"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "pip",
+          "text": "Never late again!",
+          "at": 1.5
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,9 @@ a shared cast, 50 poses, 18 expressions, comic emotes, props and sets. A `story.
 **9:16 YouTube Short** and a **16:9 YouTube video** from the same file.
 
 * Style bible: [`docs/STYLE_GUIDE.md`](docs/STYLE_GUIDE.md) (design rules, animation timing, consistency checklist)
+* Backgrounds: [`docs/BACKGROUNDS.md`](docs/BACKGROUNDS.md) (45 sets, time of day, weather, your own images)
 * Demo story: [`src/videos/demo/story.json`](src/videos/demo/story.json) ("Five Heads in a Row", about 25 s)
+* Background tour: [`src/videos/backgrounds-tour/story.json`](src/videos/backgrounds-tour/story.json)
 * Blank starter: [`src/videos/_template/story.json`](src/videos/_template/story.json)
 
 ## Quick start
@@ -27,11 +29,11 @@ npm run render:long
 ```
 
 ```bash
-npm run sheet && npm run poses
+npm run sheet && npm run poses && npm run backgrounds
 ```
 
 The two render scripts write `out/demo-short.mp4` (1080×1920) and `out/demo-long.mp4` (1920×1080).
-`sheet` and `poses` write the model sheet and the pose library as PNGs. In a cloud or CI box
+`sheet`, `poses` and `backgrounds` write the model sheet, pose library and background catalogue as PNGs. In a cloud or CI box
 without a Chrome download, add `--browser-executable=/path/to/chromium` to any of these.
 
 ## Making a new video
@@ -47,7 +49,7 @@ without a Chrome download, add `--browser-executable=/path/to/chromium` to any o
   "meta": { "title": "…", "fps": 30, "format": "both", "captions": true },
   "characters": [ { "id": "pip", "design": "pip" }, { "id": "kim", "look": "pink cap, spiky hair, tall" } ],
   "scenes": [{
-    "id": 1, "place": "office",            // paper | room | street | park | office | cafe | night
+    "id": 1, "place": "office at night",   // free text → one of 45 backgrounds + time/weather (docs/BACKGROUNDS.md)
     "camera": "push",                        // static | push | pull | follow | follow:<id>
     "punch_at": [2.1], "shake_at": [2.1],    // comic zoom punch / screen shake (seconds)
     "set": [ { "name": "desk", "x": 0.4 } ], // chair table desk bench door box sign tree plant slot
@@ -84,7 +86,7 @@ Add permanent cast members to `CAST` in `src/stickman/cast.ts`.
 ```
 src/
   stickman/     the identity: theme (colours, layouts), rig (FK skeleton), poses, Face, Emote, HandProps, cast, Stickman
-  world/        Sets (quiet backdrops) and SetProps (inked furniture characters touch)
+  world/        backgrounds/ (45 sets, time of day, weather, custom images) and SetProps (inked furniture characters touch)
   episode/      story types, timeline (beats → poses), Episode (camera, captions, cards, fx), Overlays, Fx
   sheets/       CharacterSheet + PoseSheet stills (consistency checks)
   videos/       one folder per story.json

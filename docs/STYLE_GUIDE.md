@@ -131,8 +131,8 @@ Render `npm run sheet` and `npm run poses` after any change to the rig and compa
 
 ## 5. Visual simplicity
 
-* **Value order:** ink (darkest) > accent colours > set details > set fills > paper. Nothing in a set is darker than mid-tone (the one exception is `night`, which adds a soft spotlight behind the cast).
-* **Sets** (`src/world/Sets.tsx`): `paper` (signature blank stage with a soft spot), `room`, `street`, `park`, `office`, `cafe`, `night`. Flat shapes, two tones, no outlines.
+* **Value order:** ink (darkest) > accent colours > set details > set fills > paper. Nothing in a set is darker than mid-tone (the exceptions are night scenes and the dark mood sets, which add a soft pool of light behind the cast).
+* **Backgrounds** (`src/world/backgrounds/`, catalogue in [BACKGROUNDS.md](BACKGROUNDS.md)): 45 drawn sets (home, work & school, public, transport, city, nature, fun, mood), each with day, sunset and night, plus weather outdoors. Flat shapes, two or three tones, no outlines. `paper` is the signature neutral stage.
 * **One bright thing per moment:** the accent of whoever matters, or the orange `POP` of the odds card.
 * **Type:** Nunito 800/900, rounded to match round heads and line caps.
 

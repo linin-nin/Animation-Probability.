@@ -50,7 +50,11 @@ export interface Fx {
 }
 export interface Scene {
   id: number | string;
-  place?: string;            // free text → set (paper, room, street, park, office, cafe, night)
+  place?: string;            // free text or id → background ("rainy bus stop at night", "classroom"), see docs/BACKGROUNDS.md
+  time?: "day" | "sunset" | "night";                          // overrides time words in `place`
+  weather?: "clear" | "rain" | "storm" | "snow" | "fog" | "wind"; // overrides weather words in `place`
+  background?: string;       // your own image in public/, e.g. "backgrounds/my-room.png" (replaces the drawn set)
+  soften?: number;           // paper wash over a custom image, 0…1 (default 0.2) so characters stay on top
   dur?: number;              // seconds (default: from lines/beats)
   camera?: "static" | "push" | "pull" | "follow" | string; // "follow:<id>"
   zoom?: number;             // base zoom (default 1)
@@ -62,7 +66,7 @@ export interface Scene {
   lines?: Line[];
   card?: Card;
   fx?: Fx[];
-  landscape?: Partial<Pick<Scene, "zoom" | "actors" | "set">>; // per-format overrides
-  portrait?: Partial<Pick<Scene, "zoom" | "actors" | "set">>;
+  landscape?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>; // per-format overrides
+  portrait?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>;
 }
 export interface Story { meta: Meta; characters: CharacterDef[]; scenes: Scene[] }
