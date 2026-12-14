@@ -17,11 +17,14 @@ import { smooth } from "../stickman/rig";
 const ink = (w = LINE) => ({ stroke: INK, strokeWidth: w, strokeLinecap: "round" as const, strokeLinejoin: "round" as const });
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
-/** The world behind a close-up: the scene's set, softly blurred and dimmed. */
-const BlurredSet: React.FC<{ L: Layout; place?: string; time?: "day" | "sunset" | "night"; frame: number; dim?: number }> = ({ L, place, time, frame, dim = 0.25 }) => (
+/**
+ * The world behind a close-up: the scene's set, zoomed in and washed out so it reads as
+ * out of focus. (No SVG blur filter: a big feGaussianBlur glitches in headless Chrome renders.)
+ */
+const BlurredSet: React.FC<{ L: Layout; place?: string; time?: "day" | "sunset" | "night"; frame: number; dim?: number }> = ({ L, place, time, dim = 0.25 }) => (
   <g>
-    <defs><filter id="insBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation={18} /></filter></defs>
-    <g filter="url(#insBlur)" transform={`translate(${L.W / 2} ${L.H / 2}) scale(1.6) translate(${-L.W / 2} ${-L.H / 2})`}><Backdrop L={L} frame={frame} spec={{ place, time }} /></g>
+    <g transform={`translate(${L.W / 2} ${L.H / 2}) scale(1.6) translate(${-L.W / 2} ${-L.H / 2})`}><Backdrop L={L} frame={0} spec={{ place, time }} /></g>
+    <rect width={L.W} height={L.H} fill={PAPER} opacity={0.45} />
     <rect width={L.W} height={L.H} fill={INK} opacity={dim} />
   </g>
 );
@@ -86,7 +89,7 @@ const PhoneInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "phone" }>
   return (
     <g>
       <BlurredSet L={L} place={ins.place ?? "bedroom"} time={ins.time} frame={frame} dim={0.35} />
-      <g transform={`translate(${cx} ${cy + (1 - enter) * L.H * 0.4}) rotate(${-2 + Math.sin(frame * 0.04) * 0.6}) translate(${-cx} ${-cy})`}>
+      <g transform={`translate(${cx} ${cy + (1 - enter) * L.H * 0.4}) rotate(-1.5) translate(${-cx} ${-cy})`}>
         <rect x={cx - pw / 2 + 18} y={cy - ph / 2 + 22} width={pw} height={ph} rx={64} fill={INK} opacity={0.3} />
         <rect x={cx - pw / 2} y={cy - ph / 2} width={pw} height={ph} rx={64} fill="#2b2935" {...ink()} />
         <defs><clipPath id="phoneScreen"><rect x={sx} y={sy} width={sw} height={sh} rx={44} /></clipPath></defs>
