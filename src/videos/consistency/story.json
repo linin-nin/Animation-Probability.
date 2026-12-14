@@ -1,0 +1,695 @@
+{
+ "meta": {
+  "title": "The Power of Consistency",
+  "fps": 30,
+  "format": "landscape",
+  "captions": false
+ },
+ "characters": [
+  {
+   "id": "alex",
+   "name": "Alex",
+   "style": {
+    "accent": "green",
+    "accessory": "headband",
+    "hair": "spikes",
+    "scale": 1
+   }
+  },
+  {
+   "id": "alexBuff",
+   "name": "Alex",
+   "style": {
+    "accent": "green",
+    "accessory": "headband",
+    "hair": "spikes",
+    "scale": 1.06,
+    "buff": true
+   }
+  },
+  {
+   "id": "fan0",
+   "design": "extra"
+  },
+  {
+   "id": "fan1",
+   "design": "extra"
+  },
+  {
+   "id": "fan2",
+   "design": "extra"
+  },
+  {
+   "id": "fan3",
+   "design": "extra"
+  },
+  {
+   "id": "fan4",
+   "design": "extra"
+  },
+  {
+   "id": "fan5",
+   "design": "extra"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "1a-sleep",
+   "place": "room",
+   "time": "day",
+   "dur": 2.8,
+   "zoom": 1.12,
+   "focus": [
+    -0.45,
+    260
+   ],
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.08,
+     "on": [
+      1.1,
+      2.8
+     ]
+    },
+    {
+     "name": "mess",
+     "x": 0.95
+    },
+    {
+     "name": "bed",
+     "x": -0.2
+    },
+    {
+     "name": "blanket",
+     "x": -0.2
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.2,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.2,
+       "emote": "zzz",
+       "emote_for": 1.0
+      },
+      {
+       "t": 1.4,
+       "face": "worried",
+       "emote": "anger",
+       "emote_for": 1.4
+      }
+     ]
+    }
+   ],
+   "shake_at": [
+    1.15
+   ]
+  },
+  {
+   "id": "1b-alarm",
+   "dur": 2.4,
+   "insert": {
+    "kind": "alarm",
+    "time": "7:00 AM",
+    "ring": [
+     0,
+     1.25
+    ],
+    "slap": 1.05,
+    "place": "room"
+   },
+   "actors": [],
+   "shake_at": [
+    1.2
+   ]
+  },
+  {
+   "id": "1c-grab-phone",
+   "place": "room",
+   "dur": 2.8,
+   "zoom": 1.3,
+   "focus": [
+    -0.55,
+    250
+   ],
+   "camera": "push",
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.08
+    },
+    {
+     "name": "mess",
+     "x": 0.95
+    },
+    {
+     "name": "bed",
+     "x": -0.2
+    },
+    {
+     "name": "blanket",
+     "x": -0.2
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.2,
+     "pose": "lie",
+     "face": "sleepy",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.5,
+       "pose": "lieReach",
+       "face": "sleepy"
+      },
+      {
+       "t": 1.2,
+       "pose": "liePhone",
+       "hold": "phone",
+       "face": "neutral"
+      },
+      {
+       "t": 1.9,
+       "face": "happy",
+       "look": [
+        0,
+        -6
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1d-feed",
+   "dur": 6.0,
+   "insert": {
+    "kind": "phone",
+    "place": "room",
+    "scroll": [
+     1.9,
+     3.8
+    ],
+    "posts": [
+     {
+      "art": "house",
+      "user": "max.gains",
+      "likes": "248k",
+      "caption": "Built this from zero. No days off."
+     },
+     {
+      "art": "trophy",
+      "user": "champ.leo",
+      "likes": "91.6k",
+      "caption": "Champion. Again."
+     },
+     {
+      "art": "travel",
+      "user": "nomad.jo",
+      "likes": "133k",
+      "caption": "Country #27 this year."
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "1e-reaction",
+   "place": "room",
+   "dur": 3.8,
+   "zoom": 1.75,
+   "focus": [
+    -0.45,
+    300
+   ],
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.08
+    },
+    {
+     "name": "bed",
+     "x": -0.2
+    },
+    {
+     "name": "blanket",
+     "x": -0.2
+    }
+   ],
+   "punch_at": [
+    2.6
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.2,
+     "pose": "liePhone",
+     "hold": "phone",
+     "face": "happy",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.3,
+       "face": "shocked",
+       "emote": "!",
+       "emote_for": 0.8
+      },
+      {
+       "t": 0.9,
+       "pose": "sitBed",
+       "face": "worried",
+       "look": [
+        2,
+        10
+       ]
+      },
+      {
+       "t": 1.8,
+       "look": [
+        0,
+        -4
+       ],
+       "face": "shocked"
+      },
+      {
+       "t": 2.6,
+       "pose": "sitBedUp",
+       "face": "love",
+       "emote": "sparkle",
+       "emote_for": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1f-jump",
+   "place": "room",
+   "dur": 2.4,
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.08
+    },
+    {
+     "name": "mess",
+     "x": 0.95
+    },
+    {
+     "name": "bed",
+     "x": -0.2
+    },
+    {
+     "name": "blanket",
+     "x": -0.2
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.2,
+     "pose": "sitBedUp",
+     "hold": "phone",
+     "face": "love",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.15,
+       "pose": "jump",
+       "hold": null,
+       "face": "joy"
+      },
+      {
+       "t": 0.45,
+       "to": 0.55,
+       "move": "hop",
+       "dur": 0.5
+      },
+      {
+       "t": 1.05,
+       "pose": "land",
+       "face": "determined"
+      },
+      {
+       "t": 1.4,
+       "pose": "handsHips",
+       "face": "determined",
+       "emote": "!",
+       "emote_for": 0.8
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 1.0,
+     "kind": "puff",
+     "at": "alex.feet",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "1g-mirror",
+   "place": "room",
+   "dur": 3.2,
+   "zoom": 1.35,
+   "focus": [
+    0,
+    330
+   ],
+   "camera": "push",
+   "set": [
+    {
+     "name": "mirror",
+     "x": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0,
+     "pose": "front",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.4,
+       "pose": "flex",
+       "face": "determined"
+      },
+      {
+       "t": 1.5,
+       "face": "smug",
+       "emote": "sweat",
+       "emote_for": 0.9
+      },
+      {
+       "t": 2.3,
+       "face": "love",
+       "emote": "dots",
+       "look": [
+        -4,
+        -8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1h-dream-gym",
+   "place": "gym",
+   "fantasy": true,
+   "transition": "fade",
+   "dur": 2.3,
+   "camera": "push",
+   "actors": [
+    {
+     "id": "alexBuff",
+     "x": 0,
+     "pose": "liftOverhead",
+     "hold": "barbell",
+     "face": "determined",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 1.0,
+       "face": "joy",
+       "emote": "sparkle"
+      }
+     ]
+    }
+   ],
+   "shake_at": [
+    0.15
+   ]
+  },
+  {
+   "id": "1i-dream-mountain",
+   "place": "mountain",
+   "time": "sunset",
+   "weather": "wind",
+   "fantasy": true,
+   "transition": "fade",
+   "dur": 2.3,
+   "camera": "pull",
+   "actors": [
+    {
+     "id": "alexBuff",
+     "x": 0.05,
+     "pose": "summit",
+     "hold": "flag",
+     "face": "joy",
+     "facing": 1
+    }
+   ]
+  },
+  {
+   "id": "1j-dream-trophy",
+   "place": "stage",
+   "fantasy": true,
+   "transition": "fade",
+   "dur": 2.3,
+   "camera": "push",
+   "actors": [
+    {
+     "id": "alexBuff",
+     "x": 0,
+     "pose": "trophyUp",
+     "hold": "trophy",
+     "face": "joy",
+     "facing": 1
+    }
+   ],
+   "fx": [
+    {
+     "t": 0.2,
+     "kind": "confetti",
+     "dur": 2.1
+    }
+   ]
+  },
+  {
+   "id": "1k-dream-crowd",
+   "place": "stadium",
+   "time": "night",
+   "fantasy": true,
+   "transition": "fade",
+   "dur": 2.7,
+   "camera": "pull",
+   "actors": [
+    {
+     "id": "alexBuff",
+     "x": 0,
+     "pose": "cheer",
+     "face": "laugh",
+     "facing": 1,
+     "z": 2
+    },
+    {
+     "id": "fan0",
+     "x": -1.15,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    },
+    {
+     "id": "fan1",
+     "x": -0.8,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    },
+    {
+     "id": "fan2",
+     "x": -0.45,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    },
+    {
+     "id": "fan3",
+     "x": 0.45,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    },
+    {
+     "id": "fan4",
+     "x": 0.8,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    },
+    {
+     "id": "fan5",
+     "x": 1.15,
+     "pose": "cheer",
+     "face": "joy",
+     "z": -1,
+     "facing": "alexBuff"
+    }
+   ],
+   "fx": [
+    {
+     "t": 0.1,
+     "kind": "confetti",
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "id": "1l-reality",
+   "place": "room",
+   "dur": 3.2,
+   "set": [
+    {
+     "name": "nightstand",
+     "x": -1.25
+    },
+    {
+     "name": "mess",
+     "x": 0.9
+    },
+    {
+     "name": "mess",
+     "x": -0.35,
+     "facing": -1
+    },
+    {
+     "name": "bed",
+     "x": -0.55
+    },
+    {
+     "name": "blanket",
+     "x": -0.55
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.25,
+     "pose": "flex",
+     "face": "love",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 0.35,
+       "face": "shocked",
+       "pose": "shocked",
+       "emote": "!?",
+       "emote_for": 0.9
+      },
+      {
+       "t": 1.1,
+       "pose": "lookAround",
+       "face": "worried"
+      },
+      {
+       "t": 2.3,
+       "pose": "sad",
+       "face": "deadpan",
+       "emote": "sweat"
+      }
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "t": 0,
+     "kind": "flash",
+     "dur": 0.4
+    }
+   ],
+   "punch_at": [
+    0.35
+   ]
+  },
+  {
+   "id": "1m-the-list",
+   "dur": 6.4,
+   "insert": {
+    "kind": "notebook",
+    "title": "MY PLAN",
+    "star": 4.9,
+    "items": [
+     {
+      "text": "Exercise.",
+      "t": 0.5
+     },
+     {
+      "text": "Read books.",
+      "t": 1.15
+     },
+     {
+      "text": "Learn programming.",
+      "t": 1.9
+     },
+     {
+      "text": "Wake up early.",
+      "t": 2.95
+     },
+     {
+      "text": "Become successful.",
+      "t": 3.8
+     }
+    ]
+   },
+   "actors": []
+  },
+  {
+   "id": "1n-thumbs-up",
+   "place": "room",
+   "dur": 2.6,
+   "zoom": 1.45,
+   "focus": [
+    0.1,
+    330
+   ],
+   "set": [
+    {
+     "name": "mess",
+     "x": 0.95
+    }
+   ],
+   "punch_at": [
+    0.5
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": 0.1,
+     "pose": "holdBook",
+     "hold": "notebook",
+     "face": "happy",
+     "facing": -1,
+     "beats": [
+      {
+       "t": 0.5,
+       "pose": "thumbsUp",
+       "hold": "thumb",
+       "face": "smug",
+       "facing": -1,
+       "emote": "sparkle",
+       "emote_for": 1.6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

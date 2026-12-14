@@ -16,6 +16,7 @@ export interface Design {
   hair: HairShape;
   scale: number;
   glasses?: boolean;
+  buff?: boolean;   // heavy arms and chest (fantasy / "after" versions of a character); same rig and proportions
 }
 export const accentHex = (a: string) => (a in ACCENT ? ACCENT[a as AccentName] : a);
 

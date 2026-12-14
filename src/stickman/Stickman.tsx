@@ -102,16 +102,40 @@ export const Stickman: React.FC<StickmanProps> = ({
   })();
 
   const hand = J[holdHand === "F" ? "handF" : "handB"];
+  // ── buff variant: same skeleton, heavier strokes, bicep bulges and a chest wedge
+  const buff = !!design.buff;
+  const armW = buff ? 2.1 : 1, legW = buff ? 1.45 : 1;
+  const bicep = (a: V, b: V) => { const m: V = [a[0] + (b[0] - a[0]) * 0.5, a[1] + (b[1] - a[1]) * 0.5]; return <circle cx={m[0]} cy={m[1]} r={LINE * 1.75} fill={INK} />; };
+  const torsoWedge = () => {
+    // thick spine + a broad chest wedge on the upper half only (reads as "muscular", not as a robe)
+    const dx = J.neck[0] - J.hip[0], dy = J.neck[1] - J.hip[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+    const m: V = [J.hip[0] + dx * 0.5, J.hip[1] + dy * 0.5], c = J.chest, w0 = 10, w1 = 44;
+    return <g><path d={P(J.hip, J.chest, J.neck)} {...line} strokeWidth={LINE * 1.7} />
+      <path d={`M ${m[0] + nx * w0} ${m[1] + ny * w0} L ${c[0] + nx * w1} ${c[1] + ny * w1} Q ${J.neck[0]} ${J.neck[1] - 10} ${c[0] - nx * w1} ${c[1] - ny * w1} L ${m[0] - nx * w0} ${m[1] - ny * w0} Z`}
+      fill={INK} stroke={INK} strokeWidth={LINE * 0.6} strokeLinejoin="round" /></g>;
+  };
+  // a huge barbell spans both hands (used overhead in the fantasy gym)
+  const barbell = () => {
+    const a = J.handF, b = J.handB, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, ext = 150;
+    const e0: V = [a[0] - ux * ext, a[1] - uy * ext], e1: V = [b[0] + ux * ext, b[1] + uy * ext];
+    const plate = (p: V, r: number, k: number) => <g key={k}><circle cx={p[0]} cy={p[1]} r={r} fill="#3a3846" stroke={INK} strokeWidth={LINE * 0.7} /><circle cx={p[0]} cy={p[1]} r={r * 0.35} fill="#9a96a3" /></g>;
+    const along = (p: V, d: number): V => [p[0] + ux * d, p[1] + uy * d];
+    return <g><path d={P(e0, e1)} stroke={INK} strokeWidth={LINE * 1.1} strokeLinecap="round" />
+      {plate(along(e0, 34), 96, 0)}{plate(along(e0, 0), 80, 1)}{plate(along(e1, -34), 96, 2)}{plate(along(e1, 0), 80, 3)}
+      <text x={e0[0]} y={e0[1] + 18} textAnchor="middle" fontWeight={900} fontSize={48} fill="#fffdf7" fontFamily="Arial Black, Arial">500</text>
+      <text x={e1[0]} y={e1[1] + 18} textAnchor="middle" fontWeight={900} fontSize={48} fill="#fffdf7" fontFamily="Arial Black, Arial">500</text></g>;
+  };
   return (
     <g transform={`translate(${x} ${y}) scale(${scale * design.scale})`}>
       {shadow && <ellipse cx={(J.ankleF[0] + J.ankleB[0]) / 2} cy={4} rx={86 * Math.max(0.5, 1 - lift / 300)} ry={12} fill="#1c1a24" opacity={0.12 * Math.max(0.4, 1 - lift / 300)} />}
       {/* back limbs */}
-      <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />
-      <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />
-      {/* torso */}
-      <path d={P(J.hip, J.chest, J.neck)} {...line} />
+      <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} strokeWidth={LINE * legW} />
+      <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} strokeWidth={LINE * armW} />
+      {buff && bicep(J.shoulder, J.elbowB)}
+      {/* torso (a buff body is a tapered wedge: narrow hips, broad chest) */}
+      {buff ? torsoWedge() : <path d={P(J.hip, J.chest, J.neck)} {...line} />}
       {/* front leg */}
-      <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />
+      <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} strokeWidth={LINE * legW} />
       {tie}{scarf}
       {/* head (pops on every expression change) */}
       <g transform={`translate(${J.headC[0]} ${J.headC[1]}) rotate(${J.headAngle * 0.6}) scale(${headPop})`}>
@@ -122,10 +146,12 @@ export const Stickman: React.FC<StickmanProps> = ({
         {accessoryOnHead()}
       </g>
       {/* front arm on top of everything so hands can touch the face */}
-      <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} />
-      <circle cx={J.handF[0]} cy={J.handF[1]} r={LINE * 0.7} fill={INK} />
-      <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7} fill={INK} />
-      {hold && <g transform={`translate(${hand[0]} ${hand[1]})`}><PropShape name={hold} label={holdLabel} frame={frame} accent={acc} /></g>}
+      <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} strokeWidth={LINE * armW} />
+      {buff && bicep(J.shoulder, J.elbowF)}
+      <circle cx={J.handF[0]} cy={J.handF[1]} r={LINE * 0.7 * (buff ? 1.7 : 1)} fill={INK} />
+      <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7 * (buff ? 1.7 : 1)} fill={INK} />
+      {hold === "barbell" && barbell()}
+      {hold && hold !== "barbell" && <g transform={`translate(${hand[0]} ${hand[1]})`}><PropShape name={hold} label={holdLabel} frame={frame} accent={acc} /></g>}
       {emote && <Emote name={emote} age={emoteAge} x={J.headC[0]} y={J.headC[1]} R={R} side={(-f) as 1 | -1} />}
     </g>
   );

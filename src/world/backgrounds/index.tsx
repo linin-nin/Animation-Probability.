@@ -22,6 +22,7 @@ const D = (id: string, group: Group, outdoor: boolean, keywords: string, draw: (
 
 export const BACKGROUNDS: BgDef[] = [
   D("bedroom", "home", false, "bedroom, bed, sleep, wake up, alarm, nap", INDOOR.bedroom),
+  D("room", "home", false, "room, my room, his room, her room, small room, studio room", INDOOR.room),
   D("living", "home", false, "living room, living, sofa, couch, tv, home, house, apartment, family", INDOOR.living),
   D("kitchen", "home", false, "kitchen, cook, cooking, fridge, breakfast, bake", INDOOR.kitchen),
   D("bathroom", "home", false, "bathroom, mirror, toilet, shower, bath", INDOOR.bathroom),

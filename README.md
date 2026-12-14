@@ -73,6 +73,18 @@ without a Chrome download, add `--browser-executable=/path/to/chromium` to any o
 * **Beats** can set `pose`, `face`, `emote`, `to` (+ `move`: walk, run, sneak, hop, slide; `dur`; `gap`), `facing` (1, -1 or an actor id), `hold` (+ `label`) and `look`.
 * **Per-format tweaks:** `scene.portrait` / `scene.landscape` can override `zoom`, `actors` and `set`.
 
+### Close-ups, fantasy frames and camera focus
+
+* `scene.insert` draws a full-frame close-up instead of the stage:
+  `{ "kind": "phone", "posts": [{ "art": "house" | "trophy" | "travel", "user", "likes", "caption" }], "scroll": [1.9, 3.8] }`,
+  `{ "kind": "notebook", "title": "MY PLAN", "items": [{ "text", "t", "check"?, "strike"? }], "star": 4.9 }` (handwritten, Kalam) or
+  `{ "kind": "alarm", "ring": [0, 1.25], "slap": 1.05 }`. Code: `src/episode/Inserts.tsx`.
+* `scene.fantasy: true` adds the cloud-border imagination frame. `scene.focus: [x, height]` aims the camera (with `zoom`).
+* Bed-time set props: `bed` + `blanket` (put both at the actor's x, the actor uses `lie`, `lieReach`, `liePhone`, `sitBed`, `sitBedUp`),
+  `nightstand` (alarm rings while `on: [t0, t1]`), `mirror` (actor behind it = reflection) and `mess`. Background `room` is a bedroom without a scenery bed.
+* `style.buff: true` gives a character heavy arms and a chest wedge (same rig). New hand props: trophy, flag, thumb, notebook, suitcase, barbell (spans both hands).
+* `npm run stills -- <Composition> <outDir> <frame> <frame> …` renders several keyframes from one bundle.
+
 ### Character designs
 
 Use a recurring cast member with `"design": "pip" | "dot" | "rex" | "bo" | "extra"`, or describe a new

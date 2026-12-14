@@ -5,14 +5,14 @@ import { INK, LINE, SET } from "../stickman/theme";
 // Unlike the backdrop, these are drawn in ink, same weight as the characters, so that
 // contact points (hand on table, bottom on chair) look solid. Heights match the rig:
 // a chair seat sits exactly where the `sit` pose puts the hips.
-export type SetPropName = "chair" | "table" | "desk" | "bench" | "door" | "box" | "sign" | "tree" | "plant" | "slot";
-export const SET_PROPS: SetPropName[] = ["chair", "table", "desk", "bench", "door", "box", "sign", "tree", "plant", "slot"];
+export type SetPropName = "chair" | "table" | "desk" | "bench" | "door" | "box" | "sign" | "tree" | "plant" | "slot" | "bed" | "blanket" | "nightstand" | "mirror" | "mess";
+export const SET_PROPS: SetPropName[] = ["chair", "table", "desk", "bench", "door", "box", "sign", "tree", "plant", "slot", "bed", "blanket", "nightstand", "mirror", "mess"];
 /** Props drawn in FRONT of the actors (so they hide legs/bodies naturally). */
-export const FRONT_PROPS = new Set<SetPropName>(["table", "desk", "box"]);
+export const FRONT_PROPS = new Set<SetPropName>(["table", "desk", "box", "blanket", "mirror"]);
 
 const ink = { stroke: INK, strokeWidth: LINE * 0.85, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
-export const SetProp: React.FC<{ name: SetPropName; x: number; y: number; s: number; facing?: 1 | -1; label?: string; frame: number; w?: number }> = ({ name, x, y, s, facing = 1, label, frame, w = 1 }) => {
+export const SetProp: React.FC<{ name: SetPropName; x: number; y: number; s: number; facing?: 1 | -1; label?: string; frame: number; w?: number; active?: boolean }> = ({ name, x, y, s, facing = 1, label, frame, w = 1, active = false }) => {
   const g = (el: React.ReactNode) => <g transform={`translate(${x} ${y}) scale(${s * facing} ${s})`}>{el}</g>;
   switch (name) {
     case "chair": return g(<g>
@@ -34,5 +34,42 @@ export const SetProp: React.FC<{ name: SetPropName; x: number; y: number; s: num
       <rect x={-90} y={-340} width={180} height={110} rx={10} fill="#fffdf7" {...ink} />
       {[-55, 0, 55].map((dx, i) => <text key={i} x={dx} y={-268} textAnchor="middle" fontSize={56} fontWeight={900} fontFamily="Arial Black, Arial" fill={INK}>{["7", "★", "◆", "?"][(r + i * 2) % 4]}</text>)}
       <path d="M 120 -330 L 160 -380" {...ink} /><circle cx={164} cy={-386} r={18} fill="#ffc23c" {...ink} strokeWidth={6} /></g>); }
+    // Bed: the actor's hip x = the bed x; head end at -x (facing 1). Mattress top at 170 = the `lie` pose lift.
+    case "bed": return g(<g>
+      <rect x={-420} y={-330} width={30} height={330} rx={12} fill={SET.woodDark} {...ink} />
+      <rect x={360} y={-230} width={26} height={230} rx={10} fill={SET.woodDark} {...ink} />
+      <rect x={-400} y={-118} width={780} height={60} rx={10} fill={SET.wood} {...ink} />
+      <rect x={-396} y={-168} width={770} height={56} rx={20} fill="#fffdf7" {...ink} />
+      <ellipse cx={-305} cy={-190} rx={82} ry={34} fill="#fffdf7" {...ink} />
+      <path d="M -390 -58 L -390 0 M 368 -58 L 368 0" {...ink} /></g>);
+    case "blanket": return g(<g>
+      <path d="M -110 -214 Q 120 -236 350 -206 L 378 -168 L 376 -96 Q 120 -84 -118 -100 Q -134 -160 -110 -214 Z" fill="#8fb3cf" {...ink} />
+      <path d="M -112 -190 Q 120 -210 352 -184" fill="none" stroke="#fffdf7" strokeWidth={16} opacity={0.7} strokeLinecap="round" />
+      {[0, 1, 2].map((i) => <circle key={i} cx={20 + i * 110} cy={-140} r={14} fill="#b9cfe0" />)}</g>);
+    case "nightstand": { const ring = active ? Math.sin(frame * 2.2) * 9 : 0, hop = active ? Math.abs(Math.sin(frame * 1.1)) * 10 : 0; return g(<g>
+      <rect x={-80} y={-190} width={160} height={190} rx={10} fill={SET.wood} {...ink} /><path d="M -80 -100 L 80 -100" {...ink} strokeWidth={6} /><circle cx={0} cy={-60} r={9} fill={INK} />
+      <g transform={`translate(0 ${-190 - hop}) rotate(${ring})`}>
+        <circle cx={-38} cy={-112} r={22} fill="#ff5c8a" {...ink} strokeWidth={8} /><circle cx={38} cy={-112} r={22} fill="#ff5c8a" {...ink} strokeWidth={8} />
+        <circle cx={0} cy={-62} r={58} fill="#fffdf7" {...ink} /><path d="M 0 -62 L 0 -96 M 0 -62 L 22 -52" {...ink} strokeWidth={7} />
+        <path d="M -40 -8 L -48 6 M 40 -8 L 48 6" {...ink} strokeWidth={8} /></g>
+      {active && [0, 1, 2].map((i) => { const k = (frame * 0.12 + i / 3) % 1; return <g key={i} opacity={1 - k} stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none">
+        <path d={`M ${-90 - 40 * k} ${-300 + 10 * i} q ${-16 - 20 * k} 30 0 60`} /><path d={`M ${90 + 40 * k} ${-300 + 10 * i} q ${16 + 20 * k} 30 0 60`} /></g>; })}
+    </g>); }
+    // Mirror: a big standing frame drawn IN FRONT, so an actor placed right behind it reads as the reflection.
+    case "mirror": return g(<g>
+      <defs><clipPath id="mirrorGlass"><rect x={-250} y={-760} width={500} height={700} rx={240} /></clipPath></defs>
+      <g clipPath="url(#mirrorGlass)" opacity={0.22}>{[-300, -60, 140].map((o, i) => <path key={i} d={`M ${o} -60 L ${o + 420} -800`} stroke="#ffffff" strokeWidth={i === 1 ? 70 : 34} />)}</g>
+      <rect x={-262} y={-772} width={524} height={724} rx={252} fill="none" stroke={SET.woodDark} strokeWidth={36} />
+      <rect x={-282} y={-792} width={564} height={764} rx={270} fill="none" {...ink} />
+      <rect x={-244} y={-754} width={488} height={688} rx={236} fill="none" {...ink} strokeWidth={LINE * 0.5} />
+      <path d="M -170 -40 L -210 0 M 170 -40 L 210 0" {...ink} /></g>);
+    case "mess": return g(<g>
+      <path d="M -260 0 Q -250 -60 -190 -58 Q -150 -90 -110 -50 Q -70 -40 -80 0 Z" fill="#d98b8b" {...ink} />
+      <path d="M -170 -44 l 30 -8" stroke="#fffdf7" strokeWidth={6} strokeLinecap="round" />
+      <rect x={-20} y={-34} width={150} height={34} rx={4} fill="#e8c98f" {...ink} /><path d="M -20 -34 L 20 -64 L 160 -60 L 130 -34" fill="#f1dcb0" {...ink} />
+      <rect x={180} y={-56} width={30} height={56} rx={6} fill="#ff5c8a" {...ink} strokeWidth={8} transform="rotate(70 195 -28)" />
+      <rect x={250} y={-60} width={30} height={60} rx={6} fill="#5bbf4a" {...ink} strokeWidth={8} />
+      <path d="M 320 0 q 10 -40 40 -30 q 20 6 6 30 Z" fill="#fffdf7" {...ink} strokeWidth={8} />
+      <path d="M -360 0 q -6 -24 20 -26 l 40 0 q 10 14 -10 26 Z" fill="#9fb7d6" {...ink} strokeWidth={8} /></g>);
   }
 };

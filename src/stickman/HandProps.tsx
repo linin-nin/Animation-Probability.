@@ -4,8 +4,8 @@ import { INK, LINE } from "./theme";
 // Hand-held props. Drawn in the SAME ink weight as the figure, flat fills from the set
 // palette or a single bright colour, so props feel like part of the character world.
 // Origin = the hand. Props stay upright (no rotation) so they always read clearly.
-export type HandProp = "coin" | "phone" | "dice" | "cup" | "sign" | "briefcase" | "balloon" | "book" | "flower" | "ticket" | "pizza";
-export const HAND_PROPS: HandProp[] = ["coin", "phone", "dice", "cup", "sign", "briefcase", "balloon", "book", "flower", "ticket", "pizza"];
+export type HandProp = "coin" | "phone" | "dice" | "cup" | "sign" | "briefcase" | "balloon" | "book" | "flower" | "ticket" | "pizza" | "trophy" | "flag" | "thumb" | "notebook" | "barbell" | "suitcase";
+export const HAND_PROPS: HandProp[] = ["coin", "phone", "dice", "cup", "sign", "briefcase", "balloon", "book", "flower", "ticket", "pizza", "trophy", "flag", "thumb", "notebook", "barbell", "suitcase"];
 const ink = { stroke: INK, strokeWidth: LINE * 0.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 export const PropShape: React.FC<{ name: HandProp; label?: string; frame?: number; accent?: string }> = ({ name, label, frame = 0, accent = "#ff6a3d" }) => {
@@ -22,5 +22,18 @@ export const PropShape: React.FC<{ name: HandProp; label?: string; frame?: numbe
     case "flower": return <g><path d="M 0 4 L 0 -70" stroke="#5bbf4a" strokeWidth={8} strokeLinecap="round" />{[0, 72, 144, 216, 288].map((r) => <circle key={r} cx={0} cy={-90} r={14} fill="#ff8fa3" {...ink} strokeWidth={4} transform={`rotate(${r} 0 -76)`} />)}<circle cx={0} cy={-76} r={10} fill="#ffc23c" {...ink} strokeWidth={4} /></g>;
     case "ticket": return <g transform="rotate(-10)"><rect x={-44} y={-30} width={88} height={44} rx={6} fill="#ffc23c" {...ink} /><path d="M -14 -30 L -14 14" stroke={INK} strokeWidth={4} strokeDasharray="6 6" /></g>;
     case "pizza": return <g><path d="M -36 -60 L 36 -60 L 0 10 Z" fill="#ffd27a" {...ink} /><path d="M -36 -60 L 36 -60" stroke="#c98a4a" strokeWidth={14} strokeLinecap="round" />{[[-10, -40], [10, -30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={7} fill="#e0434b" />)}</g>;
+    case "trophy": return <g><path d="M -30 -110 L 30 -110 L 24 -64 Q 0 -44 -24 -64 Z" fill="#ffc23c" {...ink} />
+      <path d="M -30 -100 q -26 4 -16 26 q 6 10 18 8 M 30 -100 q 26 4 16 26 q -6 10 -18 8" fill="none" {...ink} />
+      <path d="M 0 -50 L 0 -20" {...ink} /><rect x={-26} y={-22} width={52} height={22} rx={4} fill="#b8987a" {...ink} />
+      <path d="M -12 -96 L -14 -76" stroke="#fff6d8" strokeWidth={7} strokeLinecap="round" /></g>;
+    case "flag": { const w = Math.sin(frame * 0.25) * 10; return <g><path d="M 0 30 L 0 -230" {...ink} />
+      <path d={`M 0 -230 Q 50 ${-246 + w} 110 ${-226 + w * 0.5} L 110 ${-160 + w * 0.5} Q 50 ${-180 + w} 0 -164 Z`} fill={accent} {...ink} /></g>; }
+    case "thumb": return <g><rect x={-24} y={-26} width={48} height={42} rx={14} fill="#fffdf7" {...ink} />
+      <rect x={-12} y={-74} width={22} height={52} rx={11} fill="#fffdf7" {...ink} /></g>;
+    case "notebook": return <g transform="rotate(-6)"><rect x={-50} y={-70} width={100} height={70} rx={4} fill="#fffdf7" {...ink} />
+      {[-52, -38, -24].map((y) => <path key={y} d={`M -36 ${y} L 36 ${y}`} stroke="#9fb7d6" strokeWidth={4} />)}<path d="M -50 -70 L -50 0" stroke={accent} strokeWidth={10} /></g>;
+    case "suitcase": return <g><path d="M -16 -84 L -16 -100 L 16 -100 L 16 -84" fill="none" {...ink} /><rect x={-50} y={-84} width={100} height={84} rx={12} fill={accent} {...ink} />
+      <path d="M -24 -84 L -24 0 M 24 -84 L 24 0" stroke={INK} strokeWidth={5} /></g>;
+    case "barbell": return null; // drawn across both hands by <Stickman>
   }
 };

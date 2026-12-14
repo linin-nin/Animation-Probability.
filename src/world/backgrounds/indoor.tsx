@@ -32,6 +32,23 @@ export const INDOOR: Record<string, Draw> = {
     <Ground c={c} color="#d7ccb8" edge="#c9bca5" />
   </g>; },
 
+  // A bedroom with NO scenery bed: for stories that put an inked `bed` set prop in the room.
+  room: (c) => { const s = c.s; return <g>
+    <Wall c={c} color="#e4dccd" base="#d6ccb9" />
+    <Rep c={c} step={1200 * s}>{(x) => <g>
+      <Window c={c} x={x + 120 * s} y={c.G - 720 * s} w={250 * s} h={300 * s} frame="#d6ccb9" />
+      <Frame c={c} x={x + 520 * s} y={c.G - 740 * s} w={170 * s} h={220 * s} frame="#cbbfa8" inner="#f1c9b8" />
+      <g transform={`translate(${x + 820 * s} ${c.G - 560 * s})`}>
+        <rect x={-150 * s} y={0} width={300 * s} height={16 * s} rx={4} fill="#c4a88a" />
+        {[0, 1, 2, 3, 4].map((j) => <rect key={j} x={(-130 + j * 34) * s} y={(-[70, 84, 62, 78, 66][j]) * s} width={28 * s} height={[70, 84, 62, 78, 66][j] * s} rx={3} fill={["#c9b7d6", "#b9c9d6", "#e2c2a8", "#b7c7b6", "#d9c0c8"][j]} />)}
+        <circle cx={80 * s} cy={-30 * s} r={30 * s} fill="#a9c0b4" />
+      </g>
+      {lamp(c, x + 1080 * s, 360)}
+    </g>}</Rep>
+    <Ground c={c} color="#d7ccb8" edge="#c9bca5" />
+    <Rep c={c} step={1200 * s}>{(x) => <ellipse cx={x + 600 * s} cy={c.G + 70 * s} rx={380 * s} ry={36 * s} fill="#cbb89c" opacity={0.6} />}</Rep>
+  </g>; },
+
   living: (c) => { const s = c.s; return <g>
     <Wall c={c} color="#e6dfd1" base="#d9d0bf" />
     <Rep c={c} step={1250 * s}>{(x) => <g>

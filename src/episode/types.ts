@@ -39,7 +39,10 @@ export interface Actor {
   z?: number;                // draw order (higher = in front)
 }
 export interface Line { speaker: string; text: string; at?: number; dur?: number }
-export interface SetItem { name: SetPropName; x: number; facing?: 1 | -1; label?: string; w?: number }
+export interface SetItem {
+  name: SetPropName; x: number; facing?: 1 | -1; label?: string; w?: number;
+  on?: [number, number];     // seconds the prop is "active" (alarm rings, screen glows), from scene start
+}
 export interface Card { t: number; dur?: number; big: string; small?: string }
 export type FxKind = "bonk" | "puff" | "flash" | "speedlines" | "toss" | "confetti";
 export interface Fx {
@@ -48,6 +51,13 @@ export interface Fx {
   to?: string;               // toss destination anchor
   prop?: HandProp; height?: number; // toss: prop and arc height (world units)
 }
+/** Full-frame close-up shots drawn in screen space instead of the stage (see episode/Inserts.tsx). */
+export interface PhonePost { art: "house" | "trophy" | "travel" | "food" | "cat"; user?: string; likes?: string; caption?: string }
+export interface NoteItem { text: string; t: number; check?: number; strike?: number }
+export type Insert =
+  | { kind: "phone"; posts: PhonePost[]; scroll?: number[]; place?: string; time?: "day" | "sunset" | "night" }
+  | { kind: "notebook"; title?: string; items: NoteItem[]; star?: number; place?: string }
+  | { kind: "alarm"; time?: string; ring: [number, number]; slap?: number; place?: string };
 export interface Scene {
   id: number | string;
   place?: string;            // free text or id → background ("rainy bus stop at night", "classroom"), see docs/BACKGROUNDS.md
@@ -58,6 +68,9 @@ export interface Scene {
   dur?: number;              // seconds (default: from lines/beats)
   camera?: "static" | "push" | "pull" | "follow" | string; // "follow:<id>"
   zoom?: number;             // base zoom (default 1)
+  focus?: [number, number];  // camera centre: [stage x, world units above the ground] (default: centre, chest height)
+  insert?: Insert;           // a full-frame close-up (phone screen, notebook page, alarm clock) instead of the stage
+  fantasy?: boolean;         // dream/imagination frame: soft cloud vignette + pastel wash
   punch_at?: number[];       // comic zoom punches (seconds)
   shake_at?: number[];       // screen shakes (seconds)
   transition?: "cut" | "fade";
@@ -66,7 +79,7 @@ export interface Scene {
   lines?: Line[];
   card?: Card;
   fx?: Fx[];
-  landscape?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>; // per-format overrides
-  portrait?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>;
+  landscape?: Partial<Pick<Scene, "zoom" | "focus" | "actors" | "set" | "background">>; // per-format overrides
+  portrait?: Partial<Pick<Scene, "zoom" | "focus" | "actors" | "set" | "background">>;
 }
 export interface Story { meta: Meta; characters: CharacterDef[]; scenes: Scene[] }

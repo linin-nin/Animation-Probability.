@@ -10,6 +10,7 @@ import { SetProp, FRONT_PROPS } from "../world/SetProps";
 import { evalActor, resolveFacing, timeLines, timeStory, XF } from "./timeline";
 import { Caption, OddsCard } from "./Overlays";
 import { Bonk, Confetti, Puff, SpeedLines, Toss } from "./Fx";
+import { InsertView, FantasyFrame } from "./Inserts";
 
 const forFormat = (sc: Scene, f: Format): Scene => ({ ...sc, ...(f === "portrait" ? sc.portrait : sc.landscape) });
 
@@ -46,14 +47,14 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
   const cam = sc.camera ?? "static";
   if (cam === "push") z *= 1 + 0.08 * smooth(p);
   if (cam === "pull") z *= 1.08 - 0.08 * smooth(p);
-  let fx = L.W / 2;
+  let fx = sc.focus ? stageX(L, sc.focus[0]) : L.W / 2;
   if (cam.startsWith("follow")) {
     const who = cam.split(":")[1];
     const xs = cast.filter((c) => !who || c.id === who).map((c) => world(c).x);
     if (xs.length) fx = xs.reduce((a, b) => a + b, 0) / xs.length;
     fx = Math.min(L.W * 0.85, Math.max(L.W * 0.15, fx));
   }
-  const fy = L.ground - 330 * L.scale;
+  const fy = L.ground - (sc.focus ? sc.focus[1] : 330) * L.scale;
   for (const t of sc.punch_at ?? []) {
     const d = lf - Math.round(t * fps);
     const env = d < 0 ? 0 : d < 3 ? d / 3 : d < 16 ? 1 : d < 28 ? 1 - smooth((d - 16) / 12) : 0;
@@ -82,7 +83,8 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
   });
 
   const set = (sc.set ?? []).map((it, i) => (
-    <SetProp key={i} name={it.name} x={stageX(L, it.x)} y={L.ground} s={L.scale} facing={it.facing} label={it.label} frame={lf} w={it.w} />
+    <SetProp key={i} name={it.name} x={stageX(L, it.x)} y={L.ground} s={L.scale} facing={it.facing} label={it.label} frame={lf} w={it.w}
+      active={!!it.on && lf >= it.on[0] * fps && lf < it.on[1] * fps} />
   ));
   const order = [...cast].sort((a, b) => (sc.actors.find((q) => q.id === a.id)?.z ?? 0) - (sc.actors.find((q) => q.id === b.id)?.z ?? 0));
   const talkOpen = (who: string) => {
@@ -96,7 +98,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
   return (
     <AbsoluteFill style={{ opacity }}>
       <svg width="100%" height="100%" viewBox={`0 0 ${L.W} ${L.H}`}>
-        <g transform={camT}>
+        {sc.insert ? <g transform={`translate(${shx} ${shy})`}><InsertView L={L} insert={sc.insert} frame={lf} fps={fps} story={story} designs={designs} /></g> : <g transform={camT}>
           <Backdrop L={L} frame={lf} spec={bgSpec} />
           {set.filter((_, i) => !FRONT_PROPS.has(sc.set![i].name))}
           {order.map((c) => {
@@ -107,7 +109,8 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
           {set.filter((_, i) => FRONT_PROPS.has(sc.set![i].name))}
           {worldFx}
           <BackdropFront L={L} frame={lf} spec={bgSpec} />
-        </g>
+        </g>}
+        {sc.fantasy && <FantasyFrame L={L} frame={lf} />}
         {screenFx}
         {card}
         {(story.meta.captions ?? true) && line && <Caption L={L} text={line.text} progress={(lf - line.a) / Math.max(1, line.b - line.a)}

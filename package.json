@@ -10,7 +10,9 @@
     "poses": "remotion still src/index.ts PoseSheet out/pose-sheet.png",
     "backgrounds": "remotion still src/index.ts BackgroundSheet out/backgrounds.png && remotion still src/index.ts BackgroundSheetShort out/backgrounds-short.png && remotion still src/index.ts TimeWeatherSheet out/time-weather.png",
     "render:short": "remotion render src/index.ts DemoShort out/demo-short.mp4",
-    "render:long": "remotion render src/index.ts DemoLong out/demo-long.mp4"
+    "render:long": "remotion render src/index.ts DemoLong out/demo-long.mp4",
+    "stills": "node scripts/stills.mjs",
+    "render:consistency": "remotion render src/index.ts ConsistencyLong out/consistency-long.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
