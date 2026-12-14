@@ -141,7 +141,7 @@ const NotebookInsert: React.FC<{ L: Layout; ins: Extract<Insert, { kind: "notebo
   };
   const titleK = ins.title ? reveal(ins.title, (ins.items[0]?.t ?? 0.4) - ins.title.length * perChar - 0.25, x0, py + lh * 1.25) : 0;
   const starT = ins.star ?? -99, sk = (frame / fps - starT) / 0.7;
-  const starR = land ? 105 : 85, scx = px + pw * 0.86, scy = y0 + lh * 2.2;
+  const starR = land ? 105 : 85, scx = px + pw * 0.9, scy = y0 + lh * 2.4;
   const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? starR * 0.45 : starR; return `${i ? "L" : "M"} ${scx + Math.cos(a) * r} ${scy + Math.sin(a) * r}`; }).join(" ") + " Z";
   if (sk > 0 && sk < 1) { const i = Math.min(9, Math.floor(sk * 10)); const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? starR * 0.45 : starR; pen = [scx + Math.cos(a) * r, scy + Math.sin(a) * r]; }
   return (
