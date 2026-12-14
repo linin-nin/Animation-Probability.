@@ -23,7 +23,7 @@ export const SET = {
   groundLine: "#8f8576",
 };
 
-/** Accent colours: one per character, used ONLY on that character's accessory (+ their caption name tag). */
+/** Accent colours: one per character, used ONLY on that character's accessory (+ the word they are speaking in captions). */
 export const ACCENT = {
   orange: "#ff6a3d",
   teal: "#17b3a3",

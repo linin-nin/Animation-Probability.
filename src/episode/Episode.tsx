@@ -111,7 +111,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
         {screenFx}
         {card}
         {(story.meta.captions ?? true) && line && <Caption L={L} text={line.text} progress={(lf - line.a) / Math.max(1, line.b - line.a)}
-          accent={accentHex(D(line.speaker).accent)} name={D(line.speaker).name} age={lineAge} />}
+          accent={accentHex(D(line.speaker).accent)} age={lineAge} />}
       </svg>
     </AbsoluteFill>
   );

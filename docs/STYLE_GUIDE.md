@@ -51,7 +51,7 @@ this guide and the code disagree, fix one of them.
 
 A character is defined by four things only (`src/stickman/cast.ts`):
 
-1. **Accent colour**, used on **one** accessory and on their caption name tag. Nothing else on the character is coloured.
+1. **Accent colour**, used on **one** accessory and to highlight the word they are speaking in captions. Nothing else on the character is coloured.
 2. **Accessory**: `scarf` · `tie` · `bow` · `cap` · `headband` · `none`
 3. **Head feature** (ink): `curl` · `spikes` · `ponytail` · `flat` · `bun` · `none`
 4. **Scale**: 0.85 – 1.12
@@ -154,7 +154,7 @@ Render `npm run sheet` and `npm run poses` after any change to the rig and compa
 | Character scale | 1.22 (≈ 36 % of frame height) | 0.98 (≈ 51 %) |
 | Stage half-width (x = ±1) | 340 | 640 |
 | Ground line | y 1290 | y 900 |
-| Captions | y 1440, 6 words per chunk, 2 lines max | y 985, 10 words per chunk |
+| Captions (plain text, white letter outline, no box) | y 1440, 6 words per chunk, 2 lines max | y 985, 10 words per chunk |
 | Odds card | y 360 (above the heads) | y 210 |
 | UI-safe margins | top 200, bottom 380 | 60 |
 
