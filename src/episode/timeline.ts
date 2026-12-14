@@ -1,6 +1,6 @@
-import type { Actor, Beat, Line, Scene, Story, MoveKind } from "./types";
+import type { Actor, Beat, Line, Scene, Story, MoveKind, Ride, Wear } from "./types";
 import { Pose, blend, easeOutBack, smooth } from "../stickman/rig";
-import { STAND, STRIDE, poseAt, walkPose, runPose, hopPose, POSES } from "../stickman/poses";
+import { STAND, STRIDE, poseAt, walkPose, runPose, hopPose, ridePose, POSES } from "../stickman/poses";
 import type { Expr } from "../stickman/Face";
 import type { EmoteName } from "../stickman/Emote";
 import type { HandProp } from "../stickman/HandProps";
@@ -9,7 +9,7 @@ import { Layout } from "../stickman/theme";
 // ── Animation constants (the "feel" of INKLINE). Tune here, nowhere else. ──
 export const POSE_T = 7;    // frames for a pose change (snap) — overshoot then settle
 export const ARRIVE_T = 6;  // frames to blend from a walk into the next pose
-export const SPEED: Record<MoveKind, number> = { walk: 8, run: 19, sneak: 3.6, hop: 6, slide: 10 }; // world units / frame at scale 1
+export const SPEED: Record<MoveKind, number> = { walk: 8, run: 19, sneak: 3.6, hop: 6, slide: 10, glide: 6 }; // world units / frame at scale 1
 export const XF = 5;        // crossfade frames for transition: "fade"
 
 const wordsOf = (t: string) => t.split(/\s+/).filter(Boolean).length;
@@ -24,11 +24,13 @@ export const timeLines = (lines: Line[] = [], fps: number) => {
     return { ...l, a: Math.round(a * fps), b: Math.round((a + d) * fps) };
   });
 };
+export const shotsFrames = (shots: { dur: number }[], fps: number) => shots.reduce((n, s) => n + Math.round(s.dur * fps), 0);
 export const sceneFrames = (sc: Scene, fps: number) => {
   if (sc.dur) return Math.round(sc.dur * fps);
+  if (sc.split) return Math.max(shotsFrames(sc.split.left, fps), shotsFrames(sc.split.right, fps));
   const tl = timeLines(sc.lines, fps);
   const lastLine = tl.length ? tl[tl.length - 1].b + fps * 0.6 : 0;
-  const lastBeat = Math.max(0, ...sc.actors.flatMap((a) => (a.beats ?? []).map((b) => b.t + 1.2))) * fps;
+  const lastBeat = Math.max(0, ...(sc.actors ?? []).flatMap((a) => (a.beats ?? []).map((b) => b.t + 1.2))) * fps;
   return Math.max(Math.round(fps * 2.5), Math.round(lastLine), Math.round(lastBeat));
 };
 export const timeStory = (S: Story) => {
@@ -40,7 +42,7 @@ export const timeStory = (S: Story) => {
 export interface ActorState {
   id: string; x: number; facing: 1 | -1; pose: Pose; expr: Expr; exprAge: number;
   emote?: EmoteName; emoteAge: number; hold?: HandProp; label?: string; vel: number; look?: [number, number];
-  moving: boolean;
+  moving: boolean; y: number; ride?: Ride; wear?: Wear[];
 }
 
 interface Move { from: number; to: number; a: number; b: number; kind: MoveKind }
@@ -60,6 +62,9 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
   let emote: EmoteName | undefined, emoteStart = 0, emoteEnd = 0;
   let hold = a.hold, label = a.label, look: [number, number] | undefined;
   let facingSpec: Beat["facing"] = a.facing, lastMoveEnd = -99, lastMoveKind: MoveKind = "walk";
+  let y = a.y ?? 0, ride: Ride | undefined = a.ride, wear = a.wear;
+  let yMove: { from: number; to: number; a: number; b: number } | null = null;
+  const yAt = (fr: number) => { if (!yMove) return y; const k = Math.min(1, Math.max(0, (fr - yMove.a) / Math.max(1, yMove.b - yMove.a))); return yMove.from + (yMove.to - yMove.from) * k; };
 
   const xAt = (m: Move | null, fr: number, fallback: number) => {
     if (!m) return fallback;
@@ -73,9 +78,12 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
     if (m.kind === "hop") return hopPose((dist / 260) * Math.PI);
     if (m.kind === "sneak") return poseAt("sneak", fr - m.a);
     if (m.kind === "slide") return { ...STAND, lean: -6, armF: [40, 30], armB: [-40, -30], turn: 0.9 };
+    if (m.kind === "glide") return poseAt(poseName, fr - poseStart);
+    if (ride) return ridePose(ride, (dist / 300) * Math.PI * 2);
     return walkPose((dist / STRIDE.walk) * Math.PI * 2, hold ? poseAt("carry", 0) : undefined);
   };
   const sample = (fr: number): Pose => {
+    if (ride && !(move && fr < move.b)) return ridePose(ride, 0);
     if (move && fr < move.b) return locoPose(move, fr);
     const target = poseAt(poseName, fr - poseStart);
     if (fr - lastMoveEnd < ARRIVE_T && move) return blend(locoPose(move, move.b - 1), target, smooth((fr - lastMoveEnd) / ARRIVE_T));
@@ -88,6 +96,9 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
     // settle any move in progress at this beat time
     if (move) { x = xAt(move, b.f, x); if (b.f >= move.b) { move = null; } }
     if (b.pose !== undefined) { prevPose = sample(b.f); poseName = b.pose; poseStart = b.f; }
+    if (yMove) { y = yAt(b.f); if (b.f >= yMove.b) yMove = null; }
+    if (b.ride !== undefined) ride = b.ride ?? undefined;
+    if (b.wear !== undefined) wear = b.wear;
     if (b.to !== undefined) {
       const kind = b.move ?? "walk";
       let to: number;
@@ -101,8 +112,10 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
       move = { from: x, to, a: b.f, b: b.f + n, kind };
       if (b.facing === undefined && to !== x) facingSpec = to > x ? 1 : -1; // keep facing the way we walked
       lastMoveEnd = b.f + n; lastMoveKind = kind;
+      if (b.y !== undefined) yMove = { from: y, to: b.y, a: b.f, b: b.f + n };
       if (b.pose === undefined) { poseStart = b.f + n - POSE_T; } // arrive into the current pose
     }
+    if (b.y !== undefined && b.to === undefined) yMove = { from: y, to: b.y, a: b.f, b: b.f + Math.round((b.dur ?? 0.4) * fps) };
     if (b.face !== undefined && b.face !== expr) { expr = b.face; exprStart = b.f; }
     if (b.emote !== undefined) { emote = b.emote ?? undefined; emoteStart = b.f; emoteEnd = b.f + Math.round((b.emote_for ?? 1.6) * fps); }
     if (b.hold !== undefined) hold = b.hold ?? undefined;
@@ -115,7 +128,7 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
   const moving = !!move && f < move.b;
   const xNow = move ? xAt(move, f, x) : x;
   const vel = move && moving ? ((xAt(move, f + 1, x) - xAt(move, f, x)) * unit) : 0;
-  if (!moving && !isLoop(poseName)) {
+  if (!moving && !isLoop(poseName) && !ride) {
     // idle "breathing" so no one is ever frozen: tiny torso/arm/head drift
     const br = Math.sin((f + a.id.length * 13) * 0.075);
     pose = { ...pose, lean: pose.lean + br * 1.2, head: pose.head + br * 1.5, armF: [pose.armF[0] + br * 1.5, pose.armF[1]], armB: [pose.armB[0] - br * 1.5, pose.armB[1]] };
@@ -125,6 +138,7 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
     id: a.id, x: xNow, pose, expr, exprAge: f - exprStart, moving,
     emote: emote && f < emoteEnd ? emote : undefined, emoteAge: f - emoteStart,
     hold, label, vel, look, facingSpec, moveDir: moving ? moveDir : undefined, lastMoveKind,
+    y: yAt(f), ride, wear,
   };
 };
 

@@ -20,6 +20,7 @@ export interface StickmanProps {
   vel?: number;                  // horizontal speed (world units / frame) for secondary motion
   look?: [number, number];       // pupil offset
   shadow?: boolean;
+  wear?: string[];               // backpack | oldpack | delivery | gown | badge | apron
 }
 
 const line = { stroke: INK, strokeWidth: LINE, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
@@ -32,7 +33,7 @@ const outlined = (d: string, color: string, w: number, key?: string | number) =>
 /** The one and only INKLINE stickman. Every character in every video is this component. */
 export const Stickman: React.FC<StickmanProps> = ({
   design, pose, facing: f, x, y, scale = 1, expr = "neutral", exprAge = 99, talk = 0, frame,
-  emote, emoteAge = 0, hold, holdLabel, holdHand = "F", vel = 0, look, shadow = true,
+  emote, emoteAge = 0, hold, holdLabel, holdHand = "F", vel = 0, look, shadow = true, wear = [],
 }) => {
   const J = solve(pose, f);
   const R = DIM.headR;
@@ -102,9 +103,40 @@ export const Stickman: React.FC<StickmanProps> = ({
   })();
 
   const hand = J[holdHand === "F" ? "handF" : "handB"];
+  // ── clothing / gear (drawn from the torso line so it follows every pose)
+  const tdx = J.chest[0] - J.hip[0], tdy = J.chest[1] - J.hip[1], tl = Math.hypot(tdx, tdy) || 1;
+  const tu: V = [tdx / tl, tdy / tl];                // up the torso
+  const tb: V = [-tu[1] * -f, tu[0] * -f];           // towards the back
+  const tbFix: V = (tb[0] * -f) >= 0 ? tb : [-tb[0], -tb[1]];
+  const at = (along: number, back: number): V => [J.hip[0] + tu[0] * along + tbFix[0] * back, J.hip[1] + tu[1] * along + tbFix[1] * back];
+  const quad = (pts: V[]) => P(...pts) + " Z";
+  const ang = (Math.atan2(tu[1], tu[0]) * 180) / Math.PI + 90;
+  const pack = (color: string, w: number, h: number, low: number, extra?: React.ReactNode) => {
+    const c = at(low + h / 2, w / 2 + 12);
+    return <g transform={`translate(${c[0]} ${c[1]}) rotate(${ang})`}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={18} fill={color} stroke={INK} strokeWidth={LINE * 0.7} strokeLinejoin="round" />{extra}</g>;
+  };
+  const back = <g>
+    {wear.includes("backpack") && pack("#8fa7c4", 70, 110, 60, <path d="M -24 10 L 24 10" stroke={INK} strokeWidth={6} strokeLinecap="round" />)}
+    {wear.includes("oldpack") && pack("#b3a48c", 66, 104, 56, <g><rect x={-18} y={-6} width={30} height={26} fill="#d9c9a8" stroke={INK} strokeWidth={4} transform="rotate(-8)" />
+      <path d="M -14 -2 l 6 6 M -4 -4 l 6 6 M 6 -2 l 6 6" stroke={INK} strokeWidth={3} /></g>)}
+    {wear.includes("delivery") && pack("#f4a340", 118, 118, 70, <g><rect x={-59} y={-20} width={118} height={22} fill="#fffdf7" opacity={0.9} /><path d="M -59 -20 L 59 -20 M -59 2 L 59 2" stroke={INK} strokeWidth={5} /></g>)}
+  </g>;
+  const front = <g>
+    {wear.includes("gown") && <path d={quad([at(170, -26), at(170, 26), at(-120, 62), at(-120, -62)])} fill="#3b3850" stroke={INK} strokeWidth={LINE * 0.7} strokeLinejoin="round" />}
+    {wear.includes("apron") && <path d={quad([at(130, -30), at(130, 30), at(-40, 40), at(-40, -40)])} fill="#7fc4a0" stroke={INK} strokeWidth={LINE * 0.6} strokeLinejoin="round" />}
+    {wear.includes("badge") && (() => { const n = at(176, 0), c = at(96, -18); return <g>
+      <path d={`M ${n[0] - 14} ${n[1]} L ${c[0]} ${c[1]} L ${n[0] + 14} ${n[1]}`} stroke="#5a7fd6" strokeWidth={5} fill="none" />
+      <rect x={c[0] - 15} y={c[1]} width={30} height={38} rx={5} fill="#fffdf7" stroke={INK} strokeWidth={5} /></g>; })()}
+  </g>;
+  const capOnHead = wear.includes("gown") && <g>
+    <path d={`M -90 ${-R * 0.78} L 0 ${-R * 1.12} L 90 ${-R * 0.78} L 0 ${-R * 0.44} Z`} fill="#3b3850" stroke={INK} strokeWidth={LINE * 0.6} strokeLinejoin="round" />
+    <path d={`M ${-f * 0} ${-R * 0.78} q ${f * 50} 6 ${f * 64} 52`} stroke={acc} strokeWidth={7} fill="none" strokeLinecap="round" />
+    <circle cx={f * 64} cy={-R * 0.78 + 56} r={9} fill={acc} stroke={INK} strokeWidth={4} /></g>;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale * design.scale})`}>
       {shadow && <ellipse cx={(J.ankleF[0] + J.ankleB[0]) / 2} cy={4} rx={86 * Math.max(0.5, 1 - lift / 300)} ry={12} fill="#1c1a24" opacity={0.12 * Math.max(0.4, 1 - lift / 300)} />}
+      {back}
       {/* back limbs */}
       <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />
       <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />
@@ -112,14 +144,14 @@ export const Stickman: React.FC<StickmanProps> = ({
       <path d={P(J.hip, J.chest, J.neck)} {...line} />
       {/* front leg */}
       <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />
-      {tie}{scarf}
+      {front}{tie}{scarf}
       {/* head (pops on every expression change) */}
       <g transform={`translate(${J.headC[0]} ${J.headC[1]}) rotate(${J.headAngle * 0.6}) scale(${headPop})`}>
         {design.hair === "ponytail" && hair()}
         <circle r={R} fill={HEAD_FILL} stroke={INK} strokeWidth={LINE} />
         {design.hair !== "ponytail" && hair()}
         <Face expr={expr} facing={f} turn={turn} R={R} talk={talk} blink={blink} look={look} frame={frame} glasses={design.glasses} />
-        {accessoryOnHead()}
+        {capOnHead || accessoryOnHead()}
       </g>
       {/* front arm on top of everything so hands can touch the face */}
       <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} />

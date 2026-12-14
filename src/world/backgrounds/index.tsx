@@ -6,6 +6,7 @@ import { INDOOR } from "./indoor";
 import { PUBLIC } from "./public";
 import { OUTDOOR } from "./outdoor";
 import { SPECIAL } from "./special";
+import { EXTRA_SETS } from "./extra";
 import { WeatherLayer } from "./weather";
 export type { TimeOfDay, Weather } from "./kit";
 
@@ -57,6 +58,11 @@ export const BACKGROUNDS: BgDef[] = [
   D("stadium", "fun & unusual", true, "stadium, sports, football, soccer, match, game day, arena", OUTDOOR.stadium),
   D("space", "fun & unusual", false, "space, moon, planet, astronaut, rocket, galaxy, alien", OUTDOOR.space),
   D("underwater", "fun & unusual", false, "underwater, under the sea, ocean floor, diving, fish, submarine", OUTDOOR.underwater),
+  D("shack", "home", false, "shack, poor home, old house, small old house, leaking roof", EXTRA_SETS.shack),
+  D("mansion", "home", false, "mansion, rich home, luxury bedroom, big house, villa", EXTRA_SETS.mansion),
+  D("skyoffice", "work & school", false, "corner office, sky office, executive office, ceo office", EXTRA_SETS.skyoffice),
+  D("schoolgate", "work & school", true, "school gate, outside the school, school building", EXTRA_SETS.schoolgate),
+  D("black", "mood", false, "black, black screen, title", EXTRA_SETS.black),
   D("paper", "mood", false, "paper, default, neutral, intro, explain", SPECIAL.paper),
   D("blank", "mood", false, "blank, empty, white, nothing", SPECIAL.blank),
   D("graph", "mood", false, "graph, chart, math, statistics, probability, data, numbers, odds", SPECIAL.graph),

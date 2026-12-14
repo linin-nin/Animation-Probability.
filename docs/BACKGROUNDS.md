@@ -1,6 +1,6 @@
 # Backgrounds
 
-INKLINE has **45 drawn backgrounds**. Each one works in 9:16 and 16:9, can be shown at any **time of day**,
+INKLINE has **50 drawn backgrounds**. Each one works in 9:16 and 16:9, can be shown at any **time of day**,
 and outdoor ones can have **weather**. You can also drop in **your own image**.
 
 Preview them all:
@@ -49,6 +49,8 @@ Put the image in `public/backgrounds/` and point the scene at it:
 |---|---|---|
 | `bedroom` | – | bedroom, bed, sleep, wake up, alarm, nap |
 | `living` | – | living room, living, sofa, couch, tv, home, house, apartment, family |
+| `shack` | – | shack, poor home, old house, small old house, leaking roof |
+| `mansion` | – | mansion, rich home, luxury bedroom, big house, villa |
 | `kitchen` | – | kitchen, cook, cooking, fridge, breakfast, bake |
 | `bathroom` | – | bathroom, mirror, toilet, shower, bath |
 
@@ -58,6 +60,8 @@ Put the image in `public/backgrounds/` and point the scene at it:
 |---|---|---|
 | `office` | – | office, work, desk, job, boss, coworker, cubicle |
 | `meeting` | – | meeting, conference, presentation, pitch, boardroom |
+| `skyoffice` | – | corner office, sky office, executive office, ceo office |
+| `schoolgate` | yes | school gate, outside the school, school building |
 | `classroom` | – | classroom, school, class, teacher, lesson, exam, test, student |
 | `library` | – | library, books, bookshelf, study, studying, read |
 | `lab` | – | lab, laboratory, science, experiment, scientist, chemistry |
@@ -126,6 +130,7 @@ Put the image in `public/backgrounds/` and point the scene at it:
 | `flashback` | – | flashback, memory, remember, past, years ago, childhood, old days |
 | `dream` | – | dream, dreaming, fantasy, wish, daydream, heaven |
 | `spotlight` | – | spotlight, alone, confession, monologue, interview, sad moment |
+| `black` | – | black, black screen, title |
 | `void` | – | void, darkness, nightmare, scary, lonely |
 
 ## Adding a new background

@@ -68,6 +68,21 @@ export const POSES: Record<string, PoseDef> = {
     legF: [20 * sin(t * 0.9), 40 * Math.max(0, cos(t * 0.9))], legB: [-20 * sin(t * 0.9), 40 * Math.max(0, -cos(t * 0.9))], lean: -4, lift: 10 * Math.abs(sin(t * 0.9)), turn: 0 }),
 
   // ── body actions ─────────────────────────────────────────────────
+  study: (t) => S({ lean: 22, head: 16, legF: [90, 90], legB: [84, 84], armF: [64 + 4 * sin(t * 0.3), 52], armB: [56, 60], turn: 0.75 }),
+  type: (t) => S({ lean: 8, head: 8, legF: [90, 90], legB: [84, 84], armF: [72, 30 + 8 * Math.abs(sin(t * 0.9))], armB: [64, 36 + 8 * Math.abs(sin(t * 0.9 + 1.4))], turn: 0.8 }),
+  doze: S({ lean: 44, head: 30, legF: [90, 90], legB: [84, 84], armF: [70, 70], armB: [60, 80], turn: 0.6 }),
+  sitHead: S({ lean: 20, head: 14, legF: [90, 90], legB: [84, 84], armF: [120, 118], armB: [110, 120], turn: 0.4 }),
+  sitPhone: S({ lean: 8, head: 20, legF: [90, 90], legB: [84, 84], armF: [40, 112], armB: [30, 40], turn: 0.5 }),
+  sitBack: S({ lean: -22, head: -14, legF: [100, 90], legB: [94, 84], armF: [6, 4], armB: [-4, 4], turn: 0.4 }),
+  sitHappy: S({ lean: -6, head: -10, legF: [90, 90], legB: [84, 84], armF: [130, 30], armB: [-120, -40], turn: 0.3 }),
+  eat: (t) => S({ lean: 6, head: 8, legF: [90, 90], legB: [84, 84], armF: [60, 100 + 14 * Math.max(0, sin(t * 0.25))], armB: [40, 50], turn: 0.6 }),
+  lookUp: S({ lean: -10, head: -26, armF: [10, 6], armB: [-10, 6], turn: 0.7 }),
+  hold: S({ armF: [60, 70], armB: [-12, 8], head: 10, lean: 2, turn: 0.4 }),
+  showOff: S({ armF: [118, 40], armB: [-40, -40], head: -8, lean: -6, turn: 0.4 }),
+  hangUp: S({ armF: [150, 30], armB: [-12, 8], head: -12, lean: -4, lift: 4, turn: 0.9 }),
+  wipe: S({ armF: [126, 120], armB: [-10, 6], lean: 6, head: 6, turn: 0.3 }),
+  carryBag: S({ armF: [10, 10], armB: [-14, 8], lean: 2, turn: 0.8 }),
+  lie: S({ armF: [20, 20], armB: [-20, -20], legF: [6, 0], legB: [-6, 0], lean: 0, head: 0, turn: 0 }),
   crouch: S({ lean: 30, head: -14, legF: [64, 112], legB: [30, 104], armF: [40, 40], armB: [30, 40], turn: 0.7 }),
   sneak: (t) => S({ lean: 18, head: -6, legF: [24 * sin(t * 0.15) + 20, 50], legB: [-24 * sin(t * 0.15) + 10, 50], armF: [70, 70], armB: [40, 80], turn: 0.9 }),
   sit: S({ lean: -2, legF: [90, 90], legB: [84, 84], armF: [40, 40], armB: [30, 44], turn: 0.7 }),
@@ -107,6 +122,14 @@ export const hopPose = (ph: number): Pose => {
   return { ...STAND, lift: 50 * j, squash: 1 + 0.08 * j - 0.1 * (1 - j) * (1 - j), legF: [10, 30 * j], legB: [-10, 30 * j], armF: [40, 40], armB: [-40, -40], turn: 0.9 };
 };
 
+/** Sitting on / in a vehicle. Bikes pedal with distance travelled (ph); cars just sit. */
+export const ridePose = (kind: string, ph: number): Pose => {
+  if (kind === "car" || kind === "limo") return { lean: -4, head: 0, legF: [92, 88], legB: [86, 84], armF: [62, 40], armB: [52, 46], turn: 0.75 };
+  const s = sin(ph), c = cos(ph);
+  return { lean: kind === "moto" ? 22 : 26, head: -14, turn: 0.95,
+    legF: [62 + 22 * s, 70 + 26 * c], legB: [62 - 22 * s, 70 - 26 * c],
+    armF: [80, 10], armB: [72, 14] };
+};
 export const poseAt = (name: string, t: number): Pose => {
   const d = POSES[name] ?? STAND;
   return typeof d === "function" ? d(t) : d;

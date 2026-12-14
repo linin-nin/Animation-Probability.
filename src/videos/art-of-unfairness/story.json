@@ -1,0 +1,3539 @@
+{
+ "meta": {
+  "title": "The Art of Unfairness",
+  "fps": 30,
+  "format": "landscape",
+  "captions": true
+ },
+ "characters": [
+  {
+   "id": "alex",
+   "name": "Alex",
+   "style": {
+    "accent": "orange",
+    "accessory": "headband",
+    "hair": "spikes",
+    "scale": 1.0
+   }
+  },
+  {
+   "id": "ryan",
+   "name": "Ryan",
+   "style": {
+    "accent": "violet",
+    "accessory": "tie",
+    "hair": "flat",
+    "scale": 1.0
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "id": "1-black",
+   "place": "black",
+   "dur": 2.0,
+   "actors": []
+  },
+  {
+   "id": "1-cribs",
+   "place": "spotlight",
+   "dur": 6.0,
+   "camera": "push",
+   "zoom": 1.35,
+   "transition": "dissolve",
+   "set": [
+    {
+     "name": "crib",
+     "x": -0.5
+    },
+    {
+     "name": "fancyCrib",
+     "x": 0.5
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.5,
+     "scale": 0.5,
+     "rot": -90,
+     "y": 55,
+     "face": "sleepy"
+    },
+    {
+     "id": "ryan",
+     "x": 0.5,
+     "scale": 0.5,
+     "rot": -90,
+     "y": 55,
+     "face": "sleepy"
+    }
+   ],
+   "fx": [
+    {
+     "t": 1.0,
+     "kind": "sparkle",
+     "at": "x:0.5",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "id": "1-worlds",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 7,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.05,
+        "scale": 0.5,
+        "rot": -90,
+        "y": 55,
+        "face": "sleepy"
+       }
+      ],
+      "set": [
+       {
+        "name": "fan",
+        "x": -0.85,
+        "label": "broken"
+       },
+       {
+        "name": "fridge",
+        "x": 0.85
+       },
+       {
+        "name": "crib",
+        "x": -0.05
+       },
+       {
+        "name": "bucket",
+        "x": 0.42
+       }
+      ],
+      "fx": [
+       {
+        "t": 0,
+        "kind": "drip",
+        "at": "x:0.42",
+        "dur": 7
+       }
+      ],
+      "camera": "pull"
+     },
+     {
+      "dur": 7,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0.05,
+        "scale": 0.5,
+        "rot": -90,
+        "y": 55,
+        "face": "sleepy"
+       }
+      ],
+      "set": [
+       {
+        "name": "crib",
+        "x": 0.05
+       },
+       {
+        "name": "stool",
+        "x": 0.72
+       },
+       {
+        "name": "money",
+        "x": 0.72,
+        "y": 108,
+        "s": 0.55
+       }
+      ],
+      "fx": [
+       {
+        "t": 0,
+        "kind": "drip",
+        "at": "x:-0.7",
+        "dur": 7
+       }
+      ],
+      "zoom": 1.25,
+      "camera": "push",
+      "screens": [
+       {
+        "t": 3.2,
+        "dur": 3.4,
+        "device": "card",
+        "app": "image",
+        "image": "wallet",
+        "caption": "Everything the family has",
+        "size": 0.8,
+        "y": 0.42
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 7,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0,
+        "scale": 0.5,
+        "rot": -90,
+        "y": 55,
+        "face": "sleepy"
+       }
+      ],
+      "set": [
+       {
+        "name": "chandelier",
+        "x": 0
+       },
+       {
+        "name": "fancyCrib",
+        "x": 0
+       },
+       {
+        "name": "gifts",
+        "x": 0.82
+       },
+       {
+        "name": "toys",
+        "x": -0.95
+       }
+      ],
+      "fx": [
+       {
+        "t": 0.5,
+        "kind": "sparkle",
+        "at": "x:0.82",
+        "dur": 6
+       }
+      ],
+      "camera": "pull"
+     },
+     {
+      "dur": 7,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0,
+        "scale": 0.5,
+        "rot": -90,
+        "y": 55,
+        "face": "happy"
+       }
+      ],
+      "set": [
+       {
+        "name": "fancyCrib",
+        "x": 0
+       },
+       {
+        "name": "gifts",
+        "x": 0.85
+       },
+       {
+        "name": "gifts",
+        "x": -0.9
+       }
+      ],
+      "zoom": 1.25,
+      "camera": "push",
+      "fx": [
+       {
+        "t": 0.2,
+        "kind": "sparkle",
+        "at": "x:0",
+        "dur": 6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1-grow",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 11,
+      "place": "street",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.6,
+        "scale": 0.68,
+        "face": "determined",
+        "wear": [
+         "oldpack"
+        ],
+        "beats": [
+         {
+          "t": 0,
+          "to": 1.7,
+          "dur": 10.5
+         }
+        ]
+       }
+      ],
+      "screens": [
+       {
+        "t": 5.0,
+        "dur": 3.2,
+        "device": "card",
+        "app": "image",
+        "image": "shoes",
+        "caption": "Worn-out shoes",
+        "size": 0.62,
+        "y": 0.3,
+        "dim": 0.15
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.3,
+        "text": "Years later",
+        "dur": 3
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 11,
+      "place": "city",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.9,
+        "scale": 0.68,
+        "face": "happy",
+        "ride": "limo",
+        "beats": [
+         {
+          "t": 0,
+          "to": 0.0,
+          "dur": 3.5
+         },
+         {
+          "t": 3.5,
+          "face": "smug",
+          "look": [
+           -1,
+           0
+          ]
+         },
+         {
+          "t": 6.5,
+          "to": 2.2,
+          "dur": 3.5
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.3,
+        "text": "Years later",
+        "dur": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "1-school",
+   "place": "schoolgate",
+   "dur": 15.0,
+   "transition": "dissolve",
+   "freeze_at": 9.5,
+   "set": [
+    {
+     "name": "limo",
+     "x": 0.72,
+     "facing": -1,
+     "from": 4.6
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -1.7,
+     "scale": 0.68,
+     "face": "determined",
+     "wear": [
+      "oldpack"
+     ],
+     "beats": [
+      {
+       "t": 0,
+       "to": -0.35,
+       "dur": 3.6
+      },
+      {
+       "t": 3.7,
+       "pose": "stand",
+       "face": "neutral"
+      },
+      {
+       "t": 6.5,
+       "facing": "ryan",
+       "face": "worried",
+       "look": [
+        1,
+        0
+       ]
+      },
+      {
+       "t": 8.2,
+       "pose": "wave",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "ryan",
+     "x": 2.2,
+     "scale": 0.68,
+     "face": "happy",
+     "ride": "limo",
+     "wear": [
+      "backpack"
+     ],
+     "beats": [
+      {
+       "t": 0.4,
+       "to": 0.75,
+       "dur": 3.4
+      },
+      {
+       "t": 4.6,
+       "ride": null,
+       "to": 0.35,
+       "dur": 0.6,
+       "face": "smug"
+      },
+      {
+       "t": 6.2,
+       "facing": "alex",
+       "pose": "handsHips"
+      },
+      {
+       "t": 8.4,
+       "pose": "wave",
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "t": 10.2,
+     "dur": 4.6,
+     "text": "Two people. Same age. Same dreams.",
+     "y": 0.18,
+     "size": 1.0
+    },
+    {
+     "t": 11.8,
+     "dur": 3.0,
+     "text": "Completely different starting points.",
+     "y": 0.3,
+     "size": 1.0,
+     "color": "#ffc23c"
+    }
+   ]
+  },
+  {
+   "id": "2-days",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 5,
+      "place": "shack at dawn",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0.2,
+        "face": "sleepy",
+        "pose": "tired",
+        "beats": [
+         {
+          "t": 0.2,
+          "emote": "zzz",
+          "emote_for": 1.6
+         },
+         {
+          "t": 2.0,
+          "pose": "cheer",
+          "face": "neutral"
+         },
+         {
+          "t": 3.2,
+          "pose": "stand",
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "bed",
+        "x": -0.7
+       },
+       {
+        "name": "fan",
+        "x": 0.95,
+        "label": "broken"
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "6:00 AM",
+        "dur": 4.6
+       }
+      ]
+     },
+     {
+      "dur": 3.5,
+      "place": "bathroom",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0,
+        "pose": "wipe",
+        "face": "sleepy",
+        "beats": [
+         {
+          "t": 1.6,
+          "pose": "stand",
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0,
+        "text": "6:10 AM",
+        "dur": 3.4
+       }
+      ]
+     },
+     {
+      "dur": 3.5,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0,
+        "face": "determined",
+        "beats": [
+         {
+          "t": 0.6,
+          "wear": [
+           "delivery"
+          ]
+         },
+         {
+          "t": 1.6,
+          "to": 1.7,
+          "dur": 1.8
+         }
+        ]
+       }
+      ],
+      "fx": [
+       {
+        "t": 0.5,
+        "kind": "puff",
+        "at": "alex"
+       }
+      ],
+      "set": [
+       {
+        "name": "bike",
+        "x": 1.3
+       }
+      ]
+     },
+     {
+      "dur": 7,
+      "place": "city",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.9,
+        "ride": "bike",
+        "wear": [
+         "delivery"
+        ],
+        "face": "determined",
+        "beats": [
+         {
+          "t": 0,
+          "to": 1.9,
+          "dur": 6.6
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.3,
+        "text": "6:30 AM · deliveries",
+        "dur": 4
+       }
+      ],
+      "fx": [
+       {
+        "t": 0.3,
+        "kind": "speedlines",
+        "dur": 6
+       }
+      ]
+     },
+     {
+      "dur": 5,
+      "place": "schoolgate",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.7,
+        "face": "worried",
+        "wear": [
+         "oldpack"
+        ],
+        "beats": [
+         {
+          "t": 0,
+          "to": 0.55,
+          "move": "run",
+          "dur": 2.2
+         },
+         {
+          "t": 2.3,
+          "emote": "sweat"
+         },
+         {
+          "t": 3.0,
+          "to": 1.8,
+          "move": "run",
+          "dur": 1.6
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "bike",
+        "x": -0.7
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "9:00 AM",
+        "dur": 4.6
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "classroom",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "eat",
+        "hold": "sandwich",
+        "face": "neutral",
+        "beats": [
+         {
+          "t": 3.0,
+          "pose": "study",
+          "hold": null,
+          "face": "thinking"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "plate",
+        "x": 0.35,
+        "y": 196
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "12:00 PM · lunch",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "supermarket",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0.1,
+        "face": "neutral",
+        "wear": [
+         "apron"
+        ],
+        "facing": 1,
+        "beats": [
+         {
+          "t": 0.6,
+          "pose": "give",
+          "face": "happy"
+         },
+         {
+          "t": 2.6,
+          "pose": "stand",
+          "face": "neutral"
+         },
+         {
+          "t": 4.0,
+          "pose": "tired",
+          "face": "sleepy"
+         },
+         {
+          "t": 5.4,
+          "pose": "stand",
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "shelf",
+        "x": -0.75
+       },
+       {
+        "name": "counter",
+        "x": 0.55
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "4:00 PM · store shift",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 8,
+      "place": "shack at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "study",
+        "face": "thinking",
+        "beats": [
+         {
+          "t": 3.0,
+          "pose": "doze",
+          "face": "sleepy",
+          "emote": "zzz",
+          "emote_for": 2.2
+         },
+         {
+          "t": 5.6,
+          "pose": "study",
+          "face": "shocked",
+          "emote": "!"
+         },
+         {
+          "t": 6.6,
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "lamp",
+        "x": 0.42,
+        "y": 196
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "10:00 PM",
+        "dur": 4
+       }
+      ],
+      "shake_at": [
+       5.6
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 7,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0.1,
+        "face": "sleepy",
+        "beats": [
+         {
+          "t": 1.0,
+          "pose": "cheer",
+          "face": "joy"
+         },
+         {
+          "t": 3.0,
+          "pose": "happy",
+          "face": "happy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "bed",
+        "x": -0.7,
+        "w": 1.1
+       },
+       {
+        "name": "toys",
+        "x": 0.95
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "8:00 AM",
+        "dur": 5
+       }
+      ]
+     },
+     {
+      "dur": 7,
+      "place": "kitchen",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.45,
+        "pose": "eat",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 3.5,
+          "face": "joy",
+          "emote": "hearts"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2,
+        "w": 1.15
+       },
+       {
+        "name": "plate",
+        "x": 0.25,
+        "y": 196,
+        "label": "feast"
+       }
+      ]
+     },
+     {
+      "dur": 5,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0,
+        "face": "smug",
+        "beats": [
+         {
+          "t": 0.6,
+          "wear": [
+           "backpack"
+          ],
+          "pose": "proud"
+         },
+         {
+          "t": 2.2,
+          "pose": "showOff",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "fx": [
+       {
+        "t": 0.5,
+        "kind": "puff",
+        "at": "ryan"
+       },
+       {
+        "t": 1.0,
+        "kind": "sparkle",
+        "at": "ryan.head",
+        "dur": 3.5
+       }
+      ]
+     },
+     {
+      "dur": 7,
+      "place": "city",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -2.0,
+        "ride": "limo",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 0,
+          "to": 2.0,
+          "dur": 6.6
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.3,
+        "text": "8:45 AM",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 8,
+      "place": "shopping mall",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.6,
+        "face": "happy",
+        "beats": [
+         {
+          "t": 0,
+          "to": -0.2,
+          "dur": 1.8
+         },
+         {
+          "t": 2.0,
+          "pose": "showOff",
+          "hold": "bag",
+          "face": "joy"
+         },
+         {
+          "t": 4.4,
+          "pose": "phone",
+          "hold": "phone",
+          "face": "love",
+          "emote": "sparkle"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "shelf",
+        "x": 0.85
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "4:00 PM · shopping",
+        "dur": 4
+       }
+      ],
+      "screens": [
+       {
+        "t": 5.4,
+        "dur": 2.5,
+        "device": "phone",
+        "app": "doc",
+        "title": "New phone!",
+        "rows": [
+         {
+          "text": "Latest model ✓",
+          "tone": "good"
+         },
+         {
+          "text": "Paid in full",
+          "tone": "muted"
+         }
+        ],
+        "size": 0.6,
+        "x": 0.72,
+        "y": 0.42,
+        "dim": 0.1
+       }
+      ]
+     },
+     {
+      "dur": 10,
+      "place": "mansion at night",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "study",
+        "face": "neutral",
+        "beats": [
+         {
+          "t": 3.8,
+          "pose": "type",
+          "face": "laugh",
+          "emote": "music",
+          "emote_for": 3
+         },
+         {
+          "t": 7.8,
+          "pose": "study",
+          "face": "thinking"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.35
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Evening",
+        "dur": 4
+       }
+      ],
+      "screens": [
+       {
+        "t": 4.2,
+        "dur": 3.2,
+        "device": "laptop",
+        "app": "image",
+        "image": "card",
+        "caption": "Game break",
+        "size": 0.55,
+        "x": 0.5,
+        "y": 0.28,
+        "dim": 0.1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "2-exam",
+   "place": "classroom exam",
+   "dur": 17.0,
+   "transition": "dissolve",
+   "set": [
+    {
+     "name": "chair",
+     "x": -0.95
+    },
+    {
+     "name": "table",
+     "x": -0.45,
+     "w": 0.85
+    },
+    {
+     "name": "chair",
+     "x": 0.35
+    },
+    {
+     "name": "table",
+     "x": 0.85,
+     "w": 0.85
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.95,
+     "pose": "study",
+     "face": "determined",
+     "beats": [
+      {
+       "t": 2.0,
+       "emote": "sweat",
+       "emote_for": 2.5
+      },
+      {
+       "t": 8.6,
+       "pose": "sit",
+       "face": "worried"
+      },
+      {
+       "t": 12.4,
+       "pose": "sitHappy",
+       "face": "happy"
+      }
+     ]
+    },
+    {
+     "id": "ryan",
+     "x": 0.35,
+     "pose": "sitBack",
+     "face": "smug",
+     "facing": 1,
+     "beats": [
+      {
+       "t": 2.5,
+       "pose": "study",
+       "face": "neutral"
+      },
+      {
+       "t": 8.6,
+       "pose": "sit",
+       "face": "neutral"
+      },
+      {
+       "t": 12.4,
+       "pose": "sitHappy",
+       "face": "joy",
+       "hold": "watch"
+      }
+     ]
+    }
+   ],
+   "screens": [
+    {
+     "t": 8.8,
+     "dur": 3.6,
+     "device": "paper",
+     "app": "doc",
+     "title": "Final Results · Alex",
+     "rows": [
+      {
+       "text": "Grade: A",
+       "tone": "good",
+       "at": 0.6
+      },
+      {
+       "text": "Rank: Top 10%",
+       "at": 1.0
+      }
+     ],
+     "size": 0.5,
+     "x": 0.26,
+     "y": 0.3,
+     "dim": 0.2
+    },
+    {
+     "t": 8.8,
+     "dur": 3.6,
+     "device": "paper",
+     "app": "doc",
+     "title": "Final Results · Ryan",
+     "rows": [
+      {
+       "text": "Grade: A-",
+       "tone": "good",
+       "at": 0.6
+      },
+      {
+       "text": "Rank: Top 15%",
+       "at": 1.0
+      }
+     ],
+     "size": 0.5,
+     "x": 0.74,
+     "y": 0.3,
+     "dim": 0
+    }
+   ],
+   "fx": [
+    {
+     "t": 12.6,
+     "kind": "sparkle",
+     "at": "ryan.hand",
+     "dur": 4
+    }
+   ],
+   "texts": [
+    {
+     "t": 13.0,
+     "dur": 3.8,
+     "text": "Ryan buys himself a new watch.",
+     "y": 0.07,
+     "size": 0.7
+    }
+   ],
+   "stamps": [
+    {
+     "t": 0.2,
+     "text": "Final exams",
+     "dur": 6
+    }
+   ]
+  },
+  {
+   "id": "3-grad",
+   "place": "stage",
+   "dur": 9.0,
+   "transition": "dissolve",
+   "camera": "push",
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.55,
+     "pose": "proud",
+     "face": "joy",
+     "wear": [
+      "gown"
+     ],
+     "hold": "certificate"
+    },
+    {
+     "id": "ryan",
+     "x": 0.55,
+     "pose": "proud",
+     "face": "joy",
+     "wear": [
+      "gown"
+     ],
+     "hold": "certificate"
+    }
+   ],
+   "fx": [
+    {
+     "t": 0.5,
+     "kind": "confetti",
+     "dur": 8
+    }
+   ],
+   "stamps": [
+    {
+     "t": 0.2,
+     "text": "Graduation day",
+     "dur": 4
+    }
+   ]
+  },
+  {
+   "id": "3-after",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 8,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.1,
+        "face": "happy",
+        "hold": "certificate",
+        "beats": [
+         {
+          "t": 0.8,
+          "pose": "hangUp"
+         },
+         {
+          "t": 2.0,
+          "hold": null,
+          "pose": "stand"
+         },
+         {
+          "t": 2.8,
+          "pose": "proud",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "frame",
+        "x": 0.18,
+        "y": 560,
+        "from": 2.0
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.1,
+        "pose": "hold",
+        "hold": "wallet",
+        "face": "worried"
+       }
+      ],
+      "set": [
+       {
+        "name": "frame",
+        "x": 0.5,
+        "y": 560
+       }
+      ],
+      "screens": [
+       {
+        "t": 1.0,
+        "dur": 4.6,
+        "device": "card",
+        "app": "image",
+        "image": "wallet",
+        "caption": "$43 left",
+        "size": 0.75,
+        "y": 0.4
+       }
+      ]
+     },
+     {
+      "dur": 16,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "type",
+        "face": "thinking",
+        "beats": [
+         {
+          "t": 9,
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "laptop",
+        "x": 0.25,
+        "y": 196,
+        "facing": -1
+       },
+       {
+        "name": "frame",
+        "x": -0.85,
+        "y": 560
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.8,
+        "dur": 7.8,
+        "device": "laptop",
+        "app": "search",
+        "typed": "Jobs for fresh graduates",
+        "rows": [
+         {
+          "text": "Junior Analyst – 2 yrs exp. required",
+          "sub": "jobs board",
+          "at": 2.4
+         },
+         {
+          "text": "Sales Assistant – entry level",
+          "sub": "jobs board",
+          "at": 2.9
+         },
+         {
+          "text": "Graduate Trainee Program",
+          "sub": "jobs board",
+          "at": 3.4
+         }
+        ],
+        "size": 0.95,
+        "y": 0.4
+       },
+       {
+        "t": 9.0,
+        "dur": 6.6,
+        "device": "laptop",
+        "app": "mail",
+        "title": "Sent",
+        "rows": [
+         {
+          "text": "Application: Junior Analyst",
+          "sub": "To: Northwind Ltd",
+          "at": 0.4,
+          "tone": "muted"
+         },
+         {
+          "text": "Application: Sales Assistant",
+          "sub": "To: Brightmart",
+          "at": 1.3,
+          "tone": "muted"
+         },
+         {
+          "text": "Application: Graduate Trainee",
+          "sub": "To: Cobalt Group",
+          "at": 2.2,
+          "tone": "muted"
+         },
+         {
+          "text": "Application: Office Admin",
+          "sub": "To: Harbor & Co",
+          "at": 3.1,
+          "tone": "muted"
+         }
+        ],
+        "size": 0.95,
+        "y": 0.4
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 8,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.2,
+        "face": "happy",
+        "hold": "certificate",
+        "beats": [
+         {
+          "t": 1.2,
+          "pose": "reach"
+         },
+         {
+          "t": 2.0,
+          "hold": null,
+          "pose": "stand",
+          "face": "neutral"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "bigDesk",
+        "x": 0.45
+       },
+       {
+        "name": "frame",
+        "x": 0.45,
+        "y": 216,
+        "s": 0.6,
+        "from": 2.0,
+        "label": "gold"
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.1,
+        "pose": "hold",
+        "hold": "envelope",
+        "face": "smug"
+       }
+      ],
+      "screens": [
+       {
+        "t": 1.0,
+        "dur": 4.6,
+        "device": "card",
+        "app": "image",
+        "image": "card",
+        "size": 0.75,
+        "y": 0.4
+       }
+      ]
+     },
+     {
+      "dur": 16,
+      "place": "mansion",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "type",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 7.0,
+          "pose": "sitHappy",
+          "face": "joy"
+         },
+         {
+          "t": 9.0,
+          "pose": "stand",
+          "face": "smug"
+         },
+         {
+          "t": 9.4,
+          "to": 1.8,
+          "dur": 2.4
+         },
+         {
+          "t": 11.8,
+          "hold": "bag"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.35
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.8,
+        "dur": 7.6,
+        "device": "laptop",
+        "app": "mail",
+        "title": "Inbox",
+        "rows": [
+         {
+          "text": "Welcome to the family business.",
+          "sub": "From: Family Group – Head Office",
+          "at": 0.6,
+          "tone": "good"
+         },
+         {
+          "text": "Your office is ready on floor 32",
+          "sub": "From: Facilities",
+          "at": 2.2,
+          "tone": "muted"
+         }
+        ],
+        "size": 0.95,
+        "y": 0.4
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "3-certs",
+   "place": "paper",
+   "dur": 9.0,
+   "transition": "dissolve",
+   "actors": [],
+   "screens": [
+    {
+     "t": 0.3,
+     "dur": 8.7,
+     "device": "paper",
+     "app": "certificate",
+     "who": "Alex",
+     "caption": "Class of 2026",
+     "size": 0.55,
+     "x": 0.27,
+     "y": 0.45,
+     "dim": 0
+    },
+    {
+     "t": 0.6,
+     "dur": 8.4,
+     "device": "paper",
+     "app": "certificate",
+     "who": "Ryan",
+     "caption": "Class of 2026",
+     "size": 0.55,
+     "x": 0.73,
+     "y": 0.45,
+     "dim": 0
+    }
+   ],
+   "texts": [
+    {
+     "t": 1.6,
+     "dur": 7.2,
+     "text": "Same degree. Same graduation year.",
+     "y": 0.12,
+     "size": 0.85,
+     "color": "#1c1a24"
+    },
+    {
+     "t": 4.6,
+     "dur": 4.2,
+     "text": "Different futures waiting for them.",
+     "y": 0.86,
+     "size": 0.85,
+     "color": "#ff6a3d"
+    }
+   ]
+  },
+  {
+   "id": "4-start",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 15,
+      "place": "shack",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "type",
+        "face": "neutral",
+        "beats": [
+         {
+          "t": 3.0,
+          "face": "worried"
+         },
+         {
+          "t": 5.0,
+          "pose": "sitHead",
+          "face": "sad"
+         },
+         {
+          "t": 7.6,
+          "pose": "type",
+          "face": "determined"
+         },
+         {
+          "t": 10.8,
+          "pose": "jump",
+          "face": "joy",
+          "emote": "!"
+         },
+         {
+          "t": 11.6,
+          "pose": "cheer",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "laptop",
+        "x": 0.25,
+        "y": 196,
+        "facing": -1
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.6,
+        "dur": 10.4,
+        "device": "laptop",
+        "app": "mail",
+        "title": "Inbox",
+        "rows": [
+         {
+          "text": "Unfortunately, we have selected another candidate.",
+          "sub": "Northwind Ltd",
+          "tone": "bad",
+          "at": 0.6
+         },
+         {
+          "text": "Position filled.",
+          "sub": "Brightmart",
+          "tone": "bad",
+          "at": 2.2
+         },
+         {
+          "text": "More experience required.",
+          "sub": "Cobalt Group",
+          "tone": "bad",
+          "at": 3.8
+         },
+         {
+          "text": "Unfortunately, we have selected another candidate.",
+          "sub": "Harbor & Co",
+          "tone": "bad",
+          "at": 5.4
+         },
+         {
+          "text": "Congratulations! You're hired.",
+          "sub": "Lumen Logistics",
+          "tone": "good",
+          "at": 8.6
+         }
+        ],
+        "size": 0.95,
+        "y": 0.38
+       }
+      ],
+      "fx": [
+       {
+        "t": 11.0,
+        "kind": "confetti",
+        "dur": 3.6
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "office",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.7,
+        "face": "happy",
+        "wear": [
+         "badge"
+        ],
+        "beats": [
+         {
+          "t": 0,
+          "to": -0.4,
+          "dur": 2.4
+         },
+         {
+          "t": 2.6,
+          "pose": "proud",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "desk",
+        "x": 0.4
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "First job",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 17,
+      "place": "office",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "sitPhone",
+        "hold": "phone",
+        "face": "happy",
+        "wear": [
+         "badge"
+        ],
+        "beats": [
+         {
+          "t": 5,
+          "face": "worried"
+         },
+         {
+          "t": 10.5,
+          "face": "sad"
+         },
+         {
+          "t": 13.5,
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "desk",
+        "x": 0.35
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.4,
+        "dur": 16.2,
+        "device": "phone",
+        "app": "bank",
+        "title": "My Bank",
+        "size": 0.74,
+        "x": 0.62,
+        "y": 0.47,
+        "dim": 0.25,
+        "balance": {
+         "from": 0,
+         "to": 2400,
+         "at": 0.8,
+         "dur": 1.0,
+         "label": "Balance",
+         "steps": [
+          {
+           "at": 3.4,
+           "to": 1500
+          },
+          {
+           "at": 4.6,
+           "to": 1100
+          },
+          {
+           "at": 5.8,
+           "to": 950
+          },
+          {
+           "at": 7.0,
+           "to": 830
+          },
+          {
+           "at": 8.2,
+           "to": 430
+          },
+          {
+           "at": 10.6,
+           "to": 130
+          },
+          {
+           "at": 12.2,
+           "to": 30
+          }
+         ]
+        },
+        "rows": [
+         {
+          "text": "Salary",
+          "right": "+$2,400",
+          "tone": "good",
+          "at": 0.8
+         },
+         {
+          "text": "Rent",
+          "right": "-$900",
+          "at": 3.4
+         },
+         {
+          "text": "Food",
+          "right": "-$400",
+          "at": 4.6
+         },
+         {
+          "text": "Transport",
+          "right": "-$150",
+          "at": 5.8
+         },
+         {
+          "text": "Electricity",
+          "right": "-$120",
+          "at": 7.0
+         },
+         {
+          "text": "Family support",
+          "right": "-$400",
+          "at": 8.2
+         },
+         {
+          "text": "Sent to Mom",
+          "right": "-$300",
+          "at": 10.6,
+          "tone": "hot"
+         },
+         {
+          "text": "Savings",
+          "right": "-$100",
+          "at": 12.2,
+          "tone": "muted"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 8,
+      "place": "skyoffice",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.7,
+        "face": "happy",
+        "beats": [
+         {
+          "t": 0,
+          "to": -0.4,
+          "dur": 2.4
+         },
+         {
+          "t": 2.6,
+          "pose": "proud",
+          "face": "smug"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.4
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "First job",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 18,
+      "place": "skyoffice",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "sitPhone",
+        "hold": "phone",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 7,
+          "face": "smug"
+         },
+         {
+          "t": 12,
+          "pose": "sitBack",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.4,
+        "dur": 17.4,
+        "device": "phone",
+        "app": "bank",
+        "title": "Private Bank",
+        "size": 0.74,
+        "x": 0.62,
+        "y": 0.47,
+        "dim": 0.25,
+        "balance": {
+         "from": 0,
+         "to": 9800,
+         "at": 0.8,
+         "dur": 1.2,
+         "label": "Balance",
+         "steps": [
+          {
+           "at": 7.0,
+           "to": 6800
+          },
+          {
+           "at": 10.0,
+           "to": 6500
+          }
+         ]
+        },
+        "rows": [
+         {
+          "text": "Salary",
+          "right": "+$9,800",
+          "tone": "good",
+          "at": 0.8
+         },
+         {
+          "text": "Rent",
+          "right": "$0 · family home",
+          "tone": "muted",
+          "at": 3.0
+         },
+         {
+          "text": "Car & phone",
+          "right": "$0 · family pays",
+          "tone": "muted",
+          "at": 4.4
+         },
+         {
+          "text": "Investment account",
+          "right": "-$3,000",
+          "tone": "good",
+          "at": 7.0
+         },
+         {
+          "text": "Dinner at Maison",
+          "right": "-$300",
+          "at": 10.0
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "dur": 12,
+      "place": "restaurant",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.45,
+        "pose": "sitHappy",
+        "face": "joy",
+        "beats": [
+         {
+          "t": 2,
+          "pose": "eat",
+          "face": "love",
+          "emote": "hearts"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "plate",
+        "x": 0.25,
+        "y": 196,
+        "label": "feast"
+       }
+      ],
+      "fx": [
+       {
+        "t": 0.4,
+        "kind": "sparkle",
+        "at": "x:0.25",
+        "dur": 6
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "4-compare",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 9,
+      "place": "shack at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.55,
+        "pose": "phone",
+        "hold": "phone",
+        "face": "sad"
+       }
+      ],
+      "camera": "pull",
+      "screens": [
+       {
+        "t": 0.3,
+        "dur": 8.7,
+        "device": "phone",
+        "app": "bank",
+        "title": "My Bank",
+        "balance": {
+         "from": 30,
+         "to": 30,
+         "label": "Left this month"
+        },
+        "rows": [
+         {
+          "text": "Savings",
+          "right": "$100",
+          "tone": "muted"
+         }
+        ],
+        "size": 0.7,
+        "x": 0.64,
+        "y": 0.45,
+        "dim": 0.15
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 9,
+      "place": "mansion at night",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.55,
+        "pose": "phone",
+        "hold": "phone",
+        "face": "smug"
+       }
+      ],
+      "camera": "pull",
+      "screens": [
+       {
+        "t": 0.3,
+        "dur": 8.7,
+        "device": "phone",
+        "app": "bank",
+        "title": "Private Bank",
+        "balance": {
+         "from": 6500,
+         "to": 6500,
+         "label": "Left this month"
+        },
+        "rows": [
+         {
+          "text": "Investments",
+          "right": "$3,000",
+          "tone": "good"
+         }
+        ],
+        "size": 0.7,
+        "x": 0.64,
+        "y": 0.45,
+        "dim": 0.15
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "5-gap",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 6,
+      "place": "office",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "type",
+        "face": "determined",
+        "wear": [
+         "badge"
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "desk",
+        "x": 0.35
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Mon – Fri · office",
+        "dur": 5
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "city at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.9,
+        "ride": "bike",
+        "wear": [
+         "delivery"
+        ],
+        "face": "determined",
+        "beats": [
+         {
+          "t": 0,
+          "to": 1.9,
+          "dur": 5.6
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "After work · deliveries",
+        "dur": 5
+       }
+      ]
+     },
+     {
+      "dur": 5,
+      "place": "supermarket",
+      "actors": [
+       {
+        "id": "alex",
+        "x": 0.1,
+        "face": "neutral",
+        "wear": [
+         "apron"
+        ],
+        "facing": 1,
+        "beats": [
+         {
+          "t": 1.0,
+          "pose": "give",
+          "face": "happy"
+         },
+         {
+          "t": 3.0,
+          "pose": "stand",
+          "face": "neutral"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "shelf",
+        "x": -0.75
+       },
+       {
+        "name": "counter",
+        "x": 0.55
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Weekend · store",
+        "dur": 4.6
+       }
+      ]
+     },
+     {
+      "dur": 8,
+      "place": "shack at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "study",
+        "face": "thinking"
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "table",
+        "x": 0.2
+       },
+       {
+        "name": "laptop",
+        "x": 0.25,
+        "y": 196,
+        "facing": -1
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Midnight · online courses",
+        "dur": 4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.8,
+        "dur": 7.0,
+        "device": "paper",
+        "app": "notes",
+        "title": "Skills",
+        "size": 0.75,
+        "y": 0.42,
+        "dim": 0.2,
+        "rows": [
+         {
+          "text": "Excel & data ✓",
+          "at": 0.6
+         },
+         {
+          "text": "Digital marketing ✓",
+          "at": 2.0
+         },
+         {
+          "text": "Coding basics ✓",
+          "at": 3.4
+         },
+         {
+          "text": "Public speaking…",
+          "at": 4.8
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "dur": 6,
+      "place": "shack at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.2,
+        "pose": "phone",
+        "hold": "crackedPhone",
+        "face": "deadpan",
+        "beats": [
+         {
+          "t": 3.0,
+          "pose": "hold",
+          "hold": null,
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.4,
+        "dur": 2.6,
+        "device": "card",
+        "app": "image",
+        "image": "phone",
+        "caption": "Cracked. Still works.",
+        "size": 0.62,
+        "y": 0.36,
+        "dim": 0.15
+       },
+       {
+        "t": 3.1,
+        "dur": 2.7,
+        "device": "card",
+        "app": "image",
+        "image": "shoes",
+        "caption": "Repaired. Still works.",
+        "size": 0.62,
+        "y": 0.36,
+        "dim": 0.15
+       }
+      ]
+     },
+     {
+      "dur": 13,
+      "place": "shack at night",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.55,
+        "pose": "phone",
+        "hold": "phone",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 5.8,
+          "face": "shocked",
+          "emote": "!"
+         },
+         {
+          "t": 7.6,
+          "face": "sad"
+         },
+         {
+          "t": 9.6,
+          "pose": "sitBack",
+          "hold": null,
+          "face": "sleepy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.55
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.3,
+        "dur": 9.0,
+        "device": "phone",
+        "app": "bank",
+        "title": "Savings",
+        "size": 0.8,
+        "x": 0.64,
+        "y": 0.47,
+        "dim": 0.2,
+        "balance": {
+         "from": 100,
+         "to": 900,
+         "at": 0.6,
+         "dur": 4.4,
+         "label": "Savings",
+         "steps": [
+          {
+           "at": 5.8,
+           "to": 250
+          }
+         ]
+        },
+        "rows": [
+         {
+          "text": "Saved this month",
+          "right": "+$200",
+          "tone": "good",
+          "at": 1.2
+         },
+         {
+          "text": "Saved this month",
+          "right": "+$300",
+          "tone": "good",
+          "at": 2.6
+         },
+         {
+          "text": "Saved this month",
+          "right": "+$300",
+          "tone": "good",
+          "at": 4.0
+         },
+         {
+          "text": "Hospital bill",
+          "right": "-$650",
+          "tone": "bad",
+          "at": 5.8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 8,
+      "place": "skyoffice",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "sitPhone",
+        "hold": "phone",
+        "face": "smug"
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.5,
+        "dur": 7.2,
+        "device": "laptop",
+        "app": "invest",
+        "title": "Investment report",
+        "balance": {
+         "from": 0,
+         "to": 18
+        },
+        "size": 0.9,
+        "y": 0.38,
+        "rows": [
+         {
+          "text": "Portfolio value",
+          "right": "$48,200",
+          "at": 1.6
+         },
+         {
+          "text": "This quarter",
+          "right": "+$7,300",
+          "at": 2.4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "dur": 8,
+      "place": "skyoffice",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "type",
+        "face": "happy"
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.5,
+        "dur": 7.2,
+        "device": "laptop",
+        "app": "contract",
+        "title": "Property Purchase Agreement",
+        "size": 0.9,
+        "y": 0.38,
+        "rows": [
+         {
+          "text": "2-bedroom apartment, city centre"
+         },
+         {
+          "text": "Buyer: Ryan"
+         },
+         {
+          "text": "Deposit paid by family trust"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "dur": 8,
+      "place": "airport",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.7,
+        "face": "happy",
+        "hold": "briefcase",
+        "beats": [
+         {
+          "t": 0,
+          "to": 0.2,
+          "dur": 2.6
+         },
+         {
+          "t": 2.8,
+          "pose": "wave",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Flight to Paris",
+        "dur": 4
+       }
+      ]
+     },
+     {
+      "dur": 10,
+      "place": "beach at sunset",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.3,
+        "pose": "phone",
+        "hold": "phone",
+        "face": "joy"
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.6,
+        "dur": 4.4,
+        "device": "phone",
+        "app": "image",
+        "image": "hotel",
+        "caption": "Ocean view suite",
+        "size": 0.6,
+        "x": 0.7,
+        "y": 0.42,
+        "dim": 0.1
+       },
+       {
+        "t": 5.2,
+        "dur": 4.4,
+        "device": "phone",
+        "app": "image",
+        "image": "house",
+        "caption": "New property",
+        "size": 0.6,
+        "x": 0.7,
+        "y": 0.42,
+        "dim": 0.1
+       }
+      ]
+     },
+     {
+      "dur": 10,
+      "place": "skyoffice",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -0.4,
+        "pose": "sitBack",
+        "face": "smug"
+       }
+      ],
+      "set": [
+       {
+        "name": "officeChair",
+        "x": -0.4
+       },
+       {
+        "name": "bigDesk",
+        "x": 0.4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.4,
+        "dur": 9.4,
+        "device": "phone",
+        "app": "bank",
+        "title": "Private Bank",
+        "size": 0.8,
+        "x": 0.64,
+        "y": 0.47,
+        "dim": 0.2,
+        "balance": {
+         "from": 120000,
+         "to": 186000,
+         "at": 0.6,
+         "dur": 7.0,
+         "label": "Net worth"
+        },
+        "rows": [
+         {
+          "text": "Dividends",
+          "right": "+$4,100",
+          "tone": "good",
+          "at": 1.6
+         },
+         {
+          "text": "Rental income",
+          "right": "+$2,800",
+          "tone": "good",
+          "at": 3.2
+         },
+         {
+          "text": "Fund growth",
+          "right": "+$9,900",
+          "tone": "good",
+          "at": 4.8
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "5-stairs",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 17,
+      "place": "paper",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -1.15,
+        "face": "determined",
+        "wear": [
+         "oldpack"
+        ],
+        "y": 0,
+        "beats": [
+         {
+          "t": 0,
+          "to": -1.0,
+          "dur": 0.6
+         },
+         {
+          "t": 0.6,
+          "to": -0.3,
+          "dur": 7.0,
+          "y": 154.6
+         },
+         {
+          "t": 7.6,
+          "pose": "lookUp",
+          "face": "worried",
+          "look": [
+           1,
+           -1
+          ]
+         },
+         {
+          "t": 10.2,
+          "face": "determined",
+          "emote": "sweat"
+         },
+         {
+          "t": 11.0,
+          "to": 0.25,
+          "dur": 5.6,
+          "y": 256.5
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "stairs",
+        "x": -1.0,
+        "w": 9
+       }
+      ],
+      "zoom": 0.72,
+      "camY": 150
+     }
+    ],
+    "right": [
+     {
+      "dur": 17,
+      "place": "paper",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.15,
+        "face": "happy",
+        "y": 0,
+        "beats": [
+         {
+          "t": 0,
+          "to": -1.0,
+          "dur": 0.4
+         },
+         {
+          "t": 0.4,
+          "pose": "phone",
+          "hold": "phone"
+         },
+         {
+          "t": 0.5,
+          "to": 1.16,
+          "move": "glide",
+          "dur": 6.0,
+          "y": 400.0
+         },
+         {
+          "t": 6.5,
+          "to": 1.9,
+          "dur": 1.6,
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "escalator",
+        "x": -1.0,
+        "w": 9
+       }
+      ],
+      "zoom": 0.72,
+      "camY": 150
+     }
+    ]
+   },
+   "texts": [
+    {
+     "t": 1.0,
+     "dur": 5.0,
+     "text": "Both moving up.",
+     "y": 0.1,
+     "size": 0.9
+    },
+    {
+     "t": 7.0,
+     "dur": 5.0,
+     "text": "Not at the same speed.",
+     "y": 0.1,
+     "size": 0.9,
+     "color": "#ffc23c"
+    }
+   ]
+  },
+  {
+   "id": "6-night",
+   "place": "shack at night",
+   "dur": 49.0,
+   "transition": "dissolve",
+   "set": [
+    {
+     "name": "chair",
+     "x": -0.35
+    },
+    {
+     "name": "table",
+     "x": 0.3
+    },
+    {
+     "name": "lamp",
+     "x": 0.55,
+     "y": 196,
+     "until": 46.0
+    },
+    {
+     "name": "lamp",
+     "x": 0.55,
+     "y": 196,
+     "label": "off",
+     "from": 46.0
+    },
+    {
+     "name": "frame",
+     "x": -0.95,
+     "y": 560
+    }
+   ],
+   "actors": [
+    {
+     "id": "alex",
+     "x": -0.35,
+     "pose": "sitPhone",
+     "hold": "crackedPhone",
+     "face": "sleepy",
+     "beats": [
+      {
+       "t": 2.6,
+       "face": "neutral"
+      },
+      {
+       "t": 6.0,
+       "face": "shocked"
+      },
+      {
+       "t": 8.0,
+       "face": "sad"
+      },
+      {
+       "t": 11.0,
+       "pose": "sitPhone",
+       "face": "deadpan"
+      },
+      {
+       "t": 13.6,
+       "pose": "sitHead",
+       "hold": null,
+       "face": "sad"
+      },
+      {
+       "t": 16.4,
+       "pose": "sit",
+       "face": "sad",
+       "look": [
+        1,
+        0
+       ]
+      },
+      {
+       "t": 19.0,
+       "pose": "sitSad",
+       "face": "sad"
+      },
+      {
+       "t": 22.5,
+       "pose": "sit",
+       "face": "sad",
+       "facing": -1,
+       "look": [
+        -1,
+        -1
+       ]
+      },
+      {
+       "t": 25.0,
+       "pose": "sitSad",
+       "face": "cry",
+       "facing": 1
+      },
+      {
+       "t": 33.5,
+       "pose": "sitHead",
+       "face": "sad"
+      },
+      {
+       "t": 36.0,
+       "pose": "sit",
+       "face": "thinking",
+       "emote": "idea"
+      },
+      {
+       "t": 37.0,
+       "pose": "study",
+       "face": "determined",
+       "hold": "pen"
+      },
+      {
+       "t": 44.0,
+       "pose": "sit",
+       "face": "determined",
+       "hold": null
+      },
+      {
+       "t": 46.0,
+       "face": "sleepy"
+      }
+     ]
+    }
+   ],
+   "screens": [
+    {
+     "t": 3.0,
+     "dur": 8.0,
+     "device": "phone",
+     "app": "social",
+     "who": "ryan",
+     "image": "car",
+     "caption": "Another successful year. Hard work always pays off. #blessed",
+     "size": 0.8,
+     "x": 0.66,
+     "y": 0.47,
+     "dim": 0.35
+    },
+    {
+     "t": 11.2,
+     "dur": 2.3,
+     "device": "card",
+     "app": "image",
+     "image": "phone",
+     "size": 0.55,
+     "x": 0.68,
+     "y": 0.4,
+     "dim": 0.25
+    },
+    {
+     "t": 13.6,
+     "dur": 2.3,
+     "device": "card",
+     "app": "image",
+     "image": "shoes",
+     "size": 0.55,
+     "x": 0.68,
+     "y": 0.4,
+     "dim": 0.25
+    },
+    {
+     "t": 16.0,
+     "dur": 2.3,
+     "device": "card",
+     "app": "image",
+     "image": "wallet",
+     "caption": "$12",
+     "size": 0.55,
+     "x": 0.68,
+     "y": 0.4,
+     "dim": 0.25
+    },
+    {
+     "t": 37.2,
+     "dur": 7.4,
+     "device": "paper",
+     "app": "notes",
+     "title": "My plan",
+     "size": 0.8,
+     "x": 0.62,
+     "y": 0.44,
+     "dim": 0.3,
+     "write": 3.4,
+     "rows": [
+      {
+       "text": "1. Learn data analysis",
+       "at": 0.3
+      },
+      {
+       "text": "2. Business idea: online shop",
+       "at": 0.9
+      },
+      {
+       "text": "3. Save $5,000 by next year",
+       "at": 1.5
+      },
+      {
+       "text": "Keep going. One step at a time.",
+       "at": 3.0,
+       "tone": "hot"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "alex",
+     "text": "Why does he get to start ten steps ahead... while I have to work ten times harder just to move one step?",
+     "at": 25.4,
+     "dur": 7.8
+    }
+   ],
+   "camera": "pushin",
+   "dim": 0.0,
+   "punch_at": [
+    6.0
+   ],
+   "texts": [
+    {
+     "t": 46.6,
+     "dur": 2.4,
+     "text": " ",
+     "y": 0.5
+    }
+   ]
+  },
+  {
+   "id": "6-dark",
+   "place": "black",
+   "dur": 1.6,
+   "actors": []
+  },
+  {
+   "id": "7-season-0",
+   "place": "park",
+   "weather": "clear",
+   "dur": 1.6,
+   "actors": [],
+   "transition": "dissolve",
+   "texts": [
+    {
+     "t": 0,
+     "dur": 1.6,
+     "text": "A few years later…",
+     "y": 0.42,
+     "size": 1.0
+    }
+   ]
+  },
+  {
+   "id": "7-season-1",
+   "place": "park at sunset",
+   "weather": "wind",
+   "dur": 1.6,
+   "actors": [],
+   "transition": "fade",
+   "texts": [
+    {
+     "t": 0,
+     "dur": 1.6,
+     "text": "A few years later…",
+     "y": 0.42,
+     "size": 1.0
+    }
+   ]
+  },
+  {
+   "id": "7-season-2",
+   "place": "park",
+   "weather": "snow",
+   "dur": 1.6,
+   "actors": [],
+   "transition": "fade",
+   "texts": [
+    {
+     "t": 0,
+     "dur": 1.6,
+     "text": "A few years later…",
+     "y": 0.42,
+     "size": 1.0
+    }
+   ]
+  },
+  {
+   "id": "7-season-3",
+   "place": "park",
+   "weather": "clear",
+   "dur": 1.6,
+   "actors": [],
+   "transition": "fade",
+   "texts": [
+    {
+     "t": 0,
+     "dur": 1.6,
+     "text": "A few years later…",
+     "y": 0.42,
+     "size": 1.0
+    }
+   ]
+  },
+  {
+   "id": "7-later",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 9,
+      "place": "office",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.45,
+        "pose": "type",
+        "face": "happy",
+        "wear": [
+         "badge"
+        ],
+        "beats": [
+         {
+          "t": 4.6,
+          "pose": "sitBack",
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "chair",
+        "x": -0.45
+       },
+       {
+        "name": "desk",
+        "x": 0.35
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Senior Analyst",
+        "dur": 4
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.6,
+        "dur": 3.8,
+        "device": "laptop",
+        "app": "mail",
+        "title": "Inbox",
+        "rows": [
+         {
+          "text": "Promotion confirmed – new salary $4,800",
+          "sub": "Lumen Logistics",
+          "tone": "good",
+          "at": 0.4
+         }
+        ],
+        "size": 0.85,
+        "y": 0.34
+       },
+       {
+        "t": 4.6,
+        "dur": 4.2,
+        "device": "laptop",
+        "app": "mail",
+        "title": "Alex's Shop",
+        "rows": [
+         {
+          "text": "New order #001!",
+          "sub": "Online shop",
+          "tone": "good",
+          "at": 0.3
+         },
+         {
+          "text": "New order #002!",
+          "sub": "Online shop",
+          "tone": "good",
+          "at": 1.4
+         },
+         {
+          "text": "New order #003!",
+          "sub": "Online shop",
+          "tone": "good",
+          "at": 2.4
+         }
+        ],
+        "size": 0.85,
+        "y": 0.34
+       }
+      ]
+     },
+     {
+      "dur": 9,
+      "place": "living room",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.5,
+        "pose": "phone",
+        "hold": "phone",
+        "face": "happy",
+        "beats": [
+         {
+          "t": 4.6,
+          "face": "joy"
+         }
+        ]
+       }
+      ],
+      "screens": [
+       {
+        "t": 0.5,
+        "dur": 8.3,
+        "device": "phone",
+        "app": "bank",
+        "title": "Savings",
+        "balance": {
+         "from": 2400,
+         "to": 12400,
+         "at": 0.6,
+         "dur": 3.4,
+         "label": "Savings"
+        },
+        "rows": [
+         {
+          "text": "Side business",
+          "right": "+$1,900",
+          "tone": "good",
+          "at": 1.2
+         },
+         {
+          "text": "Monthly saving",
+          "right": "+$800",
+          "tone": "good",
+          "at": 2.2
+         }
+        ],
+        "size": 0.75,
+        "x": 0.64,
+        "y": 0.46,
+        "dim": 0.15
+       }
+      ],
+      "fx": [
+       {
+        "t": 4.6,
+        "kind": "sparkle",
+        "at": "alex.head",
+        "dur": 3
+       }
+      ]
+     }
+    ],
+    "right": [
+     {
+      "dur": 9,
+      "place": "meeting",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0,
+        "pose": "explain",
+        "face": "smug",
+        "wear": []
+       }
+      ],
+      "stamps": [
+       {
+        "t": 0.2,
+        "text": "Managing Director",
+        "dur": 4
+       }
+      ],
+      "screens": [
+       {
+        "t": 2.0,
+        "dur": 6.6,
+        "device": "laptop",
+        "app": "invest",
+        "title": "Group portfolio",
+        "balance": {
+         "from": 0,
+         "to": 64
+        },
+        "size": 0.8,
+        "y": 0.32,
+        "rows": [
+         {
+          "text": "Properties owned",
+          "right": "6",
+          "at": 1.6
+         },
+         {
+          "text": "Net worth",
+          "right": "$2.4M",
+          "at": 2.4
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "dur": 9,
+      "place": "downtown city",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": -1.6,
+        "face": "happy",
+        "hold": "briefcase",
+        "beats": [
+         {
+          "t": 0,
+          "to": -0.2,
+          "dur": 2.6
+         },
+         {
+          "t": 2.8,
+          "pose": "proud",
+          "face": "smug"
+         }
+        ]
+       }
+      ],
+      "camera": "pull"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7-roof",
+   "transition": "dissolve",
+   "split": {
+    "left": [
+     {
+      "dur": 12,
+      "place": "rooftop at sunset",
+      "actors": [
+       {
+        "id": "alex",
+        "x": -0.15,
+        "pose": "handsBack",
+        "face": "happy",
+        "facing": 1,
+        "beats": [
+         {
+          "t": 5,
+          "face": "determined"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "moto",
+        "x": -0.75
+       }
+      ],
+      "camera": "pullwide"
+     }
+    ],
+    "right": [
+     {
+      "dur": 12,
+      "place": "rooftop at sunset",
+      "actors": [
+       {
+        "id": "ryan",
+        "x": 0.15,
+        "pose": "handsBack",
+        "face": "happy",
+        "facing": -1,
+        "beats": [
+         {
+          "t": 5,
+          "face": "neutral"
+         }
+        ]
+       }
+      ],
+      "set": [
+       {
+        "name": "limo",
+        "x": 0.75,
+        "facing": -1,
+        "s": 0.9
+       }
+      ],
+      "camera": "pullwide"
+     }
+    ]
+   },
+   "texts": [
+    {
+     "t": 3.0,
+     "dur": 8.6,
+     "text": "Two different starting points. Two different journeys.",
+     "y": 0.1,
+     "size": 0.8
+    },
+    {
+     "t": 6.4,
+     "dur": 5.2,
+     "text": "Both still moving forward.",
+     "y": 0.2,
+     "size": 0.8,
+     "color": "#ffc23c"
+    }
+   ]
+  },
+  {
+   "id": "7-words",
+   "place": "black",
+   "dur": 23.5,
+   "transition": "dissolve",
+   "actors": [],
+   "texts": [
+    {
+     "t": 0.4,
+     "dur": 3.4,
+     "text": "Life is not fair.",
+     "y": 0.5,
+     "size": 1.05,
+     "color": "#fffdf7"
+    },
+    {
+     "t": 4.1,
+     "dur": 3.6,
+     "text": "Some people inherit opportunities.",
+     "y": 0.5,
+     "size": 1.05,
+     "color": "#fffdf7"
+    },
+    {
+     "t": 8.0,
+     "dur": 3.8,
+     "text": "Others have to build them from nothing.",
+     "y": 0.5,
+     "size": 1.05,
+     "color": "#ffc23c"
+    },
+    {
+     "t": 12.1,
+     "dur": 5.0,
+     "text": "Don't compare your chapter one\nto someone else's chapter twenty.",
+     "y": 0.5,
+     "size": 1.05,
+     "color": "#fffdf7"
+    },
+    {
+     "t": 17.4,
+     "dur": 5.6,
+     "text": "Recognize the unfairness.\nLearn the rules.\nBuild your own opportunities.",
+     "y": 0.5,
+     "size": 1.05,
+     "color": "#fffdf7"
+    }
+   ]
+  },
+  {
+   "id": "7-title",
+   "place": "black",
+   "dur": 9.0,
+   "transition": "dissolve",
+   "actors": [],
+   "texts": [
+    {
+     "t": 0.3,
+     "dur": 8.4,
+     "text": "THE ART OF UNFAIRNESS",
+     "y": 0.36,
+     "size": 1.6,
+     "color": "#ff6a3d"
+    },
+    {
+     "t": 1.8,
+     "dur": 6.9,
+     "text": "You cannot choose where you start.\nBut you can decide what you do with the hand you've been dealt.",
+     "y": 0.6,
+     "size": 0.72,
+     "weight": 800
+    }
+   ]
+  }
+ ]
+}
