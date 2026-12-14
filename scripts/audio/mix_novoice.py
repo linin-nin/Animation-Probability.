@@ -3,7 +3,7 @@
 The plugin's mix_gen.py balances everything against a voice track; here a virtual voice reference (-20 LUFS) stands in,
 music sections are set to level_lu vs that reference, SFX ride on top (+SFX_BOOST dB because nothing else speaks),
 then the master goes to -15 LUFS with the plugin's true-peak limiter (<= -2 dBTP). Stems are cached by content key.
-Usage: mix_novoice.py <sound project> [--force]   ->  <project>/audio/{mix.wav, stem_music.wav, stem_sfx.wav, report.md}"""
+Usage: mix_novoice.py <sound project> [--force] [--no-music]   (--no-music: SFX + ambience only)   ->  <project>/audio/{mix.wav, stem_music.wav, stem_sfx.wav, report.md}"""
 import hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import plugin_path; plugin_path.add()
@@ -34,12 +34,14 @@ def main():
         seg = slice(ns(a), ns(z)); Lm = integrated(m_raw[:, seg])
         gains[name] = (VREF + lu - Lm) if np.isfinite(Lm) else 0.0; curve[seg] = gains[name]
     curve = ndimage.uniform_filter1d(curve, ns(0.5), mode="nearest")
-    m = m_raw * dbg(curve)[None, :]; s = s_raw * dbg(SFX_BOOST)
-    mix0 = m + s; L = lambda x: (lambda v: v if np.isfinite(v) else -99.0)(integrated(x)); G = mix_gen.TARGET_LUFS - L(mix0)
+    m = m_raw * dbg(curve)[None, :] * (0.0 if "--no-music" in sys.argv else 1.0); s = s_raw * dbg(SFX_BOOST)
+    mix0 = m + s; L = lambda x: (lambda v: v if np.isfinite(v) else -99.0)(integrated(x))
+    # SFX-only tracks are sparse transients: a lower integrated target keeps them punchy instead of crushed by the limiter
+    target = -22.0 if "--no-music" in sys.argv else mix_gen.TARGET_LUFS; G = target - L(mix0)
     for _ in range(6):
         y, g3 = mix_gen.limiter(mix0 * dbg(G)); l = L(y)
-        if abs(l - mix_gen.TARGET_LUFS) < 0.02: break
-        G += mix_gen.TARGET_LUFS - l
+        if abs(l - target) < 0.02: break
+        G += target - l
     y = fades(y, 0.0, 0.5)
     out = os.path.join(P, "audio"); os.makedirs(out, exist_ok=True)
     for n, x in (("mix", y), ("stem_music", m * dbg(G)), ("stem_sfx", s * dbg(G))): write_wav(os.path.join(out, n + ".wav"), x)

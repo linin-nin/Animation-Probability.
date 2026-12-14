@@ -132,5 +132,6 @@ ffmpeg -i out/the-power-of-consistency.mp4 -i sound/consistency/audio/mix.wav -m
   `sound/consistency/{story,timing}.json` from the video's own scene lengths, so sound stays in sync after edits.
 * `sfx_extra.py` adds sounds the plugin lacks (alarm, slap, swipe, pop, boing, scribble, tick, page, crunch, sparkle,
   ding, typing, huff, push-ups, stone, thunder, heartbeat; rain/storm/room beds).
+* `mix_novoice.py ... --no-music` gives sound effects + ambience only (-22 LUFS, punchy transients).
 * `mix_novoice.py` mixes without a voice track: music sections at their `level_lu`, SFX on top, master -15 LUFS, ≤ -2 dBTP.
   Set `CARTOON_2D_SHORT=<plugin root>` if the plugin is not found automatically.
