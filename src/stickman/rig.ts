@@ -25,6 +25,7 @@ export const DIM = {
   upperArm: 98, foreArm: 94,
   thigh: 116, shin: 116,
   foot: 24,
+  shoulderHalf: 27, hipHalf: 13, // half widths in the front view (0 in the side view)
   shoulderDrop: 16, // shoulders sit a little below the top of the torso
 };
 export const HEIGHT = DIM.thigh + DIM.shin + DIM.torso + DIM.neck + DIM.headR * 2; // ≈ 562
@@ -33,10 +34,19 @@ const rad = (d: number) => (d * Math.PI) / 180;
 export type V = [number, number];
 
 export interface Joints {
+  front: number;                 // 1 = body faces the camera, 0 = side view
+  shoulderF: V; shoulderB: V; hipF: V; hipB: V;
   hip: V; chest: V; shoulder: V; neck: V; headC: V; headAngle: number;
   elbowF: V; handF: V; elbowB: V; handB: V;
   kneeF: V; ankleF: V; toeF: V; kneeB: V; ankleB: V; toeB: V;
 }
+
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+/** How much the BODY faces the camera: follows `turn` (≤ 0.35 = front, ≥ 0.65 = side view) and fades out for strong leans. */
+export const frontOf = (p: Pose) => {
+  const q = clamp01((0.65 - (p.turn ?? 0)) / 0.3) * (1 - clamp01((Math.abs(p.lean) - 9) / 15));
+  return q * q * (3 - 2 * q);
+};
 
 /** Forward kinematics. Returns joints in character space: x right, y down, ground at y = 0 (feet pinned). */
 export const solve = (p: Pose, facing: 1 | -1): Joints => {
@@ -45,13 +55,16 @@ export const solve = (p: Pose, facing: 1 | -1): Joints => {
   const add = (a: V, b: V): V => [a[0] + b[0], a[1] + b[1]];
   const sq = p.squash ?? 1;
 
-  // legs from hip at origin
+  const front = frontOf(p);
+  // legs from hip at origin (in the front view each leg has its own hip joint)
   const hip: V = [0, 0];
-  const kneeF = add(hip, d(p.legF[0], DIM.thigh * sq));
+  const hipF: V = [f * DIM.hipHalf * front, 0], hipB: V = [-f * DIM.hipHalf * front, 0];
+  const kneeF = add(hipF, d(p.legF[0], DIM.thigh * sq));
   const ankleF = add(kneeF, d(p.legF[0] - p.legF[1], DIM.shin * sq));
-  const kneeB = add(hip, d(p.legB[0], DIM.thigh * sq));
+  const kneeB = add(hipB, d(p.legB[0], DIM.thigh * sq));
   const ankleB = add(kneeB, d(p.legB[0] - p.legB[1], DIM.shin * sq));
-  const toe = (a: V): V => [a[0] + DIM.foot * f, a[1]];
+  // side view: both feet point forward. Front view: feet turn out and are foreshortened
+  const toe = (a: V, side: 1 | -1): V => { const dir = side === 1 ? 1 - 0.2 * front : 1 - 1.8 * front; return [a[0] + DIM.foot * f * dir, a[1] + 5 * front]; };
 
   // torso goes UP from the hip: angle 180 = up; lean tilts it forward
   const up = 180 - p.lean;
@@ -61,10 +74,26 @@ export const solve = (p: Pose, facing: 1 | -1): Joints => {
   const headC = add(neck, d(up - p.head * 0.4, DIM.headR * (2 - sq)));
 
   const uF = p.armF[0] - p.lean * 0.5, uB = p.armB[0] - p.lean * 0.5;
-  const elbowF = add(shoulder, d(uF, DIM.upperArm));
-  const handF = add(elbowF, d(uF + p.armF[1], DIM.foreArm));
-  const elbowB = add(shoulder, d(uB, DIM.upperArm));
-  const handB = add(elbowB, d(uB + p.armB[1], DIM.foreArm));
+  const across: V = [Math.cos(rad(p.lean)) * f, Math.sin(rad(p.lean))]; // along the shoulder line, towards facing
+  // Each arm hangs from its own shoulder. A hand that hangs or reaches outwards moves out with the shoulder; a hand
+  // on the body's centre line (chin, face, crossed arms) stays where the pose put it and the elbow is re-solved.
+  const arm = (u: number, bend: number, side: 1 | -1): { sh: V; el: V; ha: V } => {
+    const el0 = add(shoulder, d(u, DIM.upperArm)), ha0 = add(el0, d(u + bend, DIM.foreArm));
+    const o = DIM.shoulderHalf * front * side, sh: V = [shoulder[0] + across[0] * o, shoulder[1] + across[1] * o];
+    if (front < 0.001) return { sh, el: el0, ha: ha0 };
+    const outward = ((ha0[0] - shoulder[0]) * across[0] + (ha0[1] - shoulder[1]) * across[1]) * side;
+    const w = clamp01(outward / 45);
+    const t: V = [ha0[0] + across[0] * o * w, ha0[1] + across[1] * o * w];
+    const A = DIM.upperArm, B = DIM.foreArm, dx = t[0] - sh[0], dy = t[1] - sh[1], raw = Math.hypot(dx, dy) || 1;
+    const D = Math.min(A + B - 0.01, Math.max(12, raw)), ux = dx / raw, uy = dy / raw;
+    const a = (A * A - B * B + D * D) / (2 * D), h = Math.sqrt(Math.max(0, A * A - a * a));
+    const bendSide = Math.sign((ha0[0] - shoulder[0]) * (el0[1] - shoulder[1]) - (ha0[1] - shoulder[1]) * (el0[0] - shoulder[0])) || 1;
+    return { sh, el: [sh[0] + ux * a - uy * h * bendSide, sh[1] + uy * a + ux * h * bendSide], ha: [sh[0] + ux * D, sh[1] + uy * D] };
+  };
+  // a relaxed back arm bends slightly forward from the side; from the front it mirrors the other arm
+  const bendB = p.armB[1] > 0 && p.armB[1] <= 30 && Math.abs(p.armB[0]) <= 45 ? p.armB[1] * (1 - 2 * front) : p.armB[1];
+  const { sh: shoulderF, el: elbowF, ha: handF } = arm(uF, p.armF[1], 1);
+  const { sh: shoulderB, el: elbowB, ha: handB } = arm(uB, bendB, -1);
 
   // pin the lowest foot to the ground, then apply lift
   const low = Math.max(ankleF[1], ankleB[1]);
@@ -72,10 +101,11 @@ export const solve = (p: Pose, facing: 1 | -1): Joints => {
   const m = (v: V): V => [v[0], v[1] + dy];
   const screenAng = (a: number) => (f === 1 ? a : -a); // absolute angle as drawn on screen
   return {
+    front, shoulderF: m(shoulderF), shoulderB: m(shoulderB), hipF: m(hipF), hipB: m(hipB),
     hip: m(hip), chest: m(chest), shoulder: m(shoulder), neck: m(neck), headC: m(headC),
     headAngle: screenAng(p.lean + p.head),
     elbowF: m(elbowF), handF: m(handF), elbowB: m(elbowB), handB: m(handB),
-    kneeF: m(kneeF), ankleF: m(ankleF), toeF: m(toe(ankleF)), kneeB: m(kneeB), ankleB: m(ankleB), toeB: m(toe(ankleB)),
+    kneeF: m(kneeF), ankleF: m(ankleF), toeF: m(toe(ankleF, 1)), kneeB: m(kneeB), ankleB: m(ankleB), toeB: m(toe(ankleB, -1)),
   };
 };
 

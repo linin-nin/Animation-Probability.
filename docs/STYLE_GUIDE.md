@@ -75,6 +75,7 @@ feature + accessory alone.
 * Brows carry the emotion: inner ends up = sad/worried, inner ends down = angry/determined.
 * Eyes: dots by default. Arcs for joy and closed eyes, big rings for shock, lids for smug, flat lines for deadpan.
 * As the head turns (`turn` 0 → 1) the face slides towards the facing side and the eyes move closer: a cheap, consistent 3/4 view.
+* **The body turns with the head** (`frontOf` in `rig.ts`): `turn` ≤ 0.35 is a full front view (two shoulders, two hips, feet out, clothes seen from the front); ≥ 0.65 is the side view used for walking, pointing and sitting. In between, and for strong leans, it blends. Standing poses should stay ≤ 0.35.
 * Blinks happen on their own, staggered per character.
 * **Every expression change pops the head** (scale 1 → 1.13 → 1 over 7 frames). This is part of the identity, not an option.
 
