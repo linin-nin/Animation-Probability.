@@ -112,7 +112,15 @@ export const DeskLamp: React.FC<{ on: number }> = ({ on }) => (
 );
 
 /** Desk in ink (Alex touches it). A drawer unit sits on the right: it matters later in the film. */
-export const Desk: React.FC<{ pages?: number; lampOn: number; notebook?: boolean }> = ({ pages = 0, lampOn, notebook = true }) => (
+export interface DeskItems { pages?: number; notebook?: boolean; laptop?: number; manuscripts?: number; bills?: number }
+/** Laptop from the side: open 0 = shut, 1 = open. Alex sees the screen, we see its edge and its light. */
+const Laptop: React.FC<{ open: number }> = ({ open }) => (
+  <g>
+    <path d={`M 140 ${DESK.top - 7} H 292`} {...ink} strokeWidth={17} /><path d={`M 140 ${DESK.top - 7} H 292`} stroke="#aeb6c6" strokeWidth={7} strokeLinecap="round" />
+    <g transform={`translate(292 ${DESK.top - 15}) rotate(${-90 + 106 * open})`}><path d="M 0 0 V -146" {...ink} strokeWidth={17} /><path d="M 0 0 V -146" stroke="#aeb6c6" strokeWidth={7} strokeLinecap="round" /></g>
+  </g>
+);
+export const Desk: React.FC<DeskItems & { lampOn: number }> = ({ pages = 0, lampOn, notebook = true, laptop, manuscripts = 0, bills = 0 }) => (
   <g>
     <rect x={430} y={-182} width={190} height={182} fill="#c08f62" {...ink} />
     {[0, 1, 2].map((i) => <g key={i}><rect x={446} y={-168 + i * 55} width={158} height={42} rx={4} fill="#d3a678" {...ink} strokeWidth={5} /><circle cx={525} cy={-147 + i * 55} r={6} fill={INK} /></g>)}
@@ -122,7 +130,11 @@ export const Desk: React.FC<{ pages?: number; lampOn: number; notebook?: boolean
     {/* pencil cup, ink pot, finished pages */}
     <g transform={`translate(470 ${DESK.top - 4})`}><path d="M -8 -40 L -14 -76 M 2 -40 L 4 -84 M 10 -40 L 20 -72" fill="none" {...ink} stroke="#e8a13c" strokeWidth={8} /><path d="M -20 -46 H 20 L 16 0 H -16 Z" fill="#7da892" {...ink} strokeWidth={6} /></g>
     {pages > 0 && Array.from({ length: Math.ceil(pages) }, (_, i) => <rect key={i} x={318 + (rnd(i) - 0.5) * 10} y={DESK.top - 9 - i * 5} width={104} height={5} fill={i % 2 ? "#fffaf0" : "#e8dfcc"} stroke={INK} strokeWidth={1.6} />)}
-    {notebook && <g><path d={`M 124 ${DESK.top - 6} H 296`} {...ink} stroke={INK} strokeWidth={13} /><path d={`M 126 ${DESK.top - 6} H 294`} stroke="#c4553f" strokeWidth={6} strokeLinecap="round" />
+    {Array.from({ length: Math.ceil(manuscripts) }, (_, i) => { const k = clamp(manuscripts - i), x = 210 + (rnd(i + 3) - 0.5) * 22, y = -9 - i * 19 - 40 * (1 - k); return <g key={i} opacity={k}><rect x={x} y={y - 9} width={146} height={18} rx={2} fill={i % 3 === 1 ? "#efe4cd" : "#fffaf0"} {...ink} strokeWidth={5} /><path d={`M ${x + 8} ${y} H ${x + 138}`} stroke="#d8ccb4" strokeWidth={3} /><path d={`M ${x + 40 + (i % 3) * 24} ${y - 9} v 18`} stroke={["#d9705a", "#6f8fc4", "#7da892"][i % 3]} strokeWidth={7} /></g>; })}
+    {Array.from({ length: Math.ceil(bills) }, (_, i) => <g key={i} transform={`translate(${520 + (rnd(i + 11) - 0.5) * 16} ${DESK.top - 6 - i * 9}) rotate(${(rnd(i + 17) - 0.5) * 8})`}><rect x={-44} y={-8} width={88} height={9} rx={1} fill="#fffaf0" {...ink} strokeWidth={4} /><path d="M 18 -4 H 36" stroke="#e0434b" strokeWidth={5} /></g>)}
+    {laptop !== undefined && <Laptop open={laptop} />}
+    {laptop !== undefined && <g><path d={`M 322 ${DESK.top - 12 - Math.ceil(pages) * 5} h 100`} {...ink} strokeWidth={17} /><path d={`M 322 ${DESK.top - 12 - Math.ceil(pages) * 5} h 100`} stroke="#c4553f" strokeWidth={9} strokeLinecap="round" /></g>}
+    {notebook && laptop === undefined && <g><path d={`M 124 ${DESK.top - 6} H 296`} {...ink} stroke={INK} strokeWidth={13} /><path d={`M 126 ${DESK.top - 6} H 294`} stroke="#c4553f" strokeWidth={6} strokeLinecap="round" />
       <path d={`M 128 ${DESK.top - 11} V ${DESK.top - 19} Q 168 ${DESK.top - 36} 210 ${DESK.top - 18} Q 252 ${DESK.top - 36} 292 ${DESK.top - 19} V ${DESK.top - 11} Z`} fill="#fffaf0" stroke={INK} strokeWidth={4} strokeLinejoin="round" /></g>}
   </g>
 );
@@ -135,11 +147,18 @@ export const Chair: React.FC<{ x: number }> = ({ x }) => (
   </g>
 );
 
-export interface RoomProps { f: number; morning?: number; moon?: number; minutes?: number; cover?: boolean; coverRot?: number; pages?: number; chairX?: number; notebook?: boolean; lightX?: number; children?: React.ReactNode }
+/** Tear-off calendar. `day` can be fractional: the top page lifts away as it turns. */
+const Calendar: React.FC<{ x: number; y: number; day: number }> = ({ x, y, day }) => {
+  const d = Math.floor(day), k = day - d, sheet = (n: number) => <g><rect x={-46} y={-38} width={92} height={92} fill="#fffaf0" stroke="#b08e6b" strokeWidth={4} /><text textAnchor="middle" y={34} fontFamily={HAND} fontSize={62} fill={INK}>{((n - 1) % 30) + 1}</text></g>;
+  return <g transform={`translate(${x} ${y})`}><rect x={-52} y={-64} width={104} height={124} rx={6} fill="#c79f78" />{sheet(d + 1)}
+    <g transform={`translate(${70 * k * k} ${230 * k * k}) rotate(${50 * k})`} opacity={1 - k * k}>{sheet(d)}</g><rect x={-52} y={-64} width={104} height={28} rx={6} fill="#d9705a" /></g>;
+};
+
+export interface RoomProps extends DeskItems { lamp?: number; screenGlow?: number; day?: number; f: number; morning?: number; moon?: number; minutes?: number; cover?: boolean; coverRot?: number; chairX?: number; lightX?: number; children?: React.ReactNode }
 /** The full set. Children (Alex) are drawn in front of the furniture and under the light. */
-export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, minutes = 20 * 60 + 40, cover = false, coverRot, pages = 0, chairX = CHAIR_X, notebook = true, lightX = LAMP.x - 60, children }) => {
+export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, minutes = 20 * 60 + 40, cover = false, coverRot, pages = 0, chairX = CHAIR_X, notebook = true, lightX = LAMP.x - 60, lamp, screenGlow = 0, day, laptop, manuscripts, bills, children }) => {
   const id = `night${Math.round(lightX)}`; // dissolves show two rooms at once, so each light needs its own id
-  const lampOn = 1 - m, flick = 1 + 0.012 * Math.sin(f * 0.21) + 0.008 * Math.sin(f * 0.53);
+  const lampK = lamp ?? 1, lampOn = (1 - m) * lampK, flick = 1 + 0.012 * Math.sin(f * 0.21) + 0.008 * Math.sin(f * 0.53);
   return <g>
     <defs>
       {/* light map: multiplied over everything, so walls, props and Alex share one light */}
@@ -147,6 +166,8 @@ export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, m
         <stop offset="0" stopColor="#fff6dc" /><stop offset="0.17" stopColor="#ffe6b4" /><stop offset="0.4" stopColor="#d6b096" /><stop offset="0.68" stopColor="#7f7fae" /><stop offset="1" stopColor="#535a98" />
       </radialGradient>
       <radialGradient id="bulb" gradientUnits="userSpaceOnUse" cx={LAMP.x - 8} cy={LAMP.y + 24} r={330}><stop offset="0" stopColor="#fff0b8" stopOpacity={0.75} /><stop offset="0.35" stopColor="#ffd98a" stopOpacity={0.26} /><stop offset="1" stopColor="#ffd98a" stopOpacity={0} /></radialGradient>
+      <radialGradient id="dark" gradientUnits="userSpaceOnUse" cx={60} cy={-330} r={1250}><stop offset="0" stopColor="#8f9ad2" /><stop offset="0.3" stopColor="#626cab" /><stop offset="0.7" stopColor="#353c78" /><stop offset="1" stopColor="#22274f" /></radialGradient>
+      <radialGradient id="scr" gradientUnits="userSpaceOnUse" cx={215} cy={-290} r={300}><stop offset="0" stopColor="#cfe4ff" stopOpacity={0.6} /><stop offset="0.45" stopColor="#cfe4ff" stopOpacity={0.2} /><stop offset="1" stopColor="#cfe4ff" stopOpacity={0} /></radialGradient>
       <linearGradient id="shaft" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={lerp(0.1, 0.5, m)} /><stop offset="1" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={0} /></linearGradient>
     </defs>
     <rect x={-2000} y={-1700} width={4400} height={1700} fill="#ead9bd" />
@@ -159,15 +180,19 @@ export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, m
     <Bed /><Shelf /><Clock x={330} y={-800} minutes={minutes} />
     <DreamWall cover={cover} coverRot={coverRot} />
     <ellipse cx={360} cy={8} rx={330} ry={16} fill="#000" opacity={0.13} />
-    <Desk pages={pages} lampOn={lampOn} notebook={notebook} />
+    {day !== undefined && <Calendar x={530} y={-790} day={day} />}
+    <Desk pages={pages} lampOn={lampOn} notebook={notebook} laptop={laptop} manuscripts={manuscripts} bills={bills} />
     <Chair x={chairX} />
     <g opacity={lampOn}><circle cx={LAMP.x - 8} cy={LAMP.y + 24} r={330 * flick} fill="url(#bulb)" />
       {Array.from({ length: 22 }, (_, i) => { const p = (rnd(i) + f * (0.0006 + rnd(i + 9) * 0.0008)) % 1; return <circle key={i} cx={330 + rnd(i + 30) * 330 + Math.sin(f * 0.012 + i) * 26} cy={-215 - p * 330} r={1.5 + rnd(i + 50) * 1.8} fill="#fff3cf" opacity={0.75 * Math.sin(p * Math.PI) * clamp(1 - Math.abs(p - 0.4))} />; })}</g>
+    {laptop !== undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill="url(#shaft)" />}
+    {screenGlow > 0 && <circle cx={215} cy={-290} r={300} fill="url(#scr)" opacity={screenGlow} />}
     {children}
     <g style={{ mixBlendMode: "multiply" }}>
-      <rect x={-2000} y={-1700} width={4400} height={2600} fill={`url(#${id})`} opacity={1 - m} />
+      <rect x={-2000} y={-1700} width={4400} height={2600} fill={`url(#${id})`} opacity={(1 - m) * lampK} />
+      {lampK < 1 && <rect x={-2000} y={-1700} width={4400} height={2600} fill="url(#dark)" opacity={(1 - m) * (1 - lampK)} />}
       <rect x={-2000} y={-1700} width={4400} height={2600} fill="#fff0d6" opacity={m} />
     </g>
-    <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill="url(#shaft)" />
+    {laptop === undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill="url(#shaft)" />}
   </g>;
 };

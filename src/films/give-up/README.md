@@ -6,11 +6,14 @@ story.json template is untouched and renders need no network (fonts are bundled 
 | File | What it holds |
 |---|---|
 | `Scene1.tsx` | Shot list and acting for Scene 1 (1800 frames, 30 fps; 100 frames = 1 bar of music) |
+| `Scene2.tsx` | Scene 2: repeated failure (composition `GiveUpScene2`) |
+| `play.tsx` | Shot player: dissolves and vignette |
+| `Screens.tsx` | Laptop screens: mail, letters, competition, bank |
 | `Bedroom.tsx` | Alex's room: reusable, with night to morning light, clock, moon, dream wall, drawer |
 | `CloseUps.tsx` | Top-down notebook and drawing shots |
 | `Cover.tsx` | The dream book cover ("TOMORROW" by Alex): one component for every scene |
 | `alex.tsx` | Alex's design, seated poses |
-| `audio/scene1_audio.py` | Piano score and sound effects |
+| `audio/engine.py`, `audio/sceneN_audio.py` | Shared piano sampler, effects and mix; one score per scene |
 
 ```bash
 npx remotion render src/films/give-up/index.ts GiveUpScene1 out/scene1-silent.mp4 --config=src/films/give-up/remotion.config.ts --crf=16
@@ -27,5 +30,7 @@ python3 src/films/give-up/audio/scene1_audio.py out/package/audio out/scene1.wav
 ```bash
 ffmpeg -i out/scene1-silent.mp4 -i out/scene1.wav -c:v copy -c:a aac -b:a 256k -movflags +faststart out/scene1.mp4
 ```
+
+For another scene, swap `GiveUpScene1` / `scene1` for that scene's number.
 
 **Credit needed when publishing:** piano samples are Salamander Grand Piano V3 by Alexander Holm (CC BY 3.0).
