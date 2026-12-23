@@ -31,7 +31,8 @@ export const CharacterSheet: React.FC = () => {
               x={x} y={720} scale={0.82} expr={(["happy", "smug", "deadpan", "joy", "neutral"] as Expr[])[i]} frame={frame} />
             <Title x={x} y={790} size={36} anchor="middle">{d.name || "extra"}</Title>
             <rect x={x - 54} y={808} width={108} height={14} rx={7} fill={accentHex(d.accent)} />
-            <text x={x} y={856} textAnchor="middle" fontFamily={FONT} fontSize={20} fill={INK}>{d.accessory} · {d.hair} · {d.scale}×</text>
+            <text x={x} y={856} textAnchor="middle" fontFamily={FONT} fontSize={20} fill={INK}>{d.accessory} · {d.scale}×</text>
+            <text x={x} y={882} textAnchor="middle" fontFamily={FONT} fontSize={20} fill={INK}>hair: {d.hair}</text>
           </g>;
         })}
         {/* expressions */}
@@ -41,7 +42,7 @@ export const CharacterSheet: React.FC = () => {
           const cx = 1170 + col * 128, cy = 290 + row * 170;
           const k = 0.62;
           return <g key={e}>
-            <clipPath id={`ex-${i}`}><rect x={cx - 64} y={cy - 70} width={128} height={124} /></clipPath>
+            <clipPath id={`ex-${i}`}><rect x={cx - 64} y={cy - 70} width={128} height={118} /></clipPath>
             <g clipPath={`url(#ex-${i})`}><g transform={`translate(${cx} ${cy}) scale(${k})`}>
               <Stickman design={CAST.pip} pose={{ ...poseAt("stand", 0), turn: 0 }} facing={1} x={0} y={(DIM.thigh + DIM.shin + DIM.torso + DIM.neck + DIM.headR)} expr={e} frame={frame} shadow={false} />
             </g></g>

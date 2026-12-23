@@ -59,10 +59,13 @@ export const Stickman: React.FC<StickmanProps> = ({
     const k = R / 68;
     switch (design.hair) {
       case "curl": return <path d={`M ${-f * 4} ${-R + 2} q ${-f * 4} -30 ${f * 16} -34 q 22 -2 18 18 q -4 14 -16 8`} {...line} strokeWidth={LINE * 0.85} />;
-      case "spikes": return <path d={`M -46 -50 L -36 -96 L -14 -64 L 2 -106 L 18 -64 L 40 -92 L 48 -48 A 68 68 0 0 0 -46 -50 Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
+      case "spikes": return <path d={design.accessory === "headphones" // taller, so the tufts clear the headphone band
+        ? `M -46 -50 L -52 -112 L -24 -88 L -8 -132 L 12 -92 L 40 -120 L 48 -48 A 68 68 0 0 0 -46 -50 Z`
+        : `M -46 -50 L -36 -96 L -14 -64 L 2 -106 L 18 -64 L 40 -92 L 48 -48 A 68 68 0 0 0 -46 -50 Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
       case "ponytail": { const sw = Math.sin(t * 0.12) * 6 + f * vel * 1.2; return <g transform={`rotate(${sw} ${-f * R * 0.8} ${-R * 0.55})`}>
         <ellipse cx={-f * R * 1.02} cy={-R * 0.12} rx={20 * k} ry={46 * k} fill={INK} transform={`rotate(${f * 18} ${-f * R * 1.02} ${-R * 0.12})`} /></g>; }
       case "flat": return <path d={`M -55 -40 L -56 -90 L 56 -90 L 55 -40 A 68 68 0 0 0 -55 -40 Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
+      case "sweep": return <path transform={`scale(${f} 1)`} d="M -70 -6 C -84 -60 -50 -96 -4 -90 C 10 -104 62 -96 70 -58 C 72 -46 66 -38 60 -34 C 52 -48 40 -56 20 -58 C -10 -58 -44 -52 -52 -30 C -56 -20 -60 -8 -70 -6 Z" fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
       case "bun": return <circle cx={-f * 14} cy={-R - 16} r={26} fill={INK} />;
       default: return null;
     }
@@ -73,6 +76,10 @@ export const Stickman: React.FC<StickmanProps> = ({
         <path d={`M ${-R * 0.98} ${-R * 0.18} A ${R} ${R} 0 0 1 ${R * 0.98} ${-R * 0.18} Z`} fill={acc} stroke={INK} strokeWidth={LINE * 0.8} strokeLinejoin="round" />
         {outlined(`M ${f * R * 0.3} ${-R * 0.2} L ${f * R * 1.5} ${-R * 0.1}`, acc, 16)}
       </g>;
+      case "headphones": { const r = R + 12; return <g>
+        {outlined(`M ${-r} -6 A ${r} ${r} 0 0 1 ${r} -6`, acc, 12)}
+        {[-1, 1].map((s) => <rect key={s} x={s * (R + 6) - 15} y={-26} width={30} height={54} rx={14} fill={acc} stroke={INK} strokeWidth={8} />)}
+      </g>; }
       case "headband": return <g>
         <g transform={`translate(${-f * R * 0.92} ${-R * 0.5})`}>{outlined(trail(40, 55, 0), acc, 12)}{outlined(trail(34, 75, 1.5), acc, 12)}</g>
         {outlined(`M ${-R * 0.93} ${-R * 0.36} Q 0 ${-R * 0.62} ${R * 0.93} ${-R * 0.36}`, acc, 16)}
@@ -94,6 +101,16 @@ export const Stickman: React.FC<StickmanProps> = ({
       {outlined(band, acc, 24)}
     </g>;
   })();
+  // backpack: hangs behind the torso (drawn before every limb), one strap crosses in front; it bounces with speed
+  const packAt = `translate(${J.shoulder[0]} ${J.shoulder[1]}) rotate(${(Math.atan2(J.chest[0] - J.hip[0], J.hip[1] - J.chest[1]) * 180) / Math.PI}) scale(${f} 1)`;
+  const hasPack = design.accessory === "backpack";
+  const pack = hasPack && <g transform={packAt}><g transform={`rotate(${3 * sp + Math.sin(t * 0.32) * 4 * sp})`} stroke={INK} strokeWidth={8} strokeLinejoin="round" strokeLinecap="round">
+    <path d="M -44 8 q 2 -20 20 -16" fill="none" />
+    <rect x={-68} y={6} width={68} height={104} rx={22} fill={acc} />
+    <path d="M -66 44 Q -34 58 -2 44" fill="none" strokeWidth={6} />
+    <rect x={-58} y={66} width={38} height={30} rx={8} fill={acc} strokeWidth={6} />
+  </g></g>;
+  const strap = hasPack && <g transform={packAt}>{outlined("M -2 2 C 30 8 30 66 -2 84", acc, 9)}</g>;
   const tie = design.accessory === "tie" && (() => {
     const down: V = [-neckDir[0], -neckDir[1]];
     const at = (d: number, w: number): string => `${(J.chest[0] + down[0] * d + perp[0] * w).toFixed(1)} ${(J.chest[1] + down[1] * d + perp[1] * w).toFixed(1)}`;
@@ -105,6 +122,7 @@ export const Stickman: React.FC<StickmanProps> = ({
   return (
     <g transform={`translate(${x} ${y}) scale(${scale * design.scale})`}>
       {shadow && <ellipse cx={(J.ankleF[0] + J.ankleB[0]) / 2} cy={4} rx={86 * Math.max(0.5, 1 - lift / 300)} ry={12} fill="#1c1a24" opacity={0.12 * Math.max(0.4, 1 - lift / 300)} />}
+      {pack}
       {/* back limbs */}
       <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />
       <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />
@@ -112,7 +130,7 @@ export const Stickman: React.FC<StickmanProps> = ({
       <path d={P(J.hip, J.chest, J.neck)} {...line} />
       {/* front leg */}
       <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />
-      {tie}{scarf}
+      {tie}{scarf}{strap}
       {/* head (pops on every expression change) */}
       <g transform={`translate(${J.headC[0]} ${J.headC[1]}) rotate(${J.headAngle * 0.6}) scale(${headPop})`}>
         {design.hair === "ponytail" && hair()}
