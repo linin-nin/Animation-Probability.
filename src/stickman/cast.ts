@@ -7,7 +7,7 @@ import { ACCENT, AccentName } from "./theme";
 //   2. accessory       (backpack, headphones, tie, bow, headband; scarf / cap only when asked for)
 //   3. head feature    (hair shape drawn in solid ink)
 //   4. scale           (height, 0.85 … 1.12)
-export type Accessory = "backpack" | "headphones" | "scarf" | "tie" | "bow" | "cap" | "headband" | "none";
+export type Accessory = "backpack" | "headphones" | "scarf" | "tie" | "bow" | "cap" | "headband" | "tee" | "hoodie" | "dress" | "jacket" | "overalls" | "sneakers" | "dye" | "none";
 export type HairShape = "curl" | "spikes" | "ponytail" | "flat" | "sweep" | "bun" | "none";
 export interface Design {
   id: string; name: string;

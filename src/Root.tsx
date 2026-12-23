@@ -2,6 +2,7 @@ import React from "react";
 import { Composition, Still } from "remotion";
 import { CharacterSheet, PoseSheet } from "./sheets/CharacterSheet";
 import { BackgroundSheet, TimeWeatherSheet } from "./sheets/BackgroundSheet";
+import { LookOptions } from "./sheets/LookOptions";
 import { Episode, storyFrames } from "./episode/Episode";
 import { LAYOUTS } from "./stickman/theme";
 import type { Story } from "./episode/types";
@@ -16,6 +17,7 @@ const STORIES: Record<string, Story> = { Demo: demo as unknown as Story, Tour: t
 export const Root: React.FC = () => (
   <>
     <Still id="CharacterSheet" component={CharacterSheet} width={1920} height={1080} />
+    <Still id="LookOptions" component={LookOptions} width={1920} height={1400} />
     <Still id="PoseSheet" component={PoseSheet} width={1920} height={1080} />
     <Still id="BackgroundSheet" component={BackgroundSheet} defaultProps={{ format: "landscape" as const }} width={2400} height={1640} />
     <Still id="BackgroundSheetShort" component={BackgroundSheet} defaultProps={{ format: "portrait" as const }} width={2400} height={2040} />

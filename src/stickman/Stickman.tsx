@@ -55,17 +55,20 @@ export const Stickman: React.FC<StickmanProps> = ({
     return `M 0 0 Q ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
   };
 
-  const hair = () => {
+  const dye = design.accessory === "dye";           // coloured hair instead of an accessory
+  const hairInk = { fill: dye ? acc : INK, stroke: INK, strokeWidth: dye ? 9 : 4, strokeLinejoin: "round" as const };
+  const hair = (shape = design.hair) => {
     const k = R / 68;
-    switch (design.hair) {
-      case "curl": return <path d={`M ${-f * 4} ${-R + 2} q ${-f * 4} -30 ${f * 16} -34 q 22 -2 18 18 q -4 14 -16 8`} {...line} strokeWidth={LINE * 0.85} />;
-      case "spikes": return <path d={design.accessory === "headphones" // taller, so the tufts clear the headphone band
+    switch (shape) {
+      case "curl": return dye ? outlined(`M ${-f * 4} ${-R - 6} q ${-f * 4} -34 ${f * 20} -40 q ${f * 28} -2 ${f * 22} 22 q ${-f * 4} 12 ${-f * 14} 8`, acc, 16)
+        : <path d={`M ${-f * 4} ${-R + 2} q ${-f * 4} -30 ${f * 16} -34 q 22 -2 18 18 q -4 14 -16 8`} {...line} strokeWidth={LINE * 0.85} />;
+      case "spikes": return dye ? <path transform={`scale(${f} 1)`} d="M -68 -2 L -92 -26 L -72 -34 L -88 -66 L -56 -64 L -58 -100 L -24 -82 L -10 -110 L 14 -84 L 40 -100 L 46 -70 L 72 -66 L 62 -34 L 44 -46 L 30 -42 L 14 -54 L -4 -46 L -18 -56 L -34 -40 L -48 -44 L -54 -20 Z" {...hairInk} /> : <path d={design.accessory === "headphones" // taller, so the tufts clear the headphone band
         ? `M -46 -50 L -52 -112 L -24 -88 L -8 -132 L 12 -92 L 40 -120 L 48 -48 A 68 68 0 0 0 -46 -50 Z`
-        : `M -46 -50 L -36 -96 L -14 -64 L 2 -106 L 18 -64 L 40 -92 L 48 -48 A 68 68 0 0 0 -46 -50 Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
+        : `M -46 -50 L -36 -96 L -14 -64 L 2 -106 L 18 -64 L 40 -92 L 48 -48 A 68 68 0 0 0 -46 -50 Z`} {...hairInk} />;
       case "ponytail": { const sw = Math.sin(t * 0.12) * 6 + f * vel * 1.2; return <g transform={`rotate(${sw} ${-f * R * 0.8} ${-R * 0.55})`}>
-        <ellipse cx={-f * R * 1.02} cy={-R * 0.12} rx={20 * k} ry={46 * k} fill={INK} transform={`rotate(${f * 18} ${-f * R * 1.02} ${-R * 0.12})`} /></g>; }
+        <ellipse cx={-f * R * 1.02} cy={-R * 0.12} rx={20 * k} ry={46 * k} {...(dye ? hairInk : { fill: INK })} transform={`rotate(${f * 18} ${-f * R * 1.02} ${-R * 0.12})`} /></g>; }
       case "flat": return <path d={`M -55 -40 L -56 -90 L 56 -90 L 55 -40 A 68 68 0 0 0 -55 -40 Z`} fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
-      case "sweep": return <path transform={`scale(${f} 1)`} d="M -70 -6 C -84 -60 -50 -96 -4 -90 C 10 -104 62 -96 70 -58 C 72 -46 66 -38 60 -34 C 52 -48 40 -56 20 -58 C -10 -58 -44 -52 -52 -30 C -56 -20 -60 -8 -70 -6 Z" fill={INK} stroke={INK} strokeWidth={4} strokeLinejoin="round" />;
+      case "sweep": return <path transform={`scale(${f} 1)`} d="M -70 -6 C -84 -60 -50 -96 -4 -90 C 10 -104 62 -96 70 -58 C 72 -46 66 -38 60 -34 C 52 -48 40 -56 20 -58 C -10 -58 -44 -52 -52 -30 C -56 -20 -60 -8 -70 -6 Z" {...hairInk} />;
       case "bun": return <circle cx={-f * 14} cy={-R - 16} r={26} fill={INK} />;
       default: return null;
     }
@@ -118,29 +121,52 @@ export const Stickman: React.FC<StickmanProps> = ({
     return <path d={`M ${at(6, -10)} L ${at(6, 10)} L ${at(22, 8)} L ${at(78, 14 + sway)} L ${at(92, sway)} L ${at(78, -14 + sway)} L ${at(22, -8)} Z`} fill={acc} stroke={INK} strokeWidth={7} strokeLinejoin="round" />;
   })();
 
+  // ── garments: drawn in torso space (origin = shoulder, y runs down to the hip), sleeves follow the arms
+  const g = design.accessory;
+  const top = g === "tee" || g === "hoodie" || g === "dress" || g === "jacket";
+  const mix = (a: V, b: V, k: number): V => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  const sleeve = (el: V, ha: V, key: string) => top && outlined(g === "tee" || g === "dress" ? P(J.shoulder, mix(J.shoulder, el, 0.62)) : P(J.shoulder, el, mix(el, ha, 0.72)), acc, 24, key);
+  const gs = { stroke: INK, strokeWidth: 8, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
+  const garment = (top || g === "overalls") && <g transform={packAt} {...gs}>
+    {g === "hoodie" && <path d="M -4 -14 C -50 -26 -58 18 -30 30 L 6 14 Z" fill={acc} />}
+    {g === "dress" ? <path d="M -22 -6 Q 0 -14 22 -6 L 26 88 L 64 214 Q 0 232 -64 214 L -26 88 Z" fill={acc} />
+      : g === "overalls" ? <g><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={INK} strokeWidth={17} /><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={acc} strokeWidth={8} />
+        <path d="M -26 56 L 26 56 L 32 172 Q 0 182 -32 172 Z" fill={acc} /><rect x={-13} y={74} width={26} height={24} rx={5} fill="none" strokeWidth={6} /></g>
+      : <path d="M -26 -6 Q 0 -14 26 -6 L 32 138 Q 0 148 -32 138 Z" fill={acc} />}
+    {g === "hoodie" && <g fill="none" strokeWidth={6}><path d="M -18 122 L -10 90 L 18 90 L 26 122" /></g>}
+    {g === "jacket" && <g strokeWidth={6}><path d="M -10 -9 L 8 58 L 22 -7 Z" fill={HEAD_FILL} /><path d="M 8 58 L 8 140" fill="none" /><circle cx={18} cy={82} r={2} fill={INK} /><circle cx={18} cy={106} r={2} fill={INK} /></g>}
+    {g === "dress" && <path d="M -26 88 Q 0 98 26 88" fill="none" strokeWidth={6} />}
+  </g>;
+  const shorts = (kn: V, key: string) => g === "overalls" && outlined(P(mix(J.hip, kn, 0.05), mix(J.hip, kn, 0.75)), acc, 26, key);
+  const shoe = (a: V, key: string) => g === "sneakers" && <g key={key} transform={`translate(${a[0]} ${a[1]}) scale(${f} 1)`} {...gs}>
+    <path d="M -17 -34 L 13 -34 L 18 -18 Q 48 -16 48 2 L -19 2 Z" fill={acc} /><path d="M -19 3 L 48 3" stroke={INK} strokeWidth={18} /><path d="M -18 3 L 47 3" stroke={HEAD_FILL} strokeWidth={7} />
+  </g>;
+
   const hand = J[holdHand === "F" ? "handF" : "handB"];
   return (
     <g transform={`translate(${x} ${y}) scale(${scale * design.scale})`}>
       {shadow && <ellipse cx={(J.ankleF[0] + J.ankleB[0]) / 2} cy={4} rx={86 * Math.max(0.5, 1 - lift / 300)} ry={12} fill="#1c1a24" opacity={0.12 * Math.max(0.4, 1 - lift / 300)} />}
       {pack}
       {/* back limbs */}
-      <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />
-      <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />
+      <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />{shorts(J.kneeB, "sb")}{shoe(J.ankleB, "b")}
+      <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />{sleeve(J.elbowB, J.handB, "b")}
       {/* torso */}
       <path d={P(J.hip, J.chest, J.neck)} {...line} />
       {/* front leg */}
-      <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />
+      <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />{shorts(J.kneeF, "sf")}{shoe(J.ankleF, "f")}
+      {garment}
       {tie}{scarf}{strap}
       {/* head (pops on every expression change) */}
       <g transform={`translate(${J.headC[0]} ${J.headC[1]}) rotate(${J.headAngle * 0.6}) scale(${headPop})`}>
         {design.hair === "ponytail" && hair()}
         <circle r={R} fill={HEAD_FILL} stroke={INK} strokeWidth={LINE} />
-        {design.hair !== "ponytail" && hair()}
+        {design.hair !== "ponytail" ? hair() : dye && hair("sweep")}
         <Face expr={expr} facing={f} turn={turn} R={R} talk={talk} blink={blink} look={look} frame={frame} glasses={design.glasses} />
         {accessoryOnHead()}
       </g>
       {/* front arm on top of everything so hands can touch the face */}
-      <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} />
+      <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} />{sleeve(J.elbowF, J.handF, "f")}
+      {top && g !== "jacket" && <g transform={packAt}><ellipse cx={0} cy={15} rx={22} ry={18} fill={acc} /></g>}
       <circle cx={J.handF[0]} cy={J.handF[1]} r={LINE * 0.7} fill={INK} />
       <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7} fill={INK} />
       {hold && <g transform={`translate(${hand[0]} ${hand[1]})`}><PropShape name={hold} label={holdLabel} frame={frame} accent={acc} /></g>}
