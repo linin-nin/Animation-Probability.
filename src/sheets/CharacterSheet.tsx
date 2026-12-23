@@ -50,7 +50,7 @@ export const CharacterSheet: React.FC = () => {
           </g>;
         })}
         <Title x={60} y={930} size={22}>Same proportions for all · paper-white heads · ink limbs · hair is solid ink</Title>
-        <Title x={60} y={966} size={22}>Accent colour on ONE accessory only · head ≈ 1/4 of height</Title>
+        <Title x={60} y={966} size={22}>Accent colour on ONE outfit only · head ≈ 1/4 of height</Title>
         <Title x={60} y={1002} size={22}>Line weight never changes · every pose must read as a silhouette</Title>
         <Title x={1110} y={860} size={22}>Change only eyes, brows and mouth. Pop the head on every change.</Title>
       </svg>
@@ -58,8 +58,8 @@ export const CharacterSheet: React.FC = () => {
   );
 };
 
-/** Pose library sheet: every named pose, drawn with Pip. Render with `npm run poses`. */
-export const PoseSheet: React.FC = () => {
+/** Pose library sheet: every named pose, drawn with one actor. `npm run poses` (other actors: add `-- --props='{"actor":"dot"}'`). */
+export const PoseSheet: React.FC<{ actor?: string }> = ({ actor = "pip" }) => {
   const frame = useCurrentFrame();
   const names = Object.keys(POSES);
   const cols = 13, cw = 142, rh = 242;
@@ -72,7 +72,7 @@ export const PoseSheet: React.FC = () => {
           const x = 100 + col * cw, y = 300 + row * rh;
           return <g key={n}>
             <line x1={x - 62} x2={x + 62} y1={y} y2={y} stroke={SET.groundLine} strokeWidth={3} />
-            <Stickman design={CAST.pip} pose={poseAt(n, frame + 12)} facing={1} x={x} y={y} scale={0.36} expr="neutral" frame={frame} />
+            <Stickman design={CAST[actor] ?? CAST.pip} pose={poseAt(n, frame + 12)} facing={1} x={x} y={y} scale={0.36} expr="neutral" frame={frame} />
             <text x={x} y={y + 28} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={19} fill={INK}>{n}</text>
           </g>;
         })}

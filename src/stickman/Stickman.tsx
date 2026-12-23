@@ -127,16 +127,33 @@ export const Stickman: React.FC<StickmanProps> = ({
   const mix = (a: V, b: V, k: number): V => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
   const sleeve = (el: V, ha: V, key: string) => top && outlined(g === "tee" || g === "dress" ? P(J.shoulder, mix(J.shoulder, el, 0.62)) : P(J.shoulder, el, mix(el, ha, 0.72)), acc, 24, key);
   const gs = { stroke: INK, strokeWidth: 8, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
-  const garment = (top || g === "overalls") && <g transform={packAt} {...gs}>
+  const garment = ((top && g !== "dress") || g === "overalls") && <g transform={packAt} {...gs}>
     {g === "hoodie" && <path d="M -4 -14 C -50 -26 -58 18 -30 30 L 6 14 Z" fill={acc} />}
-    {g === "dress" ? <path d="M -22 -6 Q 0 -14 22 -6 L 26 88 L 64 214 Q 0 232 -64 214 L -26 88 Z" fill={acc} />
-      : g === "overalls" ? <g><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={INK} strokeWidth={17} /><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={acc} strokeWidth={8} />
+    {g === "overalls" ? <g><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={INK} strokeWidth={17} /><path d="M -16 -8 L -18 60 M 16 -8 L 18 60" stroke={acc} strokeWidth={8} />
         <path d="M -26 56 L 26 56 L 32 172 Q 0 182 -32 172 Z" fill={acc} /><rect x={-13} y={74} width={26} height={24} rx={5} fill="none" strokeWidth={6} /></g>
       : <path d="M -26 -6 Q 0 -14 26 -6 L 32 138 Q 0 148 -32 138 Z" fill={acc} />}
     {g === "hoodie" && <g fill="none" strokeWidth={6}><path d="M -18 122 L -10 90 L 18 90 L 26 122" /></g>}
     {g === "jacket" && <g strokeWidth={6}><path d="M -10 -9 L 8 58 L 22 -7 Z" fill={HEAD_FILL} /><path d="M 8 58 L 8 140" fill="none" /><circle cx={18} cy={82} r={2} fill={INK} /><circle cx={18} cy={106} r={2} fill={INK} /></g>}
-    {g === "dress" && <path d="M -26 88 Q 0 98 26 88" fill="none" strokeWidth={6} />}
   </g>;
+  // dress: the bodice follows the torso, the skirt swings to the average thigh direction (so it works sitting / crouching / jumping)
+  const dress = g === "dress" && (() => {
+    const unit = (a: V, b: V): V => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+    const fwd = (d: V): V => [f * d[1], -f * d[0]];   // "front" side of a downward direction
+    const off = (o: V, d: V, along: number, side: number): V => { const s = fwd(d); return [o[0] + d[0] * along + s[0] * side, o[1] + d[1] * along + s[1] * side]; };
+    const u = unit(J.shoulder, J.hip), knees = mix(J.kneeF, J.kneeB, 0.5), d = unit(J.hip, knees);
+    const straight = Math.max(0, u[0] * d[0] + u[1] * d[1]);
+    const legs = Math.hypot(J.kneeF[0] - J.kneeB[0], J.kneeF[1] - J.kneeB[1]) * 0.3 + 18;
+    const flare = Math.max(26 + 38 * straight * straight, legs);
+    const q = (v: V) => `${v[0].toFixed(1)} ${v[1].toFixed(1)}`;
+    const hipB = off(J.hip, unit([0, 0], [u[0] + d[0], u[1] + d[1]]), 0, -36);
+    const hipF = off(J.hip, unit([0, 0], [u[0] + d[0], u[1] + d[1]]), 0, 36);
+    const w1 = off(J.shoulder, u, 88, -26), w2 = off(J.shoulder, u, 88, 26);
+    return <g {...gs}>
+      <path d={`M ${q(off(J.shoulder, u, -6, -22))} Q ${q(off(J.shoulder, u, -14, 0))} ${q(off(J.shoulder, u, -6, 22))} L ${q(w2)} Q ${q(hipF)} ${q(off(J.hip, d, 56, flare))} Q ${q(off(J.hip, d, 74, 0))} ${q(off(J.hip, d, 56, -flare))} Q ${q(hipB)} ${q(w1)} Z`} fill={acc} />
+      <path d={`M ${q(w1)} Q ${q(off(J.shoulder, u, 98, 0))} ${q(w2)}`} fill="none" strokeWidth={6} />
+    </g>;
+  })();
+  const dressed = top || g === "overalls";
   const shorts = (kn: V, key: string) => g === "overalls" && outlined(P(mix(J.hip, kn, 0.05), mix(J.hip, kn, 0.75)), acc, 26, key);
   const shoe = (a: V, key: string) => g === "sneakers" && <g key={key} transform={`translate(${a[0]} ${a[1]}) scale(${f} 1)`} {...gs}>
     <path d="M -17 -34 L 13 -34 L 18 -18 Q 48 -16 48 2 L -19 2 Z" fill={acc} /><path d="M -19 3 L 48 3" stroke={INK} strokeWidth={18} /><path d="M -18 3 L 47 3" stroke={HEAD_FILL} strokeWidth={7} />
@@ -150,11 +167,12 @@ export const Stickman: React.FC<StickmanProps> = ({
       {/* back limbs */}
       <path d={P(J.hip, J.kneeB, J.ankleB, J.toeB)} {...line} />{shorts(J.kneeB, "sb")}{shoe(J.ankleB, "b")}
       <path d={P(J.shoulder, J.elbowB, J.handB)} {...line} />{sleeve(J.elbowB, J.handB, "b")}
+      {dressed && <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7} fill={INK} />}
       {/* torso */}
       <path d={P(J.hip, J.chest, J.neck)} {...line} />
       {/* front leg */}
       <path d={P(J.hip, J.kneeF, J.ankleF, J.toeF)} {...line} />{shorts(J.kneeF, "sf")}{shoe(J.ankleF, "f")}
-      {garment}
+      {garment}{dress}
       {tie}{scarf}{strap}
       {/* head (pops on every expression change) */}
       <g transform={`translate(${J.headC[0]} ${J.headC[1]}) rotate(${J.headAngle * 0.6}) scale(${headPop})`}>
@@ -168,7 +186,7 @@ export const Stickman: React.FC<StickmanProps> = ({
       <path d={P(J.shoulder, J.elbowF, J.handF)} {...line} />{sleeve(J.elbowF, J.handF, "f")}
       {top && g !== "jacket" && <g transform={packAt}><ellipse cx={0} cy={15} rx={22} ry={18} fill={acc} /></g>}
       <circle cx={J.handF[0]} cy={J.handF[1]} r={LINE * 0.7} fill={INK} />
-      <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7} fill={INK} />
+      {!dressed && <circle cx={J.handB[0]} cy={J.handB[1]} r={LINE * 0.7} fill={INK} />}
       {hold && <g transform={`translate(${hand[0]} ${hand[1]})`}><PropShape name={hold} label={holdLabel} frame={frame} accent={acc} /></g>}
       {emote && <Emote name={emote} age={emoteAge} x={J.headC[0]} y={J.headC[1]} R={R} side={(-f) as 1 | -1} />}
     </g>

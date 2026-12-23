@@ -52,16 +52,16 @@ this guide and the code disagree, fix one of them.
 A character is defined by four things only (`src/stickman/cast.ts`):
 
 1. **Accent colour**, used on **one** accessory and to highlight the word they are speaking in captions. Nothing else on the character is coloured.
-2. **Accessory**: `backpack` · `headphones` · `tie` · `bow` · `headband` · `none` (`scarf` and `cap` still exist but are never picked automatically)
+2. **Outfit / accessory**: `hoodie` · `dress` · `jacket` · `overalls` · `tee` · `sneakers` · `dye` (coloured hair) · `backpack` · `headphones` · `tie` · `bow` · `headband` · `none` (`scarf` and `cap` still exist but are never picked automatically)
 3. **Head feature** (ink): `curl` · `spikes` · `ponytail` · `sweep` · `flat` · `bun` · `none`
 4. **Scale**: 0.85 – 1.12
 
 | | Accent | Accessory | Head | Scale | Personality |
 |---|---|---|---|---|---|
-| **Pip** (hero) | orange `#ff6a3d` | backpack (bounces) | curl | 1.00 | curious, optimistic, overconfident |
-| **Dot** (friend) | teal `#17b3a3` | bow | ponytail | 0.95 | dry, clever, knows the odds |
-| **Rex** (boss/rival) | violet `#7b5cff` | tie + glasses | swept side part | 1.08 | serious, easily flustered |
-| **Bo** (kid) | yellow `#ffc23c` | headphones | spikes | 0.88 | loud, fast, chaotic |
+| **Pip** (hero) | orange `#ff6a3d` | hoodie | curl | 1.00 | curious, optimistic, overconfident |
+| **Dot** (friend) | teal `#17b3a3` | dress | ponytail | 0.95 | dry, clever, knows the odds |
+| **Rex** (boss/rival) | violet `#7b5cff` | jacket + glasses | swept side part | 1.08 | serious, easily flustered |
+| **Bo** (kid) | yellow `#ffc23c` | overalls | spikes | 0.88 | loud, fast, chaotic |
 | **extra** (crowd) | grey | none | none | 0.97 | background only |
 
 Rules for new characters: no two main characters share an accent or a head feature; the
@@ -112,7 +112,7 @@ Pose rules:
 * **Emotes** (`Emote.tsx`): `! ? !? sweat anger hearts sparkle zzz idea shock dots music steam`. They pop in on the side away from the face.
 * **Camera:** `static`, `push`, `pull`, `follow[:id]`, plus `punch_at` (quick +22 % zoom) and `shake_at`.
 * **FX:** `toss` (prop arcs from one anchor to another), `bonk`, `puff`, `speedlines`, `confetti`, `flash`.
-* **Secondary motion:** headband tails trail behind and flutter faster with speed; backpacks bounce; ponytails swing; ties sway.
+* **Secondary motion:** headband tails trail behind and flutter faster with speed; backpacks bounce; skirts swing with the legs; ponytails swing; ties sway.
 * **Talking:** the mouth flaps with syllable-like rhythm while the speaker's caption line is active.
 
 ## 4. Character consistency checklist
@@ -178,4 +178,4 @@ When someone can watch the reference, check these and adjust the listed constant
 | Background busyness | `Sets.tsx` |
 
 **Do not copy** the reference's characters, names, colour scheme, sets, logos, music or recurring jokes.
-INKLINE keeps its own: paper-white heads, single-accent accessories, the backpack hero, the odds card and the paper stage.
+INKLINE keeps its own: paper-white heads, single-accent accessories, the hoodie hero, the odds card and the paper stage.

@@ -47,7 +47,7 @@ without a Chrome download, add `--browser-executable=/path/to/chromium` to any o
 ```jsonc
 {
   "meta": { "title": "…", "fps": 30, "format": "both", "captions": true },
-  "characters": [ { "id": "pip", "design": "pip" }, { "id": "kim", "look": "pink headphones, spiky hair, tall" } ],
+  "characters": [ { "id": "pip", "design": "pip" }, { "id": "kim", "look": "pink hoodie, spiky hair, tall" } ],
   "scenes": [{
     "id": 1, "place": "office at night",   // free text → one of 45 backgrounds + time/weather (docs/BACKGROUNDS.md)
     "camera": "push",                        // static | push | pull | follow | follow:<id>
@@ -77,7 +77,7 @@ without a Chrome download, add `--browser-executable=/path/to/chromium` to any o
 
 Use a recurring cast member with `"design": "pip" | "dot" | "rex" | "bo" | "extra"`, or describe a new
 character in `look` with keywords: an accent colour (orange, teal, violet, yellow, pink, green), an accessory
-(backpack, headphones, tie, bow, headband, scarf, cap), a head feature (curl, spiky, ponytail, sweep, flat, bun, bald), and a size
+or outfit (hoodie, dress, jacket, overalls, t-shirt, sneakers, coloured hair, backpack, headphones, tie, bow, headband, scarf, cap), a head feature (curl, spiky, ponytail, sweep, flat, bun, bald), and a size
 (kid/small, tall). You can also set `style: { accent, accessory, hair, scale, glasses }` explicitly.
 Add permanent cast members to `CAST` in `src/stickman/cast.ts`.
 
