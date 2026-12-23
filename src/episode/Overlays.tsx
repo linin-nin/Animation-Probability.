@@ -42,11 +42,14 @@ export const Caption: React.FC<{ L: Layout; text: string; progress: number; acce
 };
 
 /** "Odds card": the channel's signature overlay for a number, a fact or a punchline. */
+const cardSize = (L: Layout, small?: string) => { const fs = L.format === "portrait" ? 124 : 100; return { fs, h: fs * (small ? 1.75 : 1.3) }; };
+/** Lowest y the card reaches (shadow and tilt included). The camera keeps heads below this line. */
+export const cardBottom = (L: Layout, small?: string) => L.cardY + cardSize(L, small).h / 2 + 36;
 export const OddsCard: React.FC<{ L: Layout; big: string; small?: string; age: number; left: number }> = ({ L, big, small, age, left }) => {
   const out = left < 6 ? left / 6 : 1;
   const s = popScale(age) * out;
-  const fsBig = L.format === "portrait" ? 150 : 120, fsSmall = fsBig * 0.32;
-  const w = Math.max(big.length * fsBig * 0.62, (small?.length ?? 0) * fsSmall * 0.55) + 120, h = fsBig * (small ? 1.75 : 1.3);
+  const { fs: fsBig, h } = cardSize(L, small), fsSmall = fsBig * 0.32;
+  const w = Math.max(big.length * fsBig * 0.62, (small?.length ?? 0) * fsSmall * 0.55) + 120;
   return (
     <g transform={`translate(${L.W / 2} ${L.cardY}) scale(${s}) rotate(${-3 + Math.sin(age * 0.05) * 0.8})`}>
       <rect x={-w / 2 + 14} y={-h / 2 + 14} width={w} height={h} rx={34} fill={INK} />

@@ -8,7 +8,7 @@ import { solve, smooth } from "../stickman/rig";
 import { Backdrop, BackdropFront, BackdropSpec } from "../world/backgrounds";
 import { SetProp, FRONT_PROPS } from "../world/SetProps";
 import { evalActor, resolveFacing, timeLines, timeStory, XF } from "./timeline";
-import { Caption, OddsCard } from "./Overlays";
+import { Caption, OddsCard, cardBottom } from "./Overlays";
 import { Bonk, Confetti, Puff, SpeedLines, Toss } from "./Fx";
 
 const forFormat = (sc: Scene, f: Format): Scene => ({ ...sc, ...(f === "portrait" ? sc.portrait : sc.landscape) });
@@ -41,11 +41,20 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
   };
 
   // ── camera: base zoom × move × punches, plus shakes ──
-  const p = lf / Math.max(1, n);
-  let z = sc.zoom ?? 1;
   const cam = sc.camera ?? "static";
-  if (cam === "push") z *= 1 + 0.08 * smooth(p);
-  if (cam === "pull") z *= 1.08 - 0.08 * smooth(p);
+  const zoomAt = (fr: number) => {
+    const p = fr / Math.max(1, n);
+    let k = sc.zoom ?? 1;
+    if (cam === "push") k *= 1 + 0.08 * smooth(p);
+    if (cam === "pull") k *= 1.08 - 0.08 * smooth(p);
+    for (const t of sc.punch_at ?? []) {
+      const d = fr - Math.round(t * fps);
+      const env = d < 0 ? 0 : d < 3 ? d / 3 : d < 16 ? 1 : d < 28 ? 1 - smooth((d - 16) / 12) : 0;
+      k *= 1 + 0.22 * env;
+    }
+    return k;
+  };
+  let z = zoomAt(lf);
   let fx = L.W / 2;
   if (cam.startsWith("follow")) {
     const who = cam.split(":")[1];
@@ -54,17 +63,29 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
     fx = Math.min(L.W * 0.85, Math.max(L.W * 0.15, fx));
   }
   const fy = L.ground - 330 * L.scale;
-  for (const t of sc.punch_at ?? []) {
-    const d = lf - Math.round(t * fps);
-    const env = d < 0 ? 0 : d < 3 ? d / 3 : d < 16 ? 1 : d < 28 ? 1 - smooth((d - 16) / 12) : 0;
-    z *= 1 + 0.22 * env;
-  }
   let shx = 0, shy = 0;
   for (const t of sc.shake_at ?? []) {
     const d = lf - Math.round(t * fps);
     if (d >= 0 && d < 14) { const a = 16 * (1 - d / 14); shx += Math.sin(d * 2.7) * a; shy += Math.cos(d * 3.3) * a; }
   }
-  const camT = `translate(${L.W / 2 + shx} ${fy + shy}) scale(${z}) translate(${-fx} ${-fy})`;
+  // card on screen: tilt the camera down just enough that no head (hair and emote included) goes under it,
+  // but never so far that feet leave the frame or the top edge of the backdrop shows
+  let dip = 0;
+  if (sc.card) {
+    const a = Math.round(sc.card.t * fps), b = a + Math.round((sc.card.dur ?? 2) * fps);
+    if (lf >= a - 6 && lf < b + 8) {
+      const on = smooth((lf - a + 6) / 6) * smooth((b + 8 - lf) / 8), floor = cardBottom(L, sc.card.small);
+      const tops: [number, number][] = []; // [zoom, highest point of the cast] while the card is up
+      for (let fr = a; fr < b; fr += 3) tops.push([zoomAt(fr), Math.min(L.ground, ...castAt(fr).map((c) =>
+        L.ground + (solve(c.pose, c.facing).headC[1] - (c.emote ? 135 : 112)) * cs(c.id)))]);
+      // cap the zoom so head AND feet fit between the card and the bottom edge
+      const zMax = Math.max(1, Math.min(...tops.map(([, top]) => (L.H - 24 - floor) / Math.max(1, L.ground - top))));
+      const need = Math.max(0, ...tops.map(([k, top]) => floor - (fy + (top - fy) * Math.min(k, zMax))));
+      z += (Math.min(z, zMax) - z) * on;
+      dip = Math.min(need * on, fy * (z - 1));
+    }
+  }
+  const camT = `translate(${L.W / 2 + shx} ${fy + shy + Math.max(0, dip)}) scale(${z}) translate(${-fx} ${-fy})`;
 
   // ── fx ──
   const fxActive = (f: Fx) => { const a = Math.round(f.t * fps), d = Math.round((f.dur ?? 1) * fps); return lf >= a && lf < a + d ? { age: lf - a, a, d } : null; };

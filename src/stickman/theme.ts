@@ -58,10 +58,10 @@ export interface Layout {
 export const LAYOUTS: Record<Format, Layout> = {
   // YouTube Shorts: top ~10 % and bottom ~22 % are covered by UI, right edge by buttons.
   portrait: { format: "portrait", W: 1080, H: 1920, ground: 1290, scale: 1.22, stageHalf: 340,
-    safe: { top: 200, bottom: 380, side: 70 }, captionY: 1440, captionSize: 62, cardY: 360 },
+    safe: { top: 200, bottom: 380, side: 70 }, captionY: 1440, captionSize: 62, cardY: 322 },
   // Regular YouTube: generous width, figure ~55 % of frame height.
   landscape: { format: "landscape", W: 1920, H: 1080, ground: 900, scale: 0.98, stageHalf: 640,
-    safe: { top: 60, bottom: 60, side: 120 }, captionY: 985, captionSize: 50, cardY: 210 },
+    safe: { top: 60, bottom: 60, side: 120 }, captionY: 985, captionSize: 50, cardY: 156 },
 };
 export const stageX = (L: Layout, x: number) => L.W / 2 + x * L.stageHalf;
 
