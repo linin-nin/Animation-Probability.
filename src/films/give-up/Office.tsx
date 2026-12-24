@@ -51,7 +51,3 @@ export const Office: React.FC<OfficeProps> = ({ f, minutes, on = 1, trays = 3, d
   </g>
 );
 
-/** His screen: a spreadsheet that never ends (px space inside a 1600 × 850 box). */
-export const Sheet: React.FC<{ f: number }> = ({ f }) => { const n = Math.floor(f * 1.2); return <g><rect width={1600} height={850} fill="#fff" /><rect width={1600} height={92} fill="#6f8076" /><text x={40} y={62} fontFamily={HAND} fontSize={50} fill="#fff">report_final_v{17 + Math.floor(f / 30)}</text>
-  {Array.from({ length: 10 }, (_, r) => <g key={r}><path d={`M 0 ${168 + r * 76} H 1600`} stroke="#d4d9d6" strokeWidth={4} />{Array.from({ length: 7 }, (_, c) => { const i = r * 7 + c, k = i <= n % 90 || n >= 90; return <text key={c} x={(c + 1) * 222} y={150 + r * 76} textAnchor="end" fontFamily={HAND} fontSize={40} fill="#59617a" opacity={k ? 1 : 0}>{(100 + rnd(i) * 899).toFixed(0)}</text>; })}</g>)}
-  {Array.from({ length: 6 }, (_, c) => <path key={c} d={`M ${(c + 1) * 236} 92 V 850`} stroke="#d4d9d6" strokeWidth={4} />)}<rect x={(n % 7) * 236} y={96 + (Math.floor(n / 7) % 10) * 76} width={236} height={72} fill="none" stroke="#5c9a86" strokeWidth={8} /></g>; };

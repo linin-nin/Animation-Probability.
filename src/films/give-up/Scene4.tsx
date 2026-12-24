@@ -8,18 +8,17 @@ import { Alex, handAt, officeWear, risePose, sitPose, SLEEPWEAR } from "./alex";
 import { Bedroom, BlanketFront, Camera, RoomProps } from "./Bedroom";
 import { Alarm, Bus, BusStop, Mirror, YearCalendar } from "./Commute";
 import { Drawer } from "./Drawer";
-import { Office, OfficeProps, Sheet } from "./Office";
+import { Office, OfficeProps } from "./Office";
 import { Play, Shot } from "./play";
-import { Laptop } from "./Screens";
 import { clamp, ease, keys, lerp, lin, mixHex, rnd } from "./util";
 
-// SCENE 4: THE COMFORTABLE LIFE. 90 s at 30 fps, 120 bpm: 15 frames = one beat, and every cut is on a beat.
+// SCENE 4: THE COMFORTABLE LIFE. 60 s at 30 fps, 120 bpm: 15 frames = one beat, and every cut is on a beat.
 const Room: React.FC<RoomProps> = (p) => <Bedroom cover={false} papers={0} pages={0} notebook={false} laptop={0} manuscripts={0} box {...p} />;
 const face = (t: number): Expr => (t < 0.2 ? "happy" : t < 0.5 ? "neutral" : "deadpan");
 
 // ── the loop ──
 const Wake: React.FC<{ f: number; t: number; len: number }> = ({ f, t, len }) => {
-  const up = ease(f, len * 0.12, len * lerp(0.4, 0.55, t)), st = t < 0.3 ? ease(f, 38, 50) * (1 - ease(f, 72, 84)) : 0;
+  const up = ease(f, len * 0.12, len * lerp(0.4, 0.55, t)), st = t < 0.3 ? ease(f, len * 0.42, len * 0.56) * (1 - ease(f, len * 0.8, len * 0.93)) : 0;
   const base: Pose = { lean: lerp(-86, lerp(0, 17, t), up), head: lerp(-4, lerp(2, 24, t), up), armF: [lerp(10, 30, up), 20], armB: [lerp(4, 22, up), 24], legF: [88, 0], legB: [86, 0], turn: 0.72 };
   const pose = blend(base, { ...base, lean: -8, head: -12, armF: [150, 16], armB: [166, 12] }, st);
   return <Camera cx={-690} cy={-330} z={1.62}><Room f={f} morning={0.9} minutes={421}><Alex design={SLEEPWEAR} pose={pose} x={-700} y={-150} expr={up < 0.5 ? "sleepy" : st > 0.4 ? "joy" : t < 0.3 ? "happy" : t < 0.7 ? "sleepy" : "deadpan"} frame={f + 14} look={[3, 3]} /><BlanketFront off={up} /></Room></Camera>;
@@ -53,7 +52,6 @@ const Home: React.FC<{ f: number; t: number }> = ({ f, t }) => {
     {f < 56 ? <Alex design={officeWear(t)} pose={w} x={x} y={46} scale={1.05} facing={-1} expr="deadpan" frame={f} look={[2, 5]} vel={-8} /> : <g><Alex design={officeWear(t)} pose={blend({ ...lie, lean: 10 }, lie, fall)} x={-700} y={-150} expr="sleepy" frame={10} /><BlanketFront off={1 - fall} /></g>}
     <Bag x={dropped ? lerp(X0, X1, 34 / 52) - 40 : x - h[0]} y={dropped ? lerp(-150, -22, clamp((f - 34) / 8) ** 2) : h[1]} r={dropped ? -4 : 0} /></Room></Camera>;
 };
-const Screen: React.FC<{ f: number }> = ({ f }) => <Laptop night={0} z={1.05}><Sheet f={f * 2.4} /></Laptop>;
 const Asleep: React.FC<{ f: number }> = ({ f }) => <Camera cx={-690} cy={-330} z={1.62}><Room f={f} lamp={0} moon={0.7} minutes={1380}><Alex design={SLEEPWEAR} pose={{ lean: -86, head: -4, armF: [10, 20], armB: [4, 24], legF: [88, 0], legB: [86, 0], turn: 0.72 }} x={-700} y={-150} expr="sleepy" frame={10} /><BlanketFront off={0} /></Room></Camera>;
 
 // ── time ──
@@ -66,8 +64,8 @@ const Forgotten: React.FC<{ f: number; a: number; b: number; len: number }> = ({
 /** One seat, one frame, four seasons going past the window. */
 const Seasons: React.FC<{ f: number; len: number }> = ({ f, len }) => {
   const k = f / len, s = k * 4, i = Math.floor(s) % 4, SK = ["#dbe9f0", "#f0dcc0", "#c9ccd6", "#d6ead8"], sky = mixHex(SK[i], SK[(i + 1) % 4], ease(s - Math.floor(s), 0.6, 1));
-  const day = 0.5 - 0.5 * Math.cos(k * 7 * 6.283);
-  return <Work f={f * 1.6} t={lerp(0.55, 0.85, k)} z={[1.5, 1.5]} o={{ sky: undefined, dusk: 0.75 * day, minutes: 540 + k * 480 * 7, trays: 4 + 7 * k, ...(day < 0.2 ? { sky } : {}) }} />;
+  const day = 0.5 - 0.5 * Math.cos(k * 4 * 6.283);
+  return <Work f={f * 1.6} t={lerp(0.55, 0.85, k)} z={[1.5, 1.5]} o={{ sky: undefined, dusk: 0.75 * day, minutes: 540 + k * 480 * 4, trays: 4 + 7 * k, ...(day < 0.2 ? { sky } : {}) }} />;
 };
 const Years: React.FC<{ f: number; from: number; to: number; len: number; t: number }> = ({ f, from, to, len, t }) => <g transform={`translate(960 540) scale(${lerp(0.96, 1.05, f / len)}) translate(-960 -560)`}><YearCalendar m={keys(f, [[8, from], [len - 26, to]])} t={t} /></g>;
 
@@ -89,30 +87,26 @@ const WalkAway: React.FC<{ f: number }> = ({ f }) => {
   return <Camera cx={keys(f, [[0, 260], [40, 420], [180, 1390]])} cy={-420} z={keys(f, [[0, 1.12], [180, 0.86]])}><Office f={f} minutes={1021} trays={11} on={0} dusk={lerp(0.3, 0.8, f / 180)} chairX={-72} lights={(lx) => 1 - ease(x - lx, 260, 420)}><Alex design={officeWear(1)} pose={p} x={x} y={60} scale={1.05} expr="deadpan" frame={f} look={[2, 5]} vel={6} /><Bag x={h[0]} y={h[1]} r={5 * Math.sin(f * 0.2)} /></Office></Camera>;
 };
 
-export const SCENE4_FRAMES = 2700;
+export const SCENE4_FRAMES = 1800;
 type Row = [number, React.FC<{ f: number }>, number?];
 const ROWS: Row[] = [
-  // Monday: new, a little proud
-  [0, ({ f }) => <Alarm f={f} day="MON" ring={24} hit={52} t={0} />], [60, ({ f }) => <Wake f={f} t={0} len={90} />], [150, ({ f }) => <Mirror f={f} t={0} expr="happy" />], [225, ({ f }) => <Dress f={f} t={0} beat={30} />],
-  [300, ({ f }) => <Leave f={f} t={0} />], [360, BusStop], [420, ({ f }) => <Bus f={f} t={0} expr="happy" />], [510, ({ f }) => <Work f={f} t={0} start />], [600, ({ f }) => <Work f={f} t={0.1} z={[1.9, 2.0]} />],
-  // Tuesday: tired
-  [690, ({ f }) => <Alarm f={f} day="TUE" hit={36} t={0.35} />], [735, ({ f }) => <Wake f={f} t={0.45} len={60} />], [795, ({ f }) => <Dress f={f} t={0.35} beat={15} />], [840, ({ f }) => <Bus f={f + 40} t={0.4} expr="neutral" />], [900, ({ f }) => <Work f={f} t={0.4} />],
-  [960, ({ f }) => <Work f={f} t={0.4} lunch />], [1035, ({ f }) => <Work f={f + 30} t={0.5} />], [1080, ({ f }) => <Home f={f} t={0.45} />],
-  // Wednesday: the same, faster
-  [1170, ({ f }) => <Alarm f={f} day="WED" hit={22} t={0.6} />], [1200, ({ f }) => <Wake f={f} t={0.7} len={34} />], [1230, ({ f }) => <Mirror f={f} t={0.6} expr="sleepy" />], [1260, ({ f }) => <Bus f={f + 90} t={0.65} expr="deadpan" rain />], [1290, ({ f }) => <Work f={f} t={0.6} />],
-  [1320, Screen], [1350, ({ f }) => <Bus f={f + 150} t={0.7} expr="deadpan" night={1} />], [1380, Asleep],
-  [1410, ({ f }) => <Alarm f={f} day="THU" hit={10} t={0.7} />], [1425, ({ f }) => <Work f={f} t={0.65} />], [1440, ({ f }) => <Alarm f={f} day="FRI" hit={10} t={0.7} />], [1455, ({ f }) => <Work f={f + 20} t={0.7} />],
+  // Monday, the only morning we see in full: new, a little proud
+  [0, ({ f }) => <Alarm f={f} day="MON" ring={12} hit={36} t={0} />], [45, ({ f }) => <Wake f={f} t={0} len={60} />], [105, ({ f }) => <Mirror f={f} t={0} expr="happy" />], [150, ({ f }) => <Dress f={f} t={0} beat={15} />],
+  [210, ({ f }) => <Leave f={f} t={0} />], [255, BusStop], [315, ({ f }) => <Bus f={f} t={0} expr="happy" />], [375, ({ f }) => <Work f={f} t={0} start />], [465, ({ f }) => <Work f={f} t={0.1} z={[1.9, 2.0]} />],
+  // Tuesday: tired. No second morning, just the bus, lunch and the way home
+  [525, ({ f }) => <Bus f={f + 40} t={0.4} expr="neutral" />], [570, ({ f }) => <Work f={f} t={0.4} lunch />], [630, ({ f }) => <Home f={f} t={0.45} />],
+  // Wednesday: a whole day in four beats
+  [720, ({ f }) => <Alarm f={f} day="WED" hit={10} t={0.6} />], [735, ({ f }) => <Work f={f} t={0.65} />], [750, ({ f }) => <Bus f={f + 150} t={0.7} expr="deadpan" night={1} />], [765, Asleep],
   // years
-  [1470, ({ f }) => <Years f={f} from={5} to={13} len={180} t={0.3} />], [1650, ({ f }) => <Forgotten f={f} a={0} b={0.55} len={105} />, 10], [1755, ({ f }) => <Seasons f={f} len={105} />, 6],
-  [1860, ({ f }) => <Years f={f} from={18} to={28} len={120} t={0.7} />], [1980, ({ f }) => <Forgotten f={f} a={0.55} b={1.25} len={90} />, 10],
-  [2070, ({ f }) => <Alarm f={f} day="MON" hit={10} t={1} />], [2085, ({ f }) => <Mirror f={f} t={1} expr="deadpan" />], [2100, ({ f }) => <Bus f={f + 200} t={1} expr="deadpan" />], [2115, ({ f }) => <Work f={f} t={1} />],
+  [780, ({ f }) => <Years f={f} from={5} to={14} len={120} t={0.3} />], [900, ({ f }) => <Forgotten f={f} a={0} b={0.55} len={75} />, 10], [975, ({ f }) => <Seasons f={f} len={90} />, 6],
+  [1065, ({ f }) => <Years f={f} from={19} to={28} len={90} t={0.7} />], [1155, ({ f }) => <Forgotten f={f} a={0.55} b={1.25} len={75} />, 10],
   // one more afternoon
-  [2130, Blank], [2280, Stare, 8], [2370, Clock5], [2430, ShutDown], [2520, WalkAway, 8],
+  [1230, Blank], [1380, Stare, 8], [1470, Clock5], [1530, ShutDown], [1620, WalkAway, 8],
 ];
 const SHOTS: Shot[] = ROWS.map(([a, C, x]) => [a, x ?? 0, C]);
 /** Colour drains out of his life across the scene. */
-const colour = (f: number) => keys(f, [[0, 1], [690, 0.95], [1170, 0.8], [1470, 0.7], [2130, 0.42], [2700, 0.34]]);
+const colour = (f: number) => keys(f, [[0, 1], [525, 0.95], [720, 0.82], [780, 0.72], [1230, 0.42], [1800, 0.34]]);
 export const Scene4: React.FC = () => {
   const f = useCurrentFrame();
-  return <AbsoluteFill><Play shots={SHOTS} total={SCENE4_FRAMES} colour={colour} vignette={(q) => lerp(0.35, 1, lin(q, 700, 2200))} /><AbsoluteFill style={{ backgroundColor: "#0c0d18", opacity: Math.max(1 - ease(f, 4, 24), ease(f, 2645, 2692)) }} /></AbsoluteFill>;
+  return <AbsoluteFill><Play shots={SHOTS} total={SCENE4_FRAMES} colour={colour} vignette={(q) => lerp(0.35, 1, lin(q, 525, 1300))} /><AbsoluteFill style={{ backgroundColor: "#0c0d18", opacity: Math.max(1 - ease(f, 4, 24), ease(f, 1745, 1792)) }} /></AbsoluteFill>;
 };
