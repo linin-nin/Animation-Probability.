@@ -11,6 +11,7 @@ import { ClosedNotebook, ClosingNotebook, DeskTop, DrawingCover, FirstPage, NB, 
 import { Cover } from "./Cover";
 import { Drawer } from "./Drawer";
 import { Play, Shot } from "./play";
+import { bookHands, ReadingBook } from "./ReadingBook";
 import { Inspired, LateNight, Pinning } from "./Scene1";
 import { clamp, ease, keys, lerp, lin, partial, Pt, reach, rnd } from "./util";
 
@@ -23,8 +24,6 @@ const Room: React.FC<RoomProps> = (p) => <Bedroom cover={false} papers={0} pages
 /** The present has lost its colour; the memory has not. */
 export const Dull: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 0.5, children }) => <g style={{ filter: `saturate(${s.toFixed(3)})` }}>{children}</g>;
 const Motes: React.FC<{ f: number; x: number; y: number; w: number; h: number; n?: number; r?: number; o?: number }> = ({ f, x, y, w, h, n = 26, r = 3, o = 0.7 }) => <g fill="#fff6dd">{Array.from({ length: n }, (_, i) => { const p = (rnd(i) + f * 0.0016 * (0.6 + rnd(i + 9))) % 1; return <circle key={i} cx={x + rnd(i + 30) * w + 0.03 * w * Math.sin(f * 0.02 + i)} cy={y + (1 - p) * h} r={r * (0.5 + rnd(i + 50))} opacity={o * Math.sin(p * 3.14)} />; })}</g>;
-/** The notebook lying open in his hands, side on. */
-export const OpenBook: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r})`} stroke={INK} strokeWidth={7} strokeLinejoin="round"><path d="M 0 16 L -78 -12 L -66 -84 L 0 -52 L 66 -84 L 78 -12 Z" fill="#c4553f" /><path d="M 0 6 Q -30 -20 -70 -18 L -60 -82 Q -26 -82 0 -58 Q 26 -82 60 -82 L 70 -18 Q 30 -20 0 6 Z" fill="#fffaf0" strokeWidth={5} /><path d="M 0 -58 V 6" strokeWidth={5} /></g>;
 /** The old cover, standing on the desk against the lamp. */
 export const Propped: React.FC = () => <g transform="translate(470 -207) rotate(7) scale(.44) translate(-150 -420)"><rect x={8} y={8} width={300} height={420} fill="#000" opacity={0.2} /><Cover id="prop" /><rect width={300} height={420} fill="none" stroke={INK} strokeWidth={10} /><rect width={300} height={420} fill="#b9ad9d" opacity={0.28} /></g>;
 
@@ -81,13 +80,13 @@ const OpenFirst: React.FC<{ f: number }> = ({ f }) => {
 };
 /** Older Alex at the old desk, the notebook open in his hands. `droop` 0…1 lets the shoulders and the head go. */
 export const Reader: React.FC<{ f: number; droop?: number; expr: Expr; up?: number; look?: [number, number]; flick?: number; eyes?: number }> = ({ f, droop = 0, expr, up = 0, look = [3, 6], flick = 0, eyes }) => {
-  const d = droop, bx = lerp(168, 172, d), by = lerp(-262, -222, d), p = sitPose({ lean: 9 + 20 * d + breathe(f), head: 20 + 32 * d - 24 * up, f: [bx + 34 - 60 * flick, by - 8 - 40 * flick], b: [bx - 50, by - 4] });
-  return <g><OpenBook x={bx} y={by} r={-7 * (1 - d)} /><Alex design={OLDER} pose={p} x={0} expr={expr} frame={eyes ?? f + 30} look={look} /></g>;
+  const d = droop, bx = lerp(166, 222, d), by = lerp(-230, -209, d) + breathe(f, 1), r = lerp(12, 26, d), p = sitPose({ lean: 9 + 14 * d + breathe(f), head: 18 + 22 * d - 22 * up, ...bookHands(bx, by, r) });
+  return <g><Alex design={OLDER} pose={p} x={0} expr={expr} frame={eyes ?? f + 30} look={look} /><ReadingBook x={bx} y={by} r={r} page={flick} /></g>;
 };
 // 7 ── he stops
 const Stops: React.FC<{ f: number }> = ({ f }) => <Dull s={0.55}><Camera cx={95} cy={-350} z={lerp(2.35, 2.9, ease(f, 0, 100))}><Room f={f}><Propped /><Reader f={f * 0.6} expr={f < 34 ? "neutral" : "worried"} up={0.45 * ease(f, 40, 80)} look={[3, lerp(6, 1, ease(f, 46, 76))]} /></Room></Camera></Dull>;
 // 9 ── the same desk, the same frame, years later
-const SameDesk: React.FC<{ f: number }> = ({ f }) => { const t = Math.sin(lin(f, 84, 112) * Math.PI); return <Dull s={keys(f, [[0, 0.7], [60, 0.45]])}><Camera cx={174} cy={-505 + 60 * ease(f, 20, 130)} z={lerp(1.17, 1.34, ease(f, 20, 130))}><Room f={f}><Propped /><Reader f={f} expr="sad" flick={t} /></Room></Camera></Dull>; };
+const SameDesk: React.FC<{ f: number }> = ({ f }) => { const t = ease(f, 80, 112); return <Dull s={keys(f, [[0, 0.7], [60, 0.45]])}><Camera cx={174} cy={-505 + 60 * ease(f, 20, 130)} z={lerp(1.17, 1.34, ease(f, 20, 130))}><Room f={f}><Propped /><Reader f={f} expr="sad" flick={t} /></Room></Camera></Dull>; };
 // 10 ── on through the pages, to the last one he wrote
 export const LAST = "And tomorrow, everything will change...";
 const LastPage: React.FC<{ f: number }> = ({ f }) => {

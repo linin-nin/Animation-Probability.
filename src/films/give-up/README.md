@@ -14,6 +14,7 @@ story.json template is untouched and renders need no network (fonts are bundled 
 | `Scene5.tsx` | Scene 5: the forgotten dream (composition `GiveUpScene5`, 90 s; pass `90` as the audio script's third argument). Its flashback replays Scene 1 shots |
 | `Scene6.tsx` | Scene 6: the life that never happened (composition `GiveUpScene6`, 90 s; pass `90` as the audio script's third argument) |
 | `Bookstore.tsx` | The bookstore, its readers and the display of his book (used again in Scene 8) |
+| `ReadingBook.tsx` | The open notebook held in both hands, seen side-on |
 | `play.tsx` | Shot player: dissolves and vignette |
 | `Screens.tsx` | Laptop screens: mail, letters, competition, bank |
 | `Bedroom.tsx` | Alex's room: reusable, with night to morning light, clock, moon, dream wall, drawer |

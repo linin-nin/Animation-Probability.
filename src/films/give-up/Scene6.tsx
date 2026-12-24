@@ -10,7 +10,8 @@ import { Bedroom, Camera, RoomProps } from "./Bedroom";
 import { Bookstore, Copy, Display, READERS } from "./Bookstore";
 import { ClosingNotebook, DeskTop, NB, nb, Notebook, PageInk, WritingArm, Written } from "./CloseUps";
 import { Play, Shot } from "./play";
-import { Dull, FADED, LAST, OLDER, OpenBook, Propped } from "./Scene5";
+import { Dull, FADED, LAST, OLDER, Propped } from "./Scene5";
+import { bookHands, ReadingBook } from "./ReadingBook";
 import { Compose, Cursor, Laptop, Letter, move } from "./Screens";
 import { clamp, ease, HAND, keys, lerp, lin, Pt, reach, rnd, scribble, sequence, Stroke } from "./util";
 
@@ -26,8 +27,8 @@ const Rain: React.FC<{ f: number }> = ({ f }) => { const u = useId().replace(/\W
 const Room: React.FC<RoomProps & { rain?: boolean }> = ({ children, rain = true, ...p }) => <Bedroom cover={false} papers={0} pages={0} notebook={false} stories={false} manuscripts={0} lamp={0.42} moon={0.5} morning={0} minutes={1395} chairX={SEAT} lightX={-190} {...p}>{rain && <Rain f={p.f} />}<Propped />{children}</Bedroom>;
 /** Older Alex on the chair by the window, notebook in his lap. up 0…1 = face to the rain; shut = eyes closed. */
 const AtWindow: React.FC<{ f: number; up?: number; shut?: boolean; expr?: Expr; look?: [number, number]; droop?: number; closed?: boolean }> = ({ f, up = 0, shut, expr = "sad", look, droop = 0, closed }) => {
-  const by = -212 + breathe(f, 1), p = sitPose({ lean: 7 + 5 * droop - 4 * up + breathe(f), head: 21 + 8 * droop - 36 * up, f: [142, by + 2], b: [62, by + 2], turn: 0.72 });
-  return <g transform={`translate(${SEAT} 0)`}><Alex design={OLDER} pose={p} x={0} expr={expr} frame={shut ? 26 : 10 + (Math.floor(f) % 80)} look={look ?? [lerp(3, 4, up), lerp(6, -5, up)]} />{closed ? <g transform={`translate(104 ${by - 8}) rotate(-4)`}><rect x={-50} y={-18} width={100} height={26} rx={5} fill="#c4553f" stroke={INK} strokeWidth={7} /><path d="M -44 -5 H 46" stroke="#fffaf0" strokeWidth={6} /></g> : <OpenBook x={102} y={by} />}</g>;
+  const by = -212 + breathe(f, 1), bx = 150, bk = by - 8, p = sitPose({ lean: 7 + 5 * droop - 4 * up + breathe(f), head: 21 + 8 * droop - 36 * up, ...(closed ? { f: [120, by + 6] as Pt, b: [62, by + 2] as Pt } : bookHands(bx, bk, 14)), turn: 0.72 });
+  return <g transform={`translate(${SEAT} 0)`}><Alex design={OLDER} pose={p} x={0} expr={expr} frame={shut ? 26 : 10 + (Math.floor(f) % 80)} look={look ?? [lerp(3, 4, up), lerp(6, -5, up)]} />{closed ? <g transform={`translate(104 ${by - 8}) rotate(-4)`}><rect x={-50} y={-18} width={100} height={26} rx={5} fill="#c4553f" stroke={INK} strokeWidth={7} /><path d="M -44 -5 H 46" stroke="#fffaf0" strokeWidth={6} /><path d="M 14 12 L 20 -8" stroke={INK} strokeWidth={24} strokeLinecap="round" /></g> : <ReadingBook x={bx} y={bk} r={14} />}</g>;
 };
 
 // ── the present: rain ──
