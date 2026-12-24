@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import { INK, LINE } from "../../stickman/theme";
 import { clamp, HAND, HAND_BOLD, lerp, mixHex, rnd } from "./util";
 import { Cover } from "./Cover";
@@ -18,16 +18,17 @@ export const Camera: React.FC<{ cx: number; cy: number; z: number; rot?: number;
 const ink = { stroke: INK, strokeWidth: LINE * 0.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 const Window: React.FC<{ f: number; morning: number; moon: number }> = ({ f, morning: m, moon }) => {
+  const u = useId().replace(/\W/g, "");
   const x = -345, y = -905, w = 350, h = 440;
   const mx = x + lerp(40, w - 40, moon), my = y + 90 + 60 * Math.pow((moon - 0.5) * 2, 2);
   return <g>
     <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mixHex("#26346e", "#a9d3ee", m)} /><stop offset="1" stopColor={mixHex("#5a6bb0", "#ffe2b0", m)} /></linearGradient>
-      <clipPath id="glass"><rect x={x} y={y} width={w} height={h} rx={6} /></clipPath>
+      <linearGradient id={`sky${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={mixHex("#26346e", "#a9d3ee", m)} /><stop offset="1" stopColor={mixHex("#5a6bb0", "#ffe2b0", m)} /></linearGradient>
+      <clipPath id={`glass${u}`}><rect x={x} y={y} width={w} height={h} rx={6} /></clipPath>
     </defs>
     <rect x={x - 20} y={y - 20} width={w + 40} height={h + 40} rx={10} fill="#f4ecdc" />
-    <g clipPath="url(#glass)">
-      <rect x={x} y={y} width={w} height={h} fill="url(#sky)" />
+    <g clipPath={`url(#glass${u})`}>
+      <rect x={x} y={y} width={w} height={h} fill={`url(#sky${u})`} />
       {Array.from({ length: 26 }, (_, i) => <circle key={i} cx={x + rnd(i) * w} cy={y + rnd(i + 40) * h * 0.7} r={1.6 + rnd(i + 80) * 2.2} fill="#fff8df" opacity={(1 - m) * (0.55 + 0.45 * Math.sin(f * 0.06 + i * 2))} />)}
       <g opacity={1 - m}><circle cx={mx} cy={my} r={74} fill="#dfe6ff" opacity={0.18} /><circle cx={mx} cy={my} r={38} fill="#fdf6da" /><circle cx={mx - 10} cy={my - 8} r={7} fill="#e9dfb9" /><circle cx={mx + 12} cy={my + 10} r={5} fill="#e9dfb9" /></g>
       <circle cx={x + 235} cy={y + h - 95 - 60 * m} r={52} fill="#ffd27a" opacity={m} />
@@ -62,6 +63,9 @@ const Bed: React.FC = () => (
 );
 /** The blanket again, drawn in front of whoever is in bed. `off` 0…1 = pushed down as he sits up. */
 export const BlanketFront: React.FC<{ off: number }> = ({ off }) => { const l = lerp(-150, 0, off); return <g transform="translate(-720 0)"><path d={`M ${l} ${-196 + 10 * off} Q ${(l + 304) / 2} ${-226 + 14 * off} 304 -176 V -64 Q 100 -50 ${l - 8} -64 Z`} fill="#8fa9cf" stroke="#7690b8" strokeWidth={4} /><path d={`M ${l} ${-196 + 10 * off} l 44 -5 l -8 130 l -44 3 Z`} fill="#c7d5ea" /></g>; };
+
+/** Cardboard box with the old manuscripts. */
+export const OldBox: React.FC<{ x: number; y?: number; r?: number }> = ({ x, y = 0, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r})`}>{[-46, -8, 30].map((x, i) => <rect key={x} x={x - 22} y={-168 - i * 9} width={46} height={80} rx={2} fill="#fffaf0" {...ink} strokeWidth={5} transform={`rotate(${-7 + i * 7} ${x} -100)`} />)}<path d="M -84 -122 H 84 V 0 H -84 Z" fill="#c99b6a" {...ink} /><path d="M -84 -122 L -112 -96 M 84 -122 L 112 -96" {...ink} fill="none" /><path d="M 0 -118 V -84" stroke="#e8d3ae" strokeWidth={20} /></g>;
 
 const Shelf: React.FC = () => (
   <g transform="translate(1225 0)">
@@ -162,7 +166,7 @@ const Calendar: React.FC<{ x: number; y: number; day: number }> = ({ x, y, day }
 export interface RoomProps extends DeskItems { lamp?: number; screenGlow?: number; day?: number; papers?: number; /** cardboard box holding the old manuscripts */ box?: boolean; f: number; morning?: number; moon?: number; minutes?: number; cover?: boolean; coverRot?: number; chairX?: number; lightX?: number; children?: React.ReactNode }
 /** The full set. Children (Alex) are drawn in front of the furniture and under the light. */
 export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, minutes = 20 * 60 + 40, cover = false, coverRot, pages = 0, chairX = CHAIR_X, notebook = true, lightX = LAMP.x - 60, lamp, screenGlow = 0, day, papers = 1, box, stories, laptop, manuscripts, bills, children }) => {
-  const id = `night${Math.round(lightX)}`; // dissolves show two rooms at once, so each light needs its own id
+  const u = useId().replace(/\W/g, ""), id = `night${u}`; // dissolves show two rooms at once, so each light needs its own id
   const lampK = lamp ?? 1, lampOn = (1 - m) * lampK, flick = 1 + 0.012 * Math.sin(f * 0.21) + 0.008 * Math.sin(f * 0.53);
   return <g>
     <defs>
@@ -170,10 +174,10 @@ export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, m
       <radialGradient id={id} gradientUnits="userSpaceOnUse" cx={lightX} cy={-330} r={1480 * flick}>
         <stop offset="0" stopColor="#fff6dc" /><stop offset="0.17" stopColor="#ffe6b4" /><stop offset="0.4" stopColor="#d6b096" /><stop offset="0.68" stopColor="#7f7fae" /><stop offset="1" stopColor="#535a98" />
       </radialGradient>
-      <radialGradient id="bulb" gradientUnits="userSpaceOnUse" cx={LAMP.x - 8} cy={LAMP.y + 24} r={330}><stop offset="0" stopColor="#fff0b8" stopOpacity={0.75} /><stop offset="0.35" stopColor="#ffd98a" stopOpacity={0.26} /><stop offset="1" stopColor="#ffd98a" stopOpacity={0} /></radialGradient>
-      <radialGradient id="dark" gradientUnits="userSpaceOnUse" cx={60} cy={-330} r={1250}><stop offset="0" stopColor="#8f9ad2" /><stop offset="0.3" stopColor="#626cab" /><stop offset="0.7" stopColor="#353c78" /><stop offset="1" stopColor="#22274f" /></radialGradient>
-      <radialGradient id="scr" gradientUnits="userSpaceOnUse" cx={215} cy={-290} r={300}><stop offset="0" stopColor="#cfe4ff" stopOpacity={0.6} /><stop offset="0.45" stopColor="#cfe4ff" stopOpacity={0.2} /><stop offset="1" stopColor="#cfe4ff" stopOpacity={0} /></radialGradient>
-      <linearGradient id="shaft" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={lerp(0.1, 0.5, m)} /><stop offset="1" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={0} /></linearGradient>
+      <radialGradient id={`bulb${u}`} gradientUnits="userSpaceOnUse" cx={LAMP.x - 8} cy={LAMP.y + 24} r={330}><stop offset="0" stopColor="#fff0b8" stopOpacity={0.75} /><stop offset="0.35" stopColor="#ffd98a" stopOpacity={0.26} /><stop offset="1" stopColor="#ffd98a" stopOpacity={0} /></radialGradient>
+      <radialGradient id={`dark${u}`} gradientUnits="userSpaceOnUse" cx={60} cy={-330} r={1250}><stop offset="0" stopColor="#8f9ad2" /><stop offset="0.3" stopColor="#626cab" /><stop offset="0.7" stopColor="#353c78" /><stop offset="1" stopColor="#22274f" /></radialGradient>
+      <radialGradient id={`scr${u}`} gradientUnits="userSpaceOnUse" cx={215} cy={-290} r={300}><stop offset="0" stopColor="#cfe4ff" stopOpacity={0.6} /><stop offset="0.45" stopColor="#cfe4ff" stopOpacity={0.2} /><stop offset="1" stopColor="#cfe4ff" stopOpacity={0} /></radialGradient>
+      <linearGradient id={`shaft${u}`} x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={lerp(0.1, 0.5, m)} /><stop offset="1" stopColor={mixHex("#b9c8ff", "#ffe3a0", m)} stopOpacity={0} /></linearGradient>
     </defs>
     <rect x={-2000} y={-1700} width={4400} height={1700} fill="#ead9bd" />
     {Array.from({ length: 34 }, (_, i) => <rect key={i} x={-1700 + i * 110} y={-1700} width={46} height={1700} fill="#e5d2b3" />)}
@@ -184,21 +188,21 @@ export const Bedroom: React.FC<RoomProps> = ({ f, morning: m = 0, moon = 0.35, m
     <Window f={f} morning={m} moon={moon} />
     <Bed /><Shelf /><Clock x={330} y={-800} minutes={minutes} />
     <DreamWall cover={cover} coverRot={coverRot} papers={papers} />
-    {box && <g transform="translate(985 0)">{[-46, -8, 30].map((x, i) => <rect key={x} x={x - 22} y={-168 - i * 9} width={46} height={80} rx={2} fill="#fffaf0" {...ink} strokeWidth={5} transform={`rotate(${-7 + i * 7} ${x} -100)`} />)}<path d="M -84 -122 H 84 V 0 H -84 Z" fill="#c99b6a" {...ink} /><path d="M -84 -122 L -112 -96 M 84 -122 L 112 -96" {...ink} fill="none" /><path d="M 0 -118 V -84" stroke="#e8d3ae" strokeWidth={20} /></g>}
+    {box && <OldBox x={985} />}
     <ellipse cx={360} cy={8} rx={330} ry={16} fill="#000" opacity={0.13} />
     {day !== undefined && <Calendar x={530} y={-790} day={day} />}
     <Desk pages={pages} lampOn={lampOn} notebook={notebook} laptop={laptop} manuscripts={manuscripts} bills={bills} stories={stories} />
     <Chair x={chairX} />
-    <g opacity={lampOn}><circle cx={LAMP.x - 8} cy={LAMP.y + 24} r={330 * flick} fill="url(#bulb)" />
+    <g opacity={lampOn}><circle cx={LAMP.x - 8} cy={LAMP.y + 24} r={330 * flick} fill={`url(#bulb${u})`} />
       {Array.from({ length: 22 }, (_, i) => { const p = (rnd(i) + f * (0.0006 + rnd(i + 9) * 0.0008)) % 1; return <circle key={i} cx={330 + rnd(i + 30) * 330 + Math.sin(f * 0.012 + i) * 26} cy={-215 - p * 330} r={1.5 + rnd(i + 50) * 1.8} fill="#fff3cf" opacity={0.75 * Math.sin(p * Math.PI) * clamp(1 - Math.abs(p - 0.4))} />; })}</g>
-    {laptop !== undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill="url(#shaft)" />}
-    {screenGlow > 0 && <circle cx={215} cy={-290} r={300} fill="url(#scr)" opacity={screenGlow} />}
+    {laptop !== undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill={`url(#shaft${u})`} />}
+    {screenGlow > 0 && <circle cx={215} cy={-290} r={300} fill={`url(#scr${u})`} opacity={screenGlow} />}
     {children}
     <g style={{ mixBlendMode: "multiply" }}>
       <rect x={-2000} y={-1700} width={4400} height={2600} fill={`url(#${id})`} opacity={(1 - m) * lampK} />
-      {lampK < 1 && <rect x={-2000} y={-1700} width={4400} height={2600} fill="url(#dark)" opacity={(1 - m) * (1 - lampK)} />}
+      {lampK < 1 && <rect x={-2000} y={-1700} width={4400} height={2600} fill={`url(#dark${u})`} opacity={(1 - m) * (1 - lampK)} />}
       <rect x={-2000} y={-1700} width={4400} height={2600} fill="#fff0d6" opacity={m} />
     </g>
-    {laptop === undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill="url(#shaft)" />}
+    {laptop === undefined && <path d="M -345 -900 H 5 L 330 180 H -160 Z" fill={`url(#shaft${u})`} />}
   </g>;
 };

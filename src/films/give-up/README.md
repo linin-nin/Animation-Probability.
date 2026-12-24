@@ -11,6 +11,7 @@ story.json template is untouched and renders need no network (fonts are bundled 
 | `Drawer.tsx` | The drawer that hides his dream (contents, dust, open/close) |
 | `Scene4.tsx` | Scene 4: the comfortable life (composition `GiveUpScene4`) |
 | `Commute.tsx`, `Office.tsx` | Alarm, mirror, bus, year calendar; the office and its people |
+| `Scene5.tsx` | Scene 5: the forgotten dream (composition `GiveUpScene5`, 90 s; pass `90` as the audio script's third argument). Its flashback replays Scene 1 shots |
 | `play.tsx` | Shot player: dissolves and vignette |
 | `Screens.tsx` | Laptop screens: mail, letters, competition, bank |
 | `Bedroom.tsx` | Alex's room: reusable, with night to morning light, clock, moon, dream wall, drawer |

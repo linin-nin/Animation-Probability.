@@ -48,7 +48,7 @@ const Ideas: React.FC<{ f: number }> = ({ f }) => (
   </g>
 );
 const writeHand = (f: number, speed = 1): [number, number] => { const p = (f * 0.022 * speed) % 1, back = p > 0.86 ? (p - 0.86) / 0.14 : 0; return [lerp(148, 182, p > 0.86 ? 1 - back : p / 0.86), -237 + 3.5 * Math.sin(f * 1.5) - 10 * Math.sin(back * 3.14)]; };
-const Inspired: React.FC<{ f: number }> = ({ f }) => {
+export const Inspired: React.FC<{ f: number }> = ({ f }) => {
   const e: Expr = f < 44 ? "happy" : f < 112 ? "joy" : "happy", hop = Math.abs(Math.sin(f * 0.16)) * 2.5;
   const pose = sitPose({ lean: 12 + 2.5 * Math.sin(f * 0.16), head: 6 + 4 * Math.sin(f * 0.16 + 1) - 12 * ease(f, 96, 112) * (1 - ease(f, 134, 146)), f: writeHand(f, 1.7), b: [104, -222] });
   const h = handAt(pose, 0);
@@ -71,7 +71,7 @@ const Proud: React.FC<{ f: number }> = ({ f }) => {
 };
 
 // 8 ── wide: up from the chair, across the room, and onto the dream wall
-const Pinning: React.FC<{ f: number }> = ({ f }) => {
+export const Pinning: React.FC<{ f: number }> = ({ f }) => {
   const W0 = 46, W1 = 888, W2 = 742, S = 1.05;
   const back = ease(f, 3, 17), rise = ease(f, 17, 35), front = ease(f, 34, 48), y = 46 * front, sc = lerp(1, S, front);
   const walkK = lin(f, 38, 134), wk = walkK < 0.12 ? walkK * walkK / 0.24 : walkK > 0.88 ? 1 - 0.0 - ((1 - walkK) ** 2) / 0.24 : walkK - 0.06, walked = clamp(wk / 0.88) * (W1 - W0);
@@ -122,7 +122,7 @@ const WallClose: React.FC<{ f: number }> = ({ f }) => (
 );
 
 // 10 ── time-lapse: the night goes by, the pages pile up
-const LateNight: React.FC<{ f: number }> = ({ f }) => {
+export const LateNight: React.FC<{ f: number }> = ({ f }) => {
   const t = ease(f, 4, 104), yawn = ease(f, 88, 98) * (1 - ease(f, 116, 124));
   const slump = 13 * t, sway = 2.2 * Math.sin(f * 0.3) * (1 - yawn);
   const w = writeHand(f, 1.9), pose = sitPose({ lean: 8 + slump * 0.8 + sway - 14 * yawn, head: 8 + slump * 0.7 + 1.4 * sway - 26 * yawn, f: w, b: [lerp(104, 92, yawn), lerp(-222, -330, yawn)] }), h = handAt(pose, 0);
