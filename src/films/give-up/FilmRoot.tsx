@@ -2,10 +2,12 @@ import React from "react";
 import { Composition } from "remotion";
 import { Scene1, SCENE1_FRAMES } from "./Scene1";
 import { Scene2, SCENE2_FRAMES } from "./Scene2";
+import { Scene3, SCENE3_FRAMES } from "./Scene3";
 
 export const FilmRoot: React.FC = () => (
   <>
     <Composition id="GiveUpScene1" component={Scene1} durationInFrames={SCENE1_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="GiveUpScene2" component={Scene2} durationInFrames={SCENE2_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="GiveUpScene3" component={Scene3} durationInFrames={SCENE3_FRAMES} fps={30} width={1920} height={1080} />
   </>
 );

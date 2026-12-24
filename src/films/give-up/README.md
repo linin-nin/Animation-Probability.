@@ -7,6 +7,8 @@ story.json template is untouched and renders need no network (fonts are bundled 
 |---|---|
 | `Scene1.tsx` | Shot list and acting for Scene 1 (1800 frames, 30 fps; 100 frames = 1 bar of music) |
 | `Scene2.tsx` | Scene 2: repeated failure (composition `GiveUpScene2`) |
+| `Scene3.tsx` | Scene 3: the decision to give up (composition `GiveUpScene3`) |
+| `Drawer.tsx` | The drawer that hides his dream (contents, dust, open/close) |
 | `play.tsx` | Shot player: dissolves and vignette |
 | `Screens.tsx` | Laptop screens: mail, letters, competition, bank |
 | `Bedroom.tsx` | Alex's room: reusable, with night to morning light, clock, moon, dream wall, drawer |

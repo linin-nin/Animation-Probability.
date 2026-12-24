@@ -97,3 +97,20 @@ export const Bank: React.FC<{ f: number }> = ({ f }) => {
     {rows.map(([a, b], i) => { const k = ease(f, 14 + i * 12, 22 + i * 12); return <g key={a} opacity={k} transform={`translate(${40 * (1 - k)} 0)`}><T x={120} y={506 + i * 104} s={52}>{a}</T><T x={1480} y={506 + i * 104} s={52} a="end" c={RED}>{b}</T><path d={`M 100 ${536 + i * 104} H 1500`} stroke="#d4dcd9" strokeWidth={4} /></g>; })}
   </g>;
 };
+
+const JOBS: [string, string, string][] = [["Dog walker", "a few hours a week", "#7da892"], ["Night cleaner", "11 pm to 5 am", "#6f8fc4"], ["Delivery rider", "bike needed", "#e0a13c"], ["Dishwasher", "weekends", "#c98fae"], ["Office Assistant", "full time, steady pay", "#59617a"], ["Leaflet helper", "one day only", "#d9825f"], ["Shop assistant", "evenings", "#7da892"]];
+/** Job board. scroll in rows; `pick` 0…1 lights up the office job. */
+export const JobBoard: React.FC<{ scroll: number; pick: number }> = ({ scroll, pick }) => (
+  <g><rect width={1600} height={850} fill="#f1efe8" /><g transform={`translate(0 ${190 - scroll * 178})`}>{JOBS.map(([t, d, c], i) => { const on = i === 4 ? pick : 0; return <g key={t} transform={`translate(${800} ${i * 178 + 74}) scale(${1 + 0.035 * on})`}>
+      <rect x={-660} y={-74} width={1320} height={152} rx={18} fill={mixHex("#ffffff", "#fff6d9", on)} stroke={mixHex("#d8d3c6", "#e8b65a", on)} strokeWidth={4 + 4 * on} /><rect x={-630} y={-46} width={96} height={96} rx={16} fill={c} {...ink} strokeWidth={5} />
+      <path d="M -608 -10 H -556 V 28 H -608 Z M -594 -10 V -22 H -570 V -10" fill="none" stroke="#fff" strokeWidth={7} strokeLinejoin="round" /><T x={-490} y={-4} s={60}>{t}</T><T x={-490} y={48} s={42} c="#6b6f7c">{d}</T><rect x={470} y={-34} width={150} height={68} rx={34} fill="#fff" stroke="#8a92a3" strokeWidth={4} /><T x={545} y={14} s={40} c="#5d6577" a="middle">View</T></g>; })}</g>
+    <rect width={1600} height={130} fill="#59617a" /><T x={70} y={86} s={66} c="#fff">Job Finder</T><rect x={620} y={32} width={620} height={66} rx={33} fill="#fff" /><T x={660} y={80} s={44} c="#5d6577">jobs near me</T><circle cx={1196} cy={62} r={13} fill="none" {...ink} strokeWidth={6} /><path d="M 1205 72 L 1217 84" {...ink} strokeWidth={6} />
+    <rect x={1572} y={140} width={14} height={700} rx={7} fill="#dcd8cc" /><rect x={1572} y={150 + scroll * 90} width={14} height={240} rx={7} fill="#9a96a3" /></g>
+);
+export const EMPLOYER = "Grayson & Cole Ltd.";
+export const JobAd: React.FC<{ hover?: number; sent?: number }> = ({ hover = 0, sent = 0 }) => (
+  <g><rect width={1600} height={850} fill="#fff" /><rect width={1600} height={210} fill="#59617a" /><rect x={90} y={52} width={110} height={110} rx={18} fill="#fff" {...ink} strokeWidth={6} /><T x={145} y={128} s={62} a="middle">G&amp;C</T>
+    <T x={240} y={104} s={84} c="#fff">Office Assistant</T><T x={244} y={164} s={46} c="#d5dae6">{EMPLOYER}</T>
+    {["Monday to Friday, 9 to 5", "Steady pay every month", "Typing, filing, more typing", "Start right away"].map((t, i) => <g key={t}><circle cx={140} cy={296 + i * 92} r={12} fill="#59617a" /><T x={184} y={316 + i * 92} s={62}>{t}</T></g>)}
+    <rect x={1080} y={680} width={420} height={118} rx={59} fill={sent > 0 ? GREEN : mixHex(BLUE, "#6ea6ee", hover)} {...ink} strokeWidth={7} /><T x={1290} y={758} s={62} c="#fff" a="middle">{sent > 0 ? "Sent" : "Apply now"}</T></g>
+);

@@ -33,8 +33,8 @@ export const WritingArm: React.FC<{ x: number; y: number; pen?: string | null; g
   </g>;
 };
 
-const NB = { x: 960, y: 560, w: 560, h: 740 };   // spine position, one page's size
-const Page: React.FC<{ side: 1 | -1 }> = ({ side }) => (
+export const NB = { x: 960, y: 560, w: 560, h: 740 };   // spine position, one page's size
+export const Page: React.FC<{ side: 1 | -1 }> = ({ side }) => (
   <g transform={`scale(${side} 1)`}>
     <path d={`M 0 ${-NB.h / 2} Q 60 ${-NB.h / 2 - 16} ${NB.w} ${-NB.h / 2} V ${NB.h / 2} Q 60 ${NB.h / 2 - 16} 0 ${NB.h / 2} Z`} fill="#fffaf0" />
     {Array.from({ length: 11 }, (_, i) => <path key={i} d={`M 42 ${-NB.h / 2 + 108 + i * 56} H ${NB.w - 36}`} stroke="#c9d6e6" strokeWidth={3} />)}
@@ -53,11 +53,11 @@ export const Notebook: React.FC<{ left?: React.ReactNode; right?: React.ReactNod
   </g>;
 };
 /** Notebook-space point → screen. */
-const nb = ([x, y]: Pt): Pt => { const r = (-2.5 * Math.PI) / 180; return [NB.x + x * Math.cos(r) - y * Math.sin(r), NB.y + x * Math.sin(r) + y * Math.cos(r)]; };
+export const nb = ([x, y]: Pt): Pt => { const r = (-2.5 * Math.PI) / 180; return [NB.x + x * Math.cos(r) - y * Math.sin(r), NB.y + x * Math.sin(r) + y * Math.cos(r)]; };
 
-const LINE1 = "MY DREAM: BECOME A WRITER.", LINE2 = "One day, I will become a writer.";
+export const LINE1 = "MY DREAM: BECOME A WRITER.", LINE2 = "One day, I will become a writer.";
 /** Handwritten text revealed left to right, k = 0…1. */
-const Written: React.FC<{ id: string; text: string; x: number; y: number; w: number; size: number; k: number }> = ({ id, text, x, y, w, size, k }) => (
+export const Written: React.FC<{ id: string; text: string; x: number; y: number; w: number; size: number; k: number }> = ({ id, text, x, y, w, size, k }) => (
   <g><clipPath id={id}><rect x={x - 10} y={y - size} width={10 + (w + 6) * k} height={size * 1.5} /></clipPath>
     <text x={x} y={y} fontFamily={HAND} fontSize={size} fill={INK} textLength={w} lengthAdjust="spacingAndGlyphs" clipPath={`url(#${id})`}>{text}</text></g>
 );
@@ -84,8 +84,8 @@ export const FirstWords: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const pageLines = (seed: number, side: 1 | -1): Stroke[] => Array.from({ length: 10 }, (_, i) => scribble(side === 1 ? 48 : -NB.w + 40, -NB.h / 2 + 104 + i * 56, i === 9 ? 260 : i % 4 === 3 ? 380 : 462, seed * 13 + i)).flat();
-const PAGES = [pageLines(1, 1), pageLines(2, 1), pageLines(3, 1)], LEFT = [pageLines(4, -1), pageLines(5, -1), pageLines(6, -1)];
-const Ink: React.FC<{ s: Stroke[]; t: number }> = ({ s, t }) => <g fill="none" {...ink} strokeWidth={4.5}>{sequence(s, t, 20).ds.map((d, i) => <path key={i} d={d} />)}</g>;
+export const PAGES = [pageLines(1, 1), pageLines(2, 1), pageLines(3, 1)], LEFT = [pageLines(4, -1), pageLines(5, -1), pageLines(6, -1)];
+export const Ink: React.FC<{ s: Stroke[]; t: number }> = ({ s, t }) => <g fill="none" {...ink} strokeWidth={4.5}>{sequence(s, t, 20).ds.map((d, i) => <path key={i} d={d} />)}</g>;
 /** Shot 5: pages fill up faster and faster. f = 0…100 */
 export const PagesFilling: React.FC<{ f: number }> = ({ f }) => {
   const turns: [number, number, number][] = [[0, 32, 42], [42, 66, 75], [75, 104, 999]];   // write from, write to, flip done
@@ -116,4 +116,19 @@ export const DrawingCover: React.FC<{ f: number }> = ({ f }) => {
     <g transform={`translate(${ox} ${oy}) rotate(${rot}) scale(${K})`}><rect x={6} y={9} width={300} height={420} fill="#000" opacity={0.16} /><Cover p={p} id="draw" /></g>
     <WritingArm x={tip[0]} y={tip[1]} pen={crayon ? "#ff8a3d" : "#2f5fb3"} />
   </DeskTop></g>;
+};
+
+/** Page 1 of the notebook, already written. It comes back in Scenes 5 and 8. */
+export const FirstPage: React.FC<{ id?: string }> = ({ id = "fp" }) => <g><Written id={`${id}1`} text={LINE1} x={44} y={-NB.h / 2 + 100} w={470} size={46} k={1} /><Written id={`${id}2`} text={LINE2} x={44} y={-NB.h / 2 + 212} w={468} size={41} k={1} /></g>;
+export const PageInk: React.FC<{ n: number; side: 1 | -1 }> = ({ n, side }) => <Ink s={(side === 1 ? PAGES : LEFT)[n]} t={1} />;
+/** The closed notebook from above, centred on 0,0 (390 × 540). */
+export const ClosedNotebook: React.FC = () => <g><rect x={-190} y={-262} width={390} height={540} rx={14} fill="#000" opacity={0.15} /><rect x={-195} y={-270} width={390} height={540} rx={14} fill="#c4553f" {...ink} strokeWidth={9} /><path d="M -168 -266 V 266" {...ink} strokeWidth={5} /><rect x={-125} y={-170} width={260} height={120} rx={6} fill="#fffaf0" {...ink} strokeWidth={6} /><text textAnchor="middle" x={5} y={-94} fontFamily={HAND} fontSize={54} fill={INK}>stories</text></g>;
+/** The open notebook being shut: k 0 = open on page 1, 1 = closed. */
+export const ClosingNotebook: React.FC<{ k: number }> = ({ k }) => {
+  const c = -Math.cos(k * Math.PI), sk = Math.sin(k * Math.PI) * 11, H = NB.h;
+  return <g transform={`translate(${NB.x} ${NB.y}) rotate(-2.5)`}>
+    <rect x={-6} y={-H / 2 + 6} width={NB.w + 34} height={H + 22} rx={14} fill="#000" opacity={0.18} /><rect x={-10} y={-H / 2 - 16} width={NB.w + 28} height={H + 32} rx={16} fill="#c4553f" {...ink} strokeWidth={9} /><Page side={1} /><FirstPage id="cl" />
+    <g transform={`skewY(${c < 0 ? sk : -sk}) scale(${c} 1)`}><rect x={-6} y={-H / 2 - 16} width={NB.w + 24} height={H + 32} rx={16} fill="#c4553f" {...ink} strokeWidth={9} />
+      {c < 0 ? <Page side={1} /> : <g><path d={`M 38 ${-H / 2 - 14} V ${H / 2 + 14}`} {...ink} strokeWidth={6} /><rect x={110} y={-230} width={370} height={160} rx={8} fill="#fffaf0" {...ink} strokeWidth={8} /><text textAnchor="middle" x={295} y={-126} fontFamily={HAND} fontSize={76} fill={INK}>stories</text></g>}</g>
+  </g>;
 };
