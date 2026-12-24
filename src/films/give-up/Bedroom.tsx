@@ -60,6 +60,8 @@ const Bed: React.FC = () => (
     <rect x={-276} y={-206} width={150} height={62} rx={28} fill="#fffaf0" />
   </g>
 );
+/** The blanket again, drawn in front of whoever is in bed. `off` 0…1 = pushed down as he sits up. */
+export const BlanketFront: React.FC<{ off: number }> = ({ off }) => { const l = lerp(-150, 0, off); return <g transform="translate(-720 0)"><path d={`M ${l} ${-196 + 10 * off} Q ${(l + 304) / 2} ${-226 + 14 * off} 304 -176 V -64 Q 100 -50 ${l - 8} -64 Z`} fill="#8fa9cf" stroke="#7690b8" strokeWidth={4} /><path d={`M ${l} ${-196 + 10 * off} l 44 -5 l -8 130 l -44 3 Z`} fill="#c7d5ea" /></g>; };
 
 const Shelf: React.FC = () => (
   <g transform="translate(1225 0)">

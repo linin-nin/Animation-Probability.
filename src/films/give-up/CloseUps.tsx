@@ -21,15 +21,15 @@ export const Pen: React.FC<{ x: number; y: number; a?: number; color?: string }>
   <g transform={`translate(${x} ${y}) rotate(${a})`}><path d="M 0 0 L -13 -36 H 13 Z" fill="#f3e2c0" {...ink} strokeWidth={7} /><path d="M 0 0 L -4 -11 H 4 Z" fill={INK} /><rect x={-13} y={-250} width={26} height={214} rx={7} fill={color} {...ink} strokeWidth={7} /></g>
 );
 /** Alex's writing arm: same ink line, dot hand and sleeve as the rig, just close. (x, y) = pen tip. */
-export const WritingArm: React.FC<{ x: number; y: number; pen?: string | null; grip?: number }> = ({ x, y, pen, grip = 1 }) => {
-  const hx = x + 62 * grip, hy = y + -78 * grip + 0, ex = 1420 + (x - 960) * 0.55, ey = 1330 + (y - 540) * 0.2;
+export const WritingArm: React.FC<{ x: number; y: number; pen?: string | null; grip?: number; /** sleeve colour, or bare = reaching in from the top right with no sleeve */ sleeve?: string; bare?: boolean }> = ({ x, y, pen, grip = 1, sleeve = SHIRT, bare }) => {
+  const hx = x + 62 * grip, hy = y + -78 * grip + 0, ex = bare ? 1700 : 1420 + (x - 960) * 0.55, ey = bare ? -380 : 1330 + (y - 540) * 0.2;
   const cx = lerp(hx, ex, 0.4), cy = lerp(hy, ey, 0.4);
   return <g>
     <path d={`M ${hx + 20} ${hy + 34} L ${ex + 20} ${ey + 34}`} stroke="#000" strokeWidth={70} strokeLinecap="round" opacity={0.1} />
     {pen && <Pen x={x} y={y} color={pen} />}
     <path d={`M ${hx} ${hy} L ${ex} ${ey}`} {...ink} strokeWidth={42} fill="none" />
     <circle cx={hx} cy={hy} r={35} fill={INK} />
-    <path d={`M ${cx} ${cy} L ${ex} ${ey}`} {...ink} strokeWidth={118} fill="none" /><path d={`M ${cx} ${cy} L ${ex} ${ey}`} stroke={SHIRT} strokeWidth={94} strokeLinecap="round" fill="none" />
+    <path d={`M ${cx} ${cy} L ${ex} ${ey}`} {...ink} strokeWidth={118} fill="none" /><path d={`M ${cx} ${cy} L ${ex} ${ey}`} stroke={bare ? "#dfe3ea" : sleeve} strokeWidth={94} strokeLinecap="round" fill="none" />
   </g>;
 };
 

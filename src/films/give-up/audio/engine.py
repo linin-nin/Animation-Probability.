@@ -2,7 +2,7 @@
 usage: python sceneN_audio.py <dir with *v5.ogg samples> <out.wav>"""
 import os, subprocess, sys, wave
 import numpy as np
-SR, DUR = 48000, 60.0
+SR, DUR = 48000, float(sys.argv[3]) if len(sys.argv) > 3 else 60.0
 N = int(SR * DUR); rng = np.random.default_rng(7)
 src, out = sys.argv[1:3]
 SEMI = {"C": 0, "D#": 3, "F#": 6, "A": 9}
@@ -20,11 +20,11 @@ def add(buf, x, t, g=1.0, pan=0.0):
     if x.ndim == 1: x = np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 + pan) / 2)], 1) * 1.2
     i = int(t * SR); n = min(len(x), len(buf) - i)
     if i >= 0 and n > 0: buf[i:i + n] += g * x[:n]
-def note(m, t, d, v):
+def note(m, t, d, v, rs=0.9):
     base = min((k for k in range(21, 109) if k % 12 in SEMI.values()), key=lambda k: abs(k - m))
-    s = sample(base); r = 2 ** ((m - base) / 12); n = min(int((d + 0.9) * SR), int(len(s) / r) - 2)
+    s = sample(base); r = 2 ** ((m - base) / 12); n = min(int((d + rs) * SR), int(len(s) / r) - 2)
     p = np.arange(n) * r; x = np.stack([np.interp(p, np.arange(len(s)), s[:, c]) for c in (0, 1)], 1)
-    rel = int(0.9 * SR); e = np.ones(n); e[-min(rel, n):] = np.cos(np.linspace(0, np.pi / 2, min(rel, n))) ** 1.5
+    rel = int(rs * SR); e = np.ones(n); e[-min(rel, n):] = np.cos(np.linspace(0, np.pi / 2, min(rel, n))) ** 1.5
     add(music, x * e[:, None], max(0, t + rng.normal(0, 0.006)), v)
 
 
@@ -60,7 +60,7 @@ def finish():
     tt = np.arange(N) / SR
     music = verb(music, 2.6, .34)[:N]; fx = verb(fx, .7, .16)[:N]
     music /= np.abs(music).max(); mix = music * .8 + fx * .8
-    mix *= np.interp(tt, [0, .3, 58.9, 60], [0, 1, 1, 0])[:, None]
+    mix *= np.interp(tt, [0, .3, DUR - 1.1, DUR], [0, 1, 1, 0])[:, None]
     print("peak music/fx", np.abs(music).max(), np.abs(fx).max(), "rms", np.sqrt((music ** 2).mean()), np.sqrt((fx ** 2).mean()))
     mix = np.clip(mix / np.abs(mix).max() * .85, -1, 1)
     with wave.open(out, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype("<i2").tobytes())

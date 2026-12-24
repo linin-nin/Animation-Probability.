@@ -9,6 +9,8 @@ story.json template is untouched and renders need no network (fonts are bundled 
 | `Scene2.tsx` | Scene 2: repeated failure (composition `GiveUpScene2`) |
 | `Scene3.tsx` | Scene 3: the decision to give up (composition `GiveUpScene3`) |
 | `Drawer.tsx` | The drawer that hides his dream (contents, dust, open/close) |
+| `Scene4.tsx` | Scene 4: the comfortable life (composition `GiveUpScene4`, 90 s; pass `90` as the audio script's third argument) |
+| `Commute.tsx`, `Office.tsx` | Alarm, mirror, bus, year calendar; the office and its people |
 | `play.tsx` | Shot player: dissolves and vignette |
 | `Screens.tsx` | Laptop screens: mail, letters, competition, bank |
 | `Bedroom.tsx` | Alex's room: reusable, with night to morning light, clock, moon, dream wall, drawer |
