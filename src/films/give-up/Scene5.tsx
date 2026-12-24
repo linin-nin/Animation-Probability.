@@ -15,18 +15,18 @@ import { Inspired, LateNight, Pinning } from "./Scene1";
 import { clamp, ease, keys, lerp, lin, partial, Pt, reach, rnd } from "./util";
 
 // SCENE 5: THE FORGOTTEN DREAM. 90 s at 30 fps, 72 bpm: 100 frames = one bar.
-const FADED = "#8794a8";
+export const FADED = "#8794a8";
 /** Years later: the same hoodie, washed out. */
-const OLDER: Design = { ...ALEX, accent: FADED };
+export const OLDER: Design = { ...ALEX, accent: FADED };
 const breathe = (f: number, k = 1) => k * Math.sin(f * 0.07);
 const Room: React.FC<RoomProps> = (p) => <Bedroom cover={false} papers={0} pages={0} notebook={false} stories={false} manuscripts={0} lamp={0} moon={0.3} morning={0.9} minutes={940} {...p} />;
 /** The present has lost its colour; the memory has not. */
-const Dull: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 0.5, children }) => <g style={{ filter: `saturate(${s.toFixed(3)})` }}>{children}</g>;
+export const Dull: React.FC<{ s?: number; children: React.ReactNode }> = ({ s = 0.5, children }) => <g style={{ filter: `saturate(${s.toFixed(3)})` }}>{children}</g>;
 const Motes: React.FC<{ f: number; x: number; y: number; w: number; h: number; n?: number; r?: number; o?: number }> = ({ f, x, y, w, h, n = 26, r = 3, o = 0.7 }) => <g fill="#fff6dd">{Array.from({ length: n }, (_, i) => { const p = (rnd(i) + f * 0.0016 * (0.6 + rnd(i + 9))) % 1; return <circle key={i} cx={x + rnd(i + 30) * w + 0.03 * w * Math.sin(f * 0.02 + i)} cy={y + (1 - p) * h} r={r * (0.5 + rnd(i + 50))} opacity={o * Math.sin(p * 3.14)} />; })}</g>;
 /** The notebook lying open in his hands, side on. */
-const OpenBook: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r})`} stroke={INK} strokeWidth={7} strokeLinejoin="round"><path d="M 0 16 L -78 -12 L -66 -84 L 0 -52 L 66 -84 L 78 -12 Z" fill="#c4553f" /><path d="M 0 6 Q -30 -20 -70 -18 L -60 -82 Q -26 -82 0 -58 Q 26 -82 60 -82 L 70 -18 Q 30 -20 0 6 Z" fill="#fffaf0" strokeWidth={5} /><path d="M 0 -58 V 6" strokeWidth={5} /></g>;
+export const OpenBook: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r})`} stroke={INK} strokeWidth={7} strokeLinejoin="round"><path d="M 0 16 L -78 -12 L -66 -84 L 0 -52 L 66 -84 L 78 -12 Z" fill="#c4553f" /><path d="M 0 6 Q -30 -20 -70 -18 L -60 -82 Q -26 -82 0 -58 Q 26 -82 60 -82 L 70 -18 Q 30 -20 0 6 Z" fill="#fffaf0" strokeWidth={5} /><path d="M 0 -58 V 6" strokeWidth={5} /></g>;
 /** The old cover, standing on the desk against the lamp. */
-const Propped: React.FC = () => <g transform="translate(470 -207) rotate(7) scale(.44) translate(-150 -420)"><rect x={8} y={8} width={300} height={420} fill="#000" opacity={0.2} /><Cover id="prop" /><rect width={300} height={420} fill="none" stroke={INK} strokeWidth={10} /><rect width={300} height={420} fill="#b9ad9d" opacity={0.28} /></g>;
+export const Propped: React.FC = () => <g transform="translate(470 -207) rotate(7) scale(.44) translate(-150 -420)"><rect x={8} y={8} width={300} height={420} fill="#000" opacity={0.2} /><Cover id="prop" /><rect width={300} height={420} fill="none" stroke={INK} strokeWidth={10} /><rect width={300} height={420} fill="#b9ad9d" opacity={0.28} /></g>;
 
 // 1 ── a weekend afternoon: he sweeps
 const Sweep: React.FC<{ f: number }> = ({ f }) => {
@@ -80,7 +80,7 @@ const OpenFirst: React.FC<{ f: number }> = ({ f }) => {
   return <Dull s={keys(f, [[0, 0.55], [160, 0.8]])}><g transform={`translate(960 540) scale(${keys(f, [[0, 1.05], [48, 1.05], [135, 2.7]])}) translate(${-keys(f, [[48, 1010], [135, t[0]]])} ${-keys(f, [[48, 560], [135, t[1] + 14]])})`}><DeskTop><ClosingNotebook k={k} /><WritingArm x={lerp(960 + c * 470 - 30, 1900, off)} y={lerp(760 - 60 * Math.sin(k * Math.PI), 1300, off)} pen={null} grip={0.5} sleeve={FADED} /></DeskTop></g></Dull>;
 };
 /** Older Alex at the old desk, the notebook open in his hands. `droop` 0…1 lets the shoulders and the head go. */
-const Reader: React.FC<{ f: number; droop?: number; expr: Expr; up?: number; look?: [number, number]; flick?: number; eyes?: number }> = ({ f, droop = 0, expr, up = 0, look = [3, 6], flick = 0, eyes }) => {
+export const Reader: React.FC<{ f: number; droop?: number; expr: Expr; up?: number; look?: [number, number]; flick?: number; eyes?: number }> = ({ f, droop = 0, expr, up = 0, look = [3, 6], flick = 0, eyes }) => {
   const d = droop, bx = lerp(168, 172, d), by = lerp(-262, -222, d), p = sitPose({ lean: 9 + 20 * d + breathe(f), head: 20 + 32 * d - 24 * up, f: [bx + 34 - 60 * flick, by - 8 - 40 * flick], b: [bx - 50, by - 4] });
   return <g><OpenBook x={bx} y={by} r={-7 * (1 - d)} /><Alex design={OLDER} pose={p} x={0} expr={expr} frame={eyes ?? f + 30} look={look} /></g>;
 };

@@ -124,11 +124,11 @@ export const PageInk: React.FC<{ n: number; side: 1 | -1 }> = ({ n, side }) => <
 /** The closed notebook from above, centred on 0,0 (390 × 540). */
 export const ClosedNotebook: React.FC = () => <g><rect x={-190} y={-262} width={390} height={540} rx={14} fill="#000" opacity={0.15} /><rect x={-195} y={-270} width={390} height={540} rx={14} fill="#c4553f" {...ink} strokeWidth={9} /><path d="M -168 -266 V 266" {...ink} strokeWidth={5} /><rect x={-125} y={-170} width={260} height={120} rx={6} fill="#fffaf0" {...ink} strokeWidth={6} /><text textAnchor="middle" x={5} y={-94} fontFamily={HAND} fontSize={54} fill={INK}>stories</text></g>;
 /** The open notebook being shut: k 0 = open on page 1, 1 = closed. */
-export const ClosingNotebook: React.FC<{ k: number }> = ({ k }) => {
+export const ClosingNotebook: React.FC<{ k: number; /** what the right-hand page says (default: page one) */ inside?: React.ReactNode; /** what is on the left-hand page */ left?: React.ReactNode }> = ({ k, inside, left }) => {
   const c = -Math.cos(k * Math.PI), sk = Math.sin(k * Math.PI) * 11, H = NB.h;
   return <g transform={`translate(${NB.x} ${NB.y}) rotate(-2.5)`}>
-    <rect x={-6} y={-H / 2 + 6} width={NB.w + 34} height={H + 22} rx={14} fill="#000" opacity={0.18} /><rect x={-10} y={-H / 2 - 16} width={NB.w + 28} height={H + 32} rx={16} fill="#c4553f" {...ink} strokeWidth={9} /><Page side={1} /><FirstPage id="cl" />
+    <rect x={-6} y={-H / 2 + 6} width={NB.w + 34} height={H + 22} rx={14} fill="#000" opacity={0.18} /><rect x={-10} y={-H / 2 - 16} width={NB.w + 28} height={H + 32} rx={16} fill="#c4553f" {...ink} strokeWidth={9} /><Page side={1} />{inside ?? <FirstPage id="cl" />}
     <g transform={`skewY(${c < 0 ? sk : -sk}) scale(${c} 1)`}><rect x={-6} y={-H / 2 - 16} width={NB.w + 24} height={H + 32} rx={16} fill="#c4553f" {...ink} strokeWidth={9} />
-      {c < 0 ? <Page side={1} /> : <g><path d={`M 38 ${-H / 2 - 14} V ${H / 2 + 14}`} {...ink} strokeWidth={6} /><rect x={110} y={-230} width={370} height={160} rx={8} fill="#fffaf0" {...ink} strokeWidth={8} /><text textAnchor="middle" x={295} y={-126} fontFamily={HAND} fontSize={76} fill={INK}>stories</text></g>}</g>
+      {c < 0 ? <g><Page side={1} /><g transform="scale(-1 1)">{left}</g></g> : <g><path d={`M 38 ${-H / 2 - 14} V ${H / 2 + 14}`} {...ink} strokeWidth={6} /><rect x={110} y={-230} width={370} height={160} rx={8} fill="#fffaf0" {...ink} strokeWidth={8} /><text textAnchor="middle" x={295} y={-126} fontFamily={HAND} fontSize={76} fill={INK}>stories</text></g>}</g>
   </g>;
 };
