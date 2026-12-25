@@ -15,6 +15,7 @@ story.json template is untouched and renders need no network (fonts are bundled 
 | `Scene6.tsx` | Scene 6: the life that never happened (composition `GiveUpScene6`, 90 s; pass `90` as the audio script's third argument) |
 | `Scene7.tsx` | Scene 7: a second chance (composition `GiveUpScene7`, 90 s; pass `90` as the audio script's third argument) |
 | `Scene8.tsx` | Scene 8: the new beginning and the end titles (composition `GiveUpScene8`, 73.334 s; pass `73.334` as the audio script's third argument) |
+| `Thumbnail.tsx` | Two video thumbnails (stills `GiveUpThumbA`, `GiveUpThumbB`) |
 | `Bookstore.tsx` | The bookstore, its readers and the display of his book (used again in Scene 8) |
 | `ReadingBook.tsx` | The open notebook held in both hands, seen side-on |
 | `play.tsx` | Shot player: dissolves and vignette |
