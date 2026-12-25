@@ -52,7 +52,7 @@ const Manuscript: React.FC<{ f: number }> = ({ f }) => {
 };
 /** The last line and the full stop he never reached. */
 const LASTLINES: Stroke[] = [0, 1, 2, 3].flatMap((i) => scribble(48, -NB.h / 2 + 104 + i * 56, i === 3 ? 300 : 462, 71 + i)), UNDER: Stroke = Array.from({ length: 20 }, (_, i) => [150 + i * 14, 52 + 5 * Math.sin(i * 0.5)] as Pt);
-const TheEnd: React.FC<{ f: number }> = ({ f }) => {
+export const TheEnd: React.FC<{ f: number }> = ({ f }) => {
   const a = lin(f, 0, 44), b = lin(f, 54, 82), c = lin(f, 88, 98), s = sequence(LASTLINES, a, 20), u = sequence([UNDER], c, 1), hopTo = (p: Pt, q: Pt, x: number, y: number): Pt => { const k = ease(f, x, y); return [lerp(p[0], q[0], k), lerp(p[1], q[1], k) - 24 * Math.sin(k * 3.14)]; }, tip = nb(f < 44 ? s.tip : f < 54 ? hopTo(s.tip, [160, 24], 44, 54) : f < 82 ? [160 + 250 * b, 24 - 20 * Math.abs(Math.sin((f - 54) * 0.9)) * Math.min(1, (82 - f) / 4)] : f < 88 ? hopTo([410, 24], UNDER[0], 82, 88) : u.tip), o = ease(f, 100, 116);
   return <g transform={`translate(960 540) scale(${keys(f, [[0, 1.3], [60, 1.7], [120, 1.8]])}) translate(${-keys(f, [[0, 1180], [60, 1240]])} ${-keys(f, [[0, 440], [60, 530]])})`}><DeskTop><Notebook left={<PageInk n={1} side={-1} />} right={<g><g fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round">{s.ds.map((d, i) => <path key={i} d={d} />)}{c > 0 && <path d={u.ds[0]} strokeWidth={7} />}</g><clipPath id="te"><rect x={140} y={-60} width={20 + 260 * b} height={110} /></clipPath><text x={160} y={28} fontFamily={HAND} fontSize={88} fill={INK} textLength={250} lengthAdjust="spacingAndGlyphs" clipPath="url(#te)">THE END</text></g>} />
     <WritingArm x={lerp(tip[0], 1700, o)} y={lerp(tip[1], 900, o)} pen="#2f5fb3" /></DeskTop></g>;

@@ -11,7 +11,7 @@ import { ease, HAND, lerp, mixHex, reach, rnd } from "./util";
 const ink = { stroke: INK, strokeWidth: LINE * 0.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
 /** Bedside alarm clock, full frame. It rings from `ring`, a hand kills it at `hit`. */
-export const Alarm: React.FC<{ f: number; day: string; ring?: number; hit: number; t: number }> = ({ f, day, ring = 0, hit, t }) => {
+export const Alarm: React.FC<{ f: number; day: string; ring?: number; hit: number; t: number; time?: string }> = ({ f, day, ring = 0, hit, t, time = "7:00" }) => {
   const on = f >= ring && f < hit, sh = on ? Math.sin(f * 2.6) * 9 : 0, slap = Math.max(0, 1 - Math.abs(f - hit) / 5), k = ease(f, hit - 12, hit);
   return <g transform={`translate(960 540) scale(${1 + 0.0012 * f}) translate(-960 -540)`}>
     <rect x={-200} y={-200} width={2320} height={1500} fill="#ead9bd" />{Array.from({ length: 12 }, (_, i) => <rect key={i} x={-160 + i * 200} y={-200} width={84} height={1500} fill="#e5d2b3" />)}
@@ -19,7 +19,7 @@ export const Alarm: React.FC<{ f: number; day: string; ring?: number; hit: numbe
     <g transform="translate(1530 760)"><path d="M -60 -190 H 60 L 48 0 H -48 Z" fill="#dfeaf0" opacity={0.9} {...ink} strokeWidth={10} /><path d="M -54 -96 H 54 L 48 -6 H -48 Z" fill="#a9d0e4" /></g>
     <g transform={`translate(${900 + sh} ${748 + 10 * slap}) rotate(${sh * 0.35}) scale(1 ${1 - 0.07 * slap})`}>
       <path d="M -250 0 V 26 M 250 0 V 26" {...ink} strokeWidth={26} /><rect x={-330} y={-330} width={660} height={330} rx={56} fill="#d9604f" {...ink} strokeWidth={14} /><rect x={-120} y={-368} width={240} height={48} rx={22} fill="#fffaf0" {...ink} strokeWidth={12} />
-      <rect x={-280} y={-280} width={560} height={226} rx={26} fill="#262b3d" {...ink} strokeWidth={10} /><text x={-248} y={-222} fontFamily={HAND} fontSize={56} fill="#ffb86b">{day}</text><text textAnchor="middle" y={-88} fontFamily={HAND} fontSize={176} fill={on && Math.floor(f / 4) % 2 ? "#ffe2b8" : "#ffb86b"}>7:00</text></g>
+      <rect x={-280} y={-280} width={560} height={226} rx={26} fill="#262b3d" {...ink} strokeWidth={10} /><text x={-248} y={-222} fontFamily={HAND} fontSize={56} fill="#ffb86b">{day}</text><text textAnchor="middle" y={-88} fontFamily={HAND} fontSize={176} fill={on && Math.floor(f / 4) % 2 ? "#ffe2b8" : "#ffb86b"}>{time}</text></g>
     {on && [-1, 1].map((s) => [0, 1, 2].map((i) => <path key={`${s}${i}`} d={`M ${900 + s * (380 + i * 34)} ${560 - i * 52} q ${s * 30} ${-40} ${s * 6} ${-86}`} fill="none" stroke="#d9604f" strokeWidth={12} strokeLinecap="round" opacity={0.4 + 0.6 * Math.abs(Math.sin(f * 0.8 + i))} />))}
     <WritingArm x={lerp(1800, 850, k)} y={lerp(-300, 440, k) + 10 * slap} pen={null} grip={0.6} bare />
     <rect x={-200} y={-200} width={2320} height={1500} fill={mixHex("#ffe3b5", "#c3c8d6", t)} style={{ mixBlendMode: "multiply" }} />

@@ -7,13 +7,13 @@ import { SHIRT } from "./alex";
 // Looking straight down at the desk (px space, 1920 × 1080).
 const ink = { stroke: INK, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-export const DeskTop: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const DeskTop: React.FC<{ children: React.ReactNode; /** 0 = lamplight, 1 = plain daylight */ day?: number }> = ({ children, day = 0 }) => (
   <g>
     <defs><radialGradient id="pool" gradientUnits="userSpaceOnUse" cx={1240} cy={330} r={1350}><stop offset="0" stopColor="#fff8e2" /><stop offset="0.35" stopColor="#ffe6b8" /><stop offset="0.7" stopColor="#c39d8c" /><stop offset="1" stopColor="#77709a" /></radialGradient></defs>
     <rect x={-600} y={-500} width={3200} height={2200} fill="#d9ab7c" />
     {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M -600 ${-200 + i * 200} Q 500 ${-215 + i * 200 + (i % 3) * 14} 2600 ${-196 + i * 200}`} stroke="#c69565" strokeWidth={i % 2 ? 4 : 8} fill="none" />)}
     {children}
-    <rect x={-600} y={-500} width={3200} height={2200} fill="url(#pool)" style={{ mixBlendMode: "multiply" }} />
+    <rect x={-600} y={-500} width={3200} height={2200} fill="url(#pool)" opacity={1 - 0.7 * day} style={{ mixBlendMode: "multiply" }} />
   </g>
 );
 

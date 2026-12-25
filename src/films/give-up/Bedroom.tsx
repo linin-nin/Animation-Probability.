@@ -123,7 +123,7 @@ export const DeskLamp: React.FC<{ on: number }> = ({ on }) => (
 /** Desk in ink (Alex touches it). A drawer unit sits on the right: it matters later in the film. */
 export interface DeskItems { pages?: number; notebook?: boolean; laptop?: number; manuscripts?: number; bills?: number; /** the closed notebook on top of the pages */ stories?: boolean }
 /** Laptop from the side: open 0 = shut, 1 = open. Alex sees the screen, we see its edge and its light. */
-const Laptop: React.FC<{ open: number }> = ({ open }) => (
+export const SideLaptop: React.FC<{ open: number }> = ({ open }) => (
   <g>
     <path d={`M 140 ${DESK.top - 7} H 292`} {...ink} strokeWidth={17} /><path d={`M 140 ${DESK.top - 7} H 292`} stroke="#aeb6c6" strokeWidth={7} strokeLinecap="round" />
     <g transform={`translate(292 ${DESK.top - 15}) rotate(${-90 + 106 * open})`}><path d="M 0 0 V -146" {...ink} strokeWidth={17} /><path d="M 0 0 V -146" stroke="#aeb6c6" strokeWidth={7} strokeLinecap="round" /></g>
@@ -141,7 +141,7 @@ export const Desk: React.FC<DeskItems & { lampOn: number }> = ({ pages = 0, lamp
     {pages > 0 && Array.from({ length: Math.ceil(pages) }, (_, i) => <rect key={i} x={318 + (rnd(i) - 0.5) * 10} y={DESK.top - 9 - i * 5} width={104} height={5} fill={i % 2 ? "#fffaf0" : "#e8dfcc"} stroke={INK} strokeWidth={1.6} />)}
     {Array.from({ length: Math.ceil(manuscripts) }, (_, i) => { const k = clamp(manuscripts - i), x = 210 + (rnd(i + 3) - 0.5) * 22, y = -9 - i * 19 - 40 * (1 - k); return <g key={i} opacity={k}><rect x={x} y={y - 9} width={146} height={18} rx={2} fill={i % 3 === 1 ? "#efe4cd" : "#fffaf0"} {...ink} strokeWidth={5} /><path d={`M ${x + 8} ${y} H ${x + 138}`} stroke="#d8ccb4" strokeWidth={3} /><path d={`M ${x + 40 + (i % 3) * 24} ${y - 9} v 18`} stroke={["#d9705a", "#6f8fc4", "#7da892"][i % 3]} strokeWidth={7} /></g>; })}
     {Array.from({ length: Math.ceil(bills) }, (_, i) => <g key={i} transform={`translate(${520 + (rnd(i + 11) - 0.5) * 16} ${DESK.top - 6 - i * 9}) rotate(${(rnd(i + 17) - 0.5) * 8})`}><rect x={-44} y={-8} width={88} height={9} rx={1} fill="#fffaf0" {...ink} strokeWidth={4} /><path d="M 18 -4 H 36" stroke="#e0434b" strokeWidth={5} /></g>)}
-    {laptop !== undefined && <Laptop open={laptop} />}
+    {laptop !== undefined && <SideLaptop open={laptop} />}
     {laptop !== undefined && stories && <g><path d={`M 322 ${DESK.top - 12 - Math.ceil(pages) * 5} h 100`} {...ink} strokeWidth={17} /><path d={`M 322 ${DESK.top - 12 - Math.ceil(pages) * 5} h 100`} stroke="#c4553f" strokeWidth={9} strokeLinecap="round" /></g>}
     {notebook && laptop === undefined && <g><path d={`M 124 ${DESK.top - 6} H 296`} {...ink} stroke={INK} strokeWidth={13} /><path d={`M 126 ${DESK.top - 6} H 294`} stroke="#c4553f" strokeWidth={6} strokeLinecap="round" />
       <path d={`M 128 ${DESK.top - 11} V ${DESK.top - 19} Q 168 ${DESK.top - 36} 210 ${DESK.top - 18} Q 252 ${DESK.top - 36} 292 ${DESK.top - 19} V ${DESK.top - 11} Z`} fill="#fffaf0" stroke={INK} strokeWidth={4} strokeLinejoin="round" /></g>}
