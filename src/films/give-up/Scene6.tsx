@@ -73,8 +73,8 @@ const Published: React.FC<{ f: number }> = ({ f }) => {
     {f > 40 && [[560, 260], [1390, 300], [520, 760], [1420, 780], [1270, 170]].map(([x, y], i) => { const s = Math.sin(lin(f, 42 + i * 7, 74 + i * 7) * 3.14); return <path key={i} transform={`translate(${x} ${y}) scale(${1.7 * s}) rotate(${f})`} d="M 0 -40 Q 5 -5 40 0 Q 5 5 0 40 Q -5 5 -40 0 Q -5 -5 0 -40 Z" fill="#fff" stroke="#e0a13c" strokeWidth={3} />; })}</g>;
 };
 const CoverArt: React.FC = () => <g transform="translate(150 420)"><Copy x={0} y={0} k={1} edge={0} /></g>;
-const walkTo = (f: number, a: number, b: number, x0: number, x1: number): { x: number; w: number; pose: Pose } => { const k = lin(f, a, b), e = k * k * (3 - 2 * k), x = lerp(x0, x1, e); return { x, w: Math.min(ease(f, a, a + 7), 1 - ease(f, b - 7, b)), pose: walkPose((Math.abs(x - x0) / STRIDE.walk) * 6.283) }; };
-const stand: Pose = { lean: 2, head: 4, armF: [8, 12], armB: [-7, 12], legF: [4, 0], legB: [-5, 2], turn: 0.75 };
+export const walkTo = (f: number, a: number, b: number, x0: number, x1: number): { x: number; w: number; pose: Pose } => { const k = lin(f, a, b), e = k * k * (3 - 2 * k), x = lerp(x0, x1, e); return { x, w: Math.min(ease(f, a, a + 7), 1 - ease(f, b - 7, b)), pose: walkPose((Math.abs(x - x0) / STRIDE.walk) * 6.283) }; };
+export const stand: Pose = { lean: 2, head: 4, armF: [8, 12], armB: [-7, 12], legF: [4, 0], legB: [-5, 2], turn: 0.75 };
 const OnSale: React.FC<{ f: number }> = ({ f }) => {
   // she picks one up; then he takes another and leaves with it
   const a = walkTo(f, 6, 54, 900, 322), ga = ease(f, 60, 74), ha = ease(f, 78, 94), sa = READERS[0].scale;
