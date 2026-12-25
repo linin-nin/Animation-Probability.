@@ -49,8 +49,8 @@ const Opens: React.FC<{ f: number }> = ({ f }) => {
   const o = ease(f, 24, 70), grab = ease(f, 80, 100), out = ease(f, 106, 150), lifted = f >= 106, D = 250 + 590 * o - 320, bx = 930 + 80 * out, by = D + 6 - 30 * Math.sin(out * 3.14) + 120 * out, kx = 925, ky = 250 + 590 * o + 173;
   const hand: Pt = f < 24 ? [lerp(1500, kx, ease(f, 0, 16)), lerp(1250, ky, ease(f, 0, 16))] : [lerp(kx, bx + 120, grab) + 150 * Math.sin(grab * 3.14), lerp(ky, by + 150, grab)];
   return <g transform={`translate(960 540) scale(${lerp(1, 1.1, f / 160)}) translate(-960 -555)`}><Drawer open={o} papers={1} notebook={lifted ? null : [-30, 6, -4]} dust={0.35}>
+    {lifted && <g transform={`translate(${bx} ${by}) rotate(${-4 + 7 * out}) scale(${lerp(0.98, 1.45, out)})`}><ClosedNotebook /><DustOn x={-195} y={-270} w={390} h={540} o={lerp(0.2, 0.42, ease(f, 106, 130))} /><rect x={-199} y={-274} width={398} height={548} rx={16} fill="#b9ad9d" opacity={0.147 * (1 - ease(f, 106, 130))} /><rect x={-199} y={-274} width={398} height={548} rx={16} fill="#1a1210" opacity={0.06 * (1 - ease(f, 106, 130))} /></g>}
     <path d={`M 560 -400 H 1250 L 1560 1500 H 760 Z`} fill="#fff0b8" opacity={0.2 * o} />
-    {lifted && <g transform={`translate(${bx} ${by}) rotate(${-4 + 7 * out}) scale(${lerp(0.98, 1.45, out)})`} style={{ filter: `brightness(${lerp(0.84, 1, ease(f, 106, 126)).toFixed(3)})` }}><ClosedNotebook /><DustOn x={-195} y={-270} w={390} h={540} o={0.42} /></g>}
     <WritingArm x={hand[0]} y={hand[1]} pen={null} grip={0.6} sleeve={PALE} /></Drawer></g>;
 };
 /** This time one wipe is enough. */
