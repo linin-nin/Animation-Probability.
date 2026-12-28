@@ -7,6 +7,7 @@ import { LAYOUTS } from "./stickman/theme";
 import type { Story } from "./episode/types";
 import demo from "./videos/demo/story.json";
 import tour from "./videos/backgrounds-tour/story.json";
+import { NoRescue, noRescueFrames } from "./videos/no-rescue/NoRescue";
 
 // Every story is registered twice from the SAME story.json:
 //   <Name>Short  9:16 1080x1920  YouTube Shorts / TikTok / Reels
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (
     <Still id="BackgroundSheet" component={BackgroundSheet} defaultProps={{ format: "landscape" as const }} width={2400} height={1640} />
     <Still id="BackgroundSheetShort" component={BackgroundSheet} defaultProps={{ format: "portrait" as const }} width={2400} height={2040} />
     <Still id="TimeWeatherSheet" component={TimeWeatherSheet} width={2400} height={1340} />
+    <Composition id="NoRescueLong" component={NoRescue} durationInFrames={noRescueFrames} fps={30} width={1920} height={1080} />
     {Object.entries(STORIES).map(([name, story]) => (
       <React.Fragment key={name}>
         <Composition id={`${name}Short`} component={Episode} defaultProps={{ story, format: "portrait" as const }}
