@@ -67,6 +67,19 @@ export const POSES: Record<string, PoseDef> = {
   panic: (t) => S({ armF: [140 + 30 * sin(t * 0.9), 40 * sin(t * 1.1)], armB: [-140 - 30 * sin(t * 0.9 + 1), -40 * sin(t * 1.1 + 2)],
     legF: [13 + 9 * sin(t * 0.9), 40 * Math.max(0, cos(t * 0.9))], legB: [-13 + 9 * sin(t * 0.9), 40 * Math.max(0, -cos(t * 0.9))], lean: -4, lift: 10 * Math.abs(sin(t * 0.9)), turn: 0 }),
 
+  // ── work & effort ────────────────────────────────────────────────
+  lie: S({ lean: -86, head: 4, legF: [88, 4], legB: [84, 2], armF: [30, 20], armB: [-20, 0], turn: 0.2 }),
+  push: (t) => S({ lean: 24 + 2 * sin(t * 0.3), head: -8, armF: [68, 8], armB: [60, 14], legF: [26, 20], legB: [-34, 4], turn: 0.9 }),
+  climb: (t) => { const s = sin(t * 0.28); return S({ lean: 6, head: -14, armF: [140 + 22 * s, 24 - 16 * s], armB: [140 - 22 * s, 24 + 16 * s], legF: [44 + 26 * s, 74 + 20 * s], legB: [44 - 26 * s, 74 - 20 * s], turn: 0.9 }); },
+  steer: (t) => S({ lean: 4, armF: [74 + 8 * sin(t * 0.09), 14], armB: [66 - 8 * sin(t * 0.09), 26], legF: [12, 0], legB: [-14, 0], turn: 0.8 }),
+  press: (t) => { const k = 0.5 + 0.5 * sin(t * 0.13); return S({ armF: [92 + 52 * k, 92 - 84 * k], armB: [-92 - 52 * k, -92 + 84 * k], legF: [16, 4], legB: [-16, 4], head: -4, lean: 0, turn: 0 }); },
+  runInPlace: (t) => runPose(t * 0.42),
+  sitFloor: S({ lean: 14, head: 20, legF: [86, 2], legB: [80, 14], armF: [44, 30], armB: [36, 40], turn: 0.6 }),
+  write: (t) => S({ lean: 8, head: 18, legF: [90, 90], legB: [84, 84], armF: [62 + 4 * sin(t * 0.5), 34 + 6 * sin(t * 0.7)], armB: [50, 50], turn: 0.7 }),
+  plant: (t) => S({ lean: 34, head: -4, legF: [70, 118], legB: [30, 108], armF: [30 + 6 * sin(t * 0.3), 10], armB: [16 - 6 * sin(t * 0.3), 14], turn: 0.8 }),
+  pour: S({ armF: [70, 20], armB: [-14, 10], lean: 8, head: 8, turn: 0.8 }),
+  holdUp: S({ armF: [96, 60], armB: [-96, -60], head: 0, lean: 0, turn: 0 }),
+
   // ── body actions ─────────────────────────────────────────────────
   crouch: S({ lean: 30, head: -14, legF: [64, 112], legB: [30, 104], armF: [40, 40], armB: [30, 40], turn: 0.7 }),
   sneak: (t) => S({ lean: 18, head: -6, legF: [24 * sin(t * 0.15) + 20, 50], legB: [-24 * sin(t * 0.15) + 10, 50], armF: [70, 70], armB: [40, 80], turn: 0.9 }),

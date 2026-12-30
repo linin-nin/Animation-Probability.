@@ -93,6 +93,25 @@ src/
 docs/STYLE_GUIDE.md
 ```
 
+## Narration-driven videos
+
+`src/videos/no-one-is-coming/` ("កុំរង់ចាំគេមកជួយសង្គ្រោះអ្នក", 16:9, Khmer) is timed to a recorded voice:
+
+* `script.txt` holds one caption per line and `captions.json` the start time of every word (forced alignment of the recording).
+* `story.ts` builds the scenes from those times: `S(line, (t) => ({ … }))`, where `t(line, "word")` is the second that word is spoken.
+* `story.captions` turns on word-synced captions in any script, and `scene.talker` makes an actor's mouth follow the voice.
+* `scene.art` places the story props in `src/world/Art.tsx` (pit, boat, plant, bubbles, chapter cards, meters…), `scene.cam` sets camera keyframes, and actors can stand at a height with `y`.
+
+The recording is not in the repository. Render, then add the voice:
+
+```bash
+npm run render:no-one
+```
+
+```bash
+ffmpeg -i out/no-one-is-coming-silent.mp4 -i voice.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart out/no-one-is-coming.mp4
+```
+
 ## Working with the cartoon-2d-short plugin
 
 `story.json` keeps the plugin's `meta` / `characters` / `scenes[].lines` shape, so stories can move

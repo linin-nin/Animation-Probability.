@@ -1,5 +1,7 @@
 import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { INK, FONT, Layout, POP } from "../stickman/theme";
+import type { TimedCaption } from "./types";
 
 const popScale = (age: number) => (age < 0 ? 0 : age < 5 ? (age / 5) * 1.15 : age < 9 ? 1.15 - ((age - 5) / 4) * 0.15 : 1);
 
@@ -57,5 +59,32 @@ export const OddsCard: React.FC<{ L: Layout; big: string; small?: string; age: n
       <text x={0} y={small ? -h / 2 + fsBig * 1.02 : fsBig * 0.36} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={fsBig} fill={POP}>{big}</text>
       {small && <text x={0} y={h / 2 - fsSmall * 0.85} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={fsSmall} fill={INK}>{small}</text>}
     </g>
+  );
+};
+
+/** Narration captions with real word timings. Words are not split on spaces, so scripts such as Khmer work. */
+export const TimedCaptions: React.FC<{ L: Layout; fps: number; captions: TimedCaption[]; hidden: number[][] }> = ({ L, fps, captions, hidden }) => {
+  const f = useCurrentFrame(), t = f / fps;
+  const i = captions.findIndex((c, k) => t >= c.a - 0.06 && t < Math.max(c.b, Math.min(c.b + 0.5, (captions[k + 1]?.a ?? 1e9) - 0.06)));
+  if (i < 0 || hidden.some(([a, b]) => f >= a && f < b)) return null;
+  const c = captions[i], fs = L.captionSize * (L.format === "landscape" ? 1.12 : 1), age = f - Math.round((c.a - 0.06) * fps);
+  // marks and subscripts take no width: count base letters to decide on one or two lines
+  const len = (s: string) => s.replace(/\u17d2./g, "").replace(/[\u17b4-\u17bd\u17c6-\u17d3]/g, "").length;
+  const total = len(c.text), max = L.format === "portrait" ? 22 : 46;
+  const rows: [string, number][][] = [c.w];
+  if (total > max) {
+    let n = 0, best = 1, d = 1e9;
+    c.w.forEach(([w], k) => { n += len(w); const q = Math.abs(n - total / 2) - (w.endsWith(" ") ? 4 : 0); if (k < c.w.length - 1 && q < d) { d = q; best = k + 1; } });
+    rows.splice(0, 1, c.w.slice(0, best), c.w.slice(best));
+  }
+  const lh = fs * 1.5, s = Math.min(1, 0.85 + popScale(age) * 0.15);
+  return (
+    <AbsoluteFill><svg width="100%" height="100%" viewBox={`0 0 ${L.W} ${L.H}`}>
+      <g transform={`translate(${L.W / 2} ${L.captionY}) scale(${s})`}>
+        {rows.map((r, k) => <text key={k} x={0} y={(k - (rows.length - 1) / 2) * lh + fs * 0.3} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={fs}
+          stroke="#fffdf7" strokeWidth={fs * 0.24} strokeLinejoin="round" paintOrder="stroke" fill={INK}>
+          {r.map(([w, a], j) => { const nx = r[j + 1]?.[1] ?? rows[k + 1]?.[0]?.[1] ?? c.b; return <tspan key={j} fill={t >= a - 0.03 && t < nx - 0.03 ? "#e8501f" : INK}>{w}</tspan>; })}
+        </text>)}
+      </g></svg></AbsoluteFill>
   );
 };

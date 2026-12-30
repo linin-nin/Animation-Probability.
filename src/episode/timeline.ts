@@ -9,7 +9,7 @@ import { Layout } from "../stickman/theme";
 // ── Animation constants (the "feel" of INKLINE). Tune here, nowhere else. ──
 export const POSE_T = 7;    // frames for a pose change (snap) — overshoot then settle
 export const ARRIVE_T = 6;  // frames to blend from a walk into the next pose
-export const SPEED: Record<MoveKind, number> = { walk: 8, run: 19, sneak: 3.6, hop: 6, slide: 10 }; // world units / frame at scale 1
+export const SPEED: Record<MoveKind, number> = { walk: 8, run: 19, sneak: 3.6, hop: 6, slide: 10, glide: 4 }; // world units / frame at scale 1
 export const XF = 5;        // crossfade frames for transition: "fade"
 
 const wordsOf = (t: string) => t.split(/\s+/).filter(Boolean).length;
@@ -38,7 +38,7 @@ export const timeStory = (S: Story) => {
 };
 
 export interface ActorState {
-  id: string; x: number; facing: 1 | -1; pose: Pose; expr: Expr; exprAge: number;
+  id: string; x: number; y: number; facing: 1 | -1; pose: Pose; expr: Expr; exprAge: number;
   emote?: EmoteName; emoteAge: number; hold?: HandProp; label?: string; vel: number; look?: [number, number];
   moving: boolean;
 }
@@ -55,6 +55,8 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
   const unit = L.stageHalf; // world units per stage unit
   let x = a.x ?? 0;
   let move: Move | null = null;
+  let rise = { from: a.y ?? 0, to: a.y ?? 0, a: -1, b: 0 };
+  const yAt = (fr: number) => rise.from + (rise.to - rise.from) * Math.min(1, Math.max(0, (fr - rise.a) / Math.max(1, rise.b - rise.a)));
   let poseName = a.pose ?? "stand", poseStart = -99, prevPose: Pose = poseAt(poseName, 0);
   let expr: Expr = a.face ?? "neutral", exprStart = -99;
   let emote: EmoteName | undefined, emoteStart = 0, emoteEnd = 0;
@@ -76,9 +78,9 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
     return walkPose((dist / STRIDE.walk) * Math.PI * 2, hold ? poseAt("carry", 0) : undefined);
   };
   const sample = (fr: number): Pose => {
-    if (move && fr < move.b) return locoPose(move, fr);
+    if (move && move.kind !== "glide" && fr < move.b) return locoPose(move, fr);
     const target = poseAt(poseName, fr - poseStart);
-    if (fr - lastMoveEnd < ARRIVE_T && move) return blend(locoPose(move, move.b - 1), target, smooth((fr - lastMoveEnd) / ARRIVE_T));
+    if (fr - lastMoveEnd < ARRIVE_T && move && move.kind !== "glide") return blend(locoPose(move, move.b - 1), target, smooth((fr - lastMoveEnd) / ARRIVE_T));
     if (fr - poseStart < POSE_T) return blend(prevPose, target, easeOutBack((fr - poseStart) / POSE_T));
     return target;
   };
@@ -101,8 +103,9 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
       move = { from: x, to, a: b.f, b: b.f + n, kind };
       if (b.facing === undefined && to !== x) facingSpec = to > x ? 1 : -1; // keep facing the way we walked
       lastMoveEnd = b.f + n; lastMoveKind = kind;
-      if (b.pose === undefined) { poseStart = b.f + n - POSE_T; } // arrive into the current pose
+      if (b.pose === undefined && kind !== "glide") { poseStart = b.f + n - POSE_T; } // arrive into the current pose
     }
+    if (b.y !== undefined) rise = { from: yAt(b.f), to: b.y, a: b.f, b: b.to !== undefined && move ? move.b : b.f + Math.round((b.dur ?? 0.3) * fps) };
     if (b.face !== undefined && b.face !== expr) { expr = b.face; exprStart = b.f; }
     if (b.emote !== undefined) { emote = b.emote ?? undefined; emoteStart = b.f; emoteEnd = b.f + Math.round((b.emote_for ?? 1.6) * fps); }
     if (b.hold !== undefined) hold = b.hold ?? undefined;
@@ -122,7 +125,7 @@ export const evalActor = (a: Actor, f: number, fps: number, L: Layout, charScale
   }
   const moveDir: 1 | -1 | undefined = move ? (move.to >= move.from ? 1 : -1) : undefined;
   return {
-    id: a.id, x: xNow, pose, expr, exprAge: f - exprStart, moving,
+    id: a.id, x: xNow, y: yAt(f), pose, expr, exprAge: f - exprStart, moving,
     emote: emote && f < emoteEnd ? emote : undefined, emoteAge: f - emoteStart,
     hold, label, vel, look, facingSpec, moveDir: moving ? moveDir : undefined, lastMoveKind,
   };

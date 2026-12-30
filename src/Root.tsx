@@ -6,12 +6,13 @@ import { Episode, storyFrames } from "./episode/Episode";
 import { LAYOUTS } from "./stickman/theme";
 import type { Story } from "./episode/types";
 import demo from "./videos/demo/story.json";
+import { story as noOneIsComing } from "./videos/no-one-is-coming/story";
 import tour from "./videos/backgrounds-tour/story.json";
 
 // Every story is registered twice from the SAME story.json:
 //   <Name>Short  9:16 1080x1920  YouTube Shorts / TikTok / Reels
 //   <Name>Long   16:9 1920x1080  regular YouTube
-const STORIES: Record<string, Story> = { Demo: demo as unknown as Story, Tour: tour as unknown as Story };
+const STORIES: Record<string, Story> = { Demo: demo as unknown as Story, Tour: tour as unknown as Story, NoOneIsComing: noOneIsComing };
 
 export const Root: React.FC = () => (
   <>

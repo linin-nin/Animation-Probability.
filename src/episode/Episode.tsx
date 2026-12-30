@@ -8,12 +8,13 @@ import { solve, smooth } from "../stickman/rig";
 import { Backdrop, BackdropFront, BackdropSpec } from "../world/backgrounds";
 import { SetProp, FRONT_PROPS } from "../world/SetProps";
 import { evalActor, resolveFacing, timeLines, timeStory, XF } from "./timeline";
-import { Caption, OddsCard, cardBottom } from "./Overlays";
+import { Art, artLayer } from "../world/Art";
+import { Caption, TimedCaptions, OddsCard, cardBottom } from "./Overlays";
 import { Bonk, Confetti, Puff, SpeedLines, Toss } from "./Fx";
 
 const forFormat = (sc: Scene, f: Format): Scene => ({ ...sc, ...(f === "portrait" ? sc.portrait : sc.landscape) });
 
-const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<string, Design>; fadeIn: boolean; n: number }> = ({ story, sc: raw, L, designs, fadeIn, n }) => {
+const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<string, Design>; fadeIn: boolean; n: number; start: number }> = ({ story, sc: raw, L, designs, fadeIn, n, start }) => {
   const lf = useCurrentFrame();
   const fps = story.meta.fps ?? 30;
   const sc = forFormat(raw, L.format);
@@ -30,13 +31,13 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
     return raws.map((r) => ({ ...r, facing: resolveFacing(r.facingSpec, r.x, raws.filter((o) => o.id !== r.id), r.moveDir) }));
   };
   const cast = castAt(lf);
-  const world = (c: ReturnType<typeof castAt>[number]) => ({ x: stageX(L, c.x), y: L.ground });
+  const world = (c: ReturnType<typeof castAt>[number]) => ({ x: stageX(L, c.x), y: L.ground - c.y * L.scale });
   const anchor = (name: string | undefined, fr: number): [number, number] => {
     const [id, part = "head"] = (name ?? "").split(".");
     const c = castAt(fr).find((q) => q.id === id);
     if (!c) return [L.W / 2, L.ground - 300 * L.scale];
     const J = solve(c.pose, c.facing), w = world(c), k = cs(id);
-    const j = part === "hand" ? J.handF : part === "feet" ? [(J.ankleF[0] + J.ankleB[0]) / 2, 0] : part === "top" ? [J.headC[0], J.headC[1] - 70] : J.headC;
+    const j = part === "hand" ? J.handF : part === "handB" ? J.handB : part === "hands" ? [(J.handF[0] + J.handB[0]) / 2, (J.handF[1] + J.handB[1]) / 2] : part === "feet" ? [(J.ankleF[0] + J.ankleB[0]) / 2, 0] : part === "top" ? [J.headC[0], J.headC[1] - 70] : J.headC;
     return [w.x + j[0] * k, w.y + j[1] * k];
   };
 
@@ -85,7 +86,14 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
       dip = Math.min(need * on, fy * (z - 1));
     }
   }
-  const camT = `translate(${L.W / 2 + shx} ${fy + shy + Math.max(0, dip)}) scale(${z}) translate(${-fx} ${-fy})`;
+  let camY = fy;
+  if (sc.cam?.length) {
+    const K = sc.cam, t = lf / fps, i = Math.max(0, K.filter((k) => k.t <= t).length - 1), p = K[i], q = K[i + 1] ?? p;
+    const e = q === p ? 0 : smooth(Math.min(1, Math.max(0, (t - p.t) / (q.t - p.t))));
+    const mix = (u: number, v: number) => u + (v - u) * e;
+    z = mix(p.z ?? 1, q.z ?? 1); fx = stageX(L, mix(p.x ?? 0, q.x ?? 0)); camY = L.ground - mix(p.y ?? 330, q.y ?? 330) * L.scale;
+  }
+  const camT = `translate(${L.W / 2 + shx} ${(sc.cam?.length ? L.H / 2 : fy) + shy + Math.max(0, dip)}) scale(${z}) translate(${-fx} ${-camY})`;
 
   // ── fx ──
   const fxActive = (f: Fx) => { const a = Math.round(f.t * fps), d = Math.round((f.dur ?? 1) * fps); return lf >= a && lf < a + d ? { age: lf - a, a, d } : null; };
@@ -106,7 +114,13 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
     <SetProp key={i} name={it.name} x={stageX(L, it.x)} y={L.ground} s={L.scale} facing={it.facing} label={it.label} frame={lf} w={it.w} />
   ));
   const order = [...cast].sort((a, b) => (sc.actors.find((q) => q.id === a.id)?.z ?? 0) - (sc.actors.find((q) => q.id === b.id)?.z ?? 0));
+  const art = (layer: "back" | "front" | "screen") => (sc.art ?? []).filter((it) => artLayer(it) === layer).map((it, i) => (
+    <Art key={i} it={it} L={L} f={lf} fps={fps} anchor={(name) => anchor(name, lf)} />));
   const talkOpen = (who: string) => {
+    if (sc.talker === who) { // mouth opens on every spoken word of the narration and closes in the pauses
+      const now = (start + lf) / fps, c = story.captions?.find((q) => now >= q.a && now < q.b - 0.25);
+      return c ? 0.2 + 0.8 * Math.abs(Math.sin(lf * 0.75 + Math.sin(lf * 0.21) * 1.7)) : 0;
+    }
     if (!line || line.speaker !== who) return 0;
     const t = lf - line.a, syl = Math.abs(Math.sin(t * 0.85 + Math.sin(t * 0.21) * 1.7));
     return t % 11 > 8 ? 0.1 : 0.25 + 0.75 * syl;
@@ -119,6 +133,7 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
       <svg width="100%" height="100%" viewBox={`0 0 ${L.W} ${L.H}`}>
         <g transform={camT}>
           <Backdrop L={L} frame={lf} spec={bgSpec} />
+          {art("back")}
           {set.filter((_, i) => !FRONT_PROPS.has(sc.set![i].name))}
           {order.map((c) => {
             const w = world(c), d = D(c.id);
@@ -126,10 +141,12 @@ const SceneView: React.FC<{ story: Story; sc: Scene; L: Layout; designs: Record<
               talk={talkOpen(c.id)} frame={lf} emote={c.emote} emoteAge={c.emoteAge} hold={c.hold} holdLabel={c.label} vel={c.vel} look={c.look} />;
           })}
           {set.filter((_, i) => FRONT_PROPS.has(sc.set![i].name))}
+          {art("front")}
           {worldFx}
           <BackdropFront L={L} frame={lf} spec={bgSpec} />
         </g>
         {screenFx}
+        {art("screen")}
         {card}
         {(story.meta.captions ?? true) && line && <Caption L={L} text={line.text} progress={(lf - line.a) / Math.max(1, line.b - line.a)}
           accent={accentHex(D(line.speaker).accent)} age={lineAge} />}
@@ -149,10 +166,12 @@ export const Episode: React.FC<{ story: Story; format: Format }> = ({ story, for
         const nextFade = timed[i + 1]?.sc.transition === "fade";
         return (
           <Sequence key={String(sc.id)} from={a} durationInFrames={n + (nextFade ? XF : 0)}>
-            <SceneView story={story} sc={sc} L={L} designs={designs} fadeIn={i > 0 && sc.transition === "fade"} n={n} />
+            <SceneView story={story} sc={sc} L={L} designs={designs} fadeIn={i > 0 && sc.transition === "fade"} n={n} start={a} />
           </Sequence>
         );
       })}
+      {(story.meta.captions ?? true) && story.captions && <TimedCaptions L={L} fps={story.meta.fps ?? 30} captions={story.captions}
+        hidden={timed.filter(({ sc }) => sc.hideCaption).map(({ a, n }) => [a, a + n])} />}
     </AbsoluteFill>
   );
 };

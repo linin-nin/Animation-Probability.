@@ -6,6 +6,7 @@ import type { EmoteName } from "../stickman/Emote";
 import type { HandProp } from "../stickman/HandProps";
 import type { SetPropName } from "../world/SetProps";
 import type { Design } from "../stickman/cast";
+import type { ArtItem } from "../world/Art";
 
 export interface Meta {
   title?: string; fps?: number;
@@ -15,7 +16,7 @@ export interface Meta {
 export interface CharacterDef { id: string; name?: string; design?: string; look?: string; style?: Partial<Design> }
 
 export type Facing = 1 | -1 | "left" | "right" | string; // string = another actor's id (look at them)
-export type MoveKind = "walk" | "run" | "sneak" | "hop" | "slide";
+export type MoveKind = "walk" | "run" | "sneak" | "hop" | "slide" | "glide"; // glide = travel while keeping the current pose (pushing, carrying)
 export interface Beat {
   t: number;                 // seconds from scene start
   pose?: string;             // pose name from poses.ts
@@ -25,6 +26,7 @@ export interface Beat {
   to?: number | string;      // move to stage x (-1 … 1, off-screen ±1.6), or "<actor id>" = walk up to them
   gap?: number;              // with to: "<id>", distance to stop at (world units at scale 1, default 230 = arm's reach)
   move?: MoveKind;           // how to get there (default walk)
+  y?: number;                // height above the ground (world units), reached together with `to` (or over `dur`)
   dur?: number;              // optional move duration (seconds) instead of speed
   facing?: Facing;
   hold?: HandProp | null;    // prop in the front hand
@@ -34,6 +36,7 @@ export interface Beat {
 export interface Actor {
   id: string;
   x?: number;                // starting stage x (-1 … 1); off-screen ±1.6
+  y?: number;                // starting height above the ground (world units)
   pose?: string; face?: Expr; facing?: Facing; hold?: HandProp; label?: string;
   beats?: Beat[];
   z?: number;                // draw order (higher = in front)
@@ -48,6 +51,10 @@ export interface Fx {
   to?: string;               // toss destination anchor
   prop?: HandProp; height?: number; // toss: prop and arc height (world units)
 }
+/** Camera keyframe: x = stage units, y = world units above the ground, z = zoom. Eased between keys. */
+export interface CamKey { t: number; x?: number; y?: number; z?: number }
+/** Narration caption in absolute seconds, with a start time per word (from forced alignment). */
+export interface TimedCaption { a: number; b: number; text: string; w: [string, number][] }
 export interface Scene {
   id: number | string;
   place?: string;            // free text or id → background ("rainy bus stop at night", "classroom"), see docs/BACKGROUNDS.md
@@ -63,10 +70,14 @@ export interface Scene {
   transition?: "cut" | "fade";
   set?: SetItem[];
   actors: Actor[];
+  art?: ArtItem[];           // drawn story props and overlays (src/world/Art.tsx)
+  cam?: CamKey[];            // explicit camera keyframes; replace `camera` and `zoom`
+  talker?: string;           // actor whose mouth follows the narration (needs story.captions)
+  hideCaption?: boolean;     // e.g. chapter titles that already show the sentence
   lines?: Line[];
   card?: Card;
   fx?: Fx[];
   landscape?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>; // per-format overrides
   portrait?: Partial<Pick<Scene, "zoom" | "actors" | "set" | "background">>;
 }
-export interface Story { meta: Meta; characters: CharacterDef[]; scenes: Scene[] }
+export interface Story { meta: Meta; characters: CharacterDef[]; scenes: Scene[]; captions?: TimedCaption[] }
