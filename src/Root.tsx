@@ -18,7 +18,7 @@ const STORIES: Record<string, Story> = { Demo: demo as unknown as Story, Tour: t
 export const Root: React.FC = () => (
   <>
     <Still id="CharacterSheet" component={CharacterSheet} width={1920} height={1080} />
-    <Still id="NoOneIsComingThumbnail" component={Thumbnail} width={1920} height={1080} />
+    <Still id="NoOneIsComingThumbnail" component={Thumbnail} defaultProps={{ design: "bold" as "bold" | "lonely" | "choice" }} width={1920} height={1080} />
     <Still id="PoseSheet" component={PoseSheet} defaultProps={{ actor: "pip" }} width={1920} height={1080} />
     <Still id="BackgroundSheet" component={BackgroundSheet} defaultProps={{ format: "landscape" as const }} width={2400} height={1640} />
     <Still id="BackgroundSheetShort" component={BackgroundSheet} defaultProps={{ format: "portrait" as const }} width={2400} height={2040} />
