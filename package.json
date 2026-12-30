@@ -13,6 +13,7 @@
     "render:long": "remotion render src/index.ts DemoLong out/demo-long.mp4"
   },
   "dependencies": {
+    "@fontsource/kantumruy-pro": "^6.0.0",
     "@remotion/cli": "4.0.548",
     "@remotion/google-fonts": "^4.0.548",
     "react": "19.3.1",

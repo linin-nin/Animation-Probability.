@@ -4,6 +4,7 @@ import { CharacterSheet, PoseSheet } from "./sheets/CharacterSheet";
 import { BackgroundSheet, TimeWeatherSheet } from "./sheets/BackgroundSheet";
 import { Episode, storyFrames } from "./episode/Episode";
 import { LAYOUTS } from "./stickman/theme";
+import { Film, FILM_FRAMES } from "./videos/no-one-saves-you/Film";
 import type { Story } from "./episode/types";
 import demo from "./videos/demo/story.json";
 import tour from "./videos/backgrounds-tour/story.json";
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (
     <Still id="BackgroundSheet" component={BackgroundSheet} defaultProps={{ format: "landscape" as const }} width={2400} height={1640} />
     <Still id="BackgroundSheetShort" component={BackgroundSheet} defaultProps={{ format: "portrait" as const }} width={2400} height={2040} />
     <Still id="TimeWeatherSheet" component={TimeWeatherSheet} width={2400} height={1340} />
+    <Composition id="NoOneSavesYou" component={Film} durationInFrames={FILM_FRAMES} fps={30} width={1920} height={1080} />
     {Object.entries(STORIES).map(([name, story]) => (
       <React.Fragment key={name}>
         <Composition id={`${name}Short`} component={Episode} defaultProps={{ story, format: "portrait" as const }}
