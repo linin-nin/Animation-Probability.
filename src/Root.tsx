@@ -7,6 +7,7 @@ import { LAYOUTS } from "./stickman/theme";
 import type { Story } from "./episode/types";
 import demo from "./videos/demo/story.json";
 import { story as noOneIsComing } from "./videos/no-one-is-coming/story";
+import { Thumbnail } from "./videos/no-one-is-coming/Thumbnail";
 import tour from "./videos/backgrounds-tour/story.json";
 
 // Every story is registered twice from the SAME story.json:
@@ -17,6 +18,7 @@ const STORIES: Record<string, Story> = { Demo: demo as unknown as Story, Tour: t
 export const Root: React.FC = () => (
   <>
     <Still id="CharacterSheet" component={CharacterSheet} width={1920} height={1080} />
+    <Still id="NoOneIsComingThumbnail" component={Thumbnail} width={1920} height={1080} />
     <Still id="PoseSheet" component={PoseSheet} defaultProps={{ actor: "pip" }} width={1920} height={1080} />
     <Still id="BackgroundSheet" component={BackgroundSheet} defaultProps={{ format: "landscape" as const }} width={2400} height={1640} />
     <Still id="BackgroundSheetShort" component={BackgroundSheet} defaultProps={{ format: "portrait" as const }} width={2400} height={2040} />
